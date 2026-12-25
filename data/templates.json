@@ -1,5 +1,41 @@
 [
  {
+  "id": "revolving-door",
+  "name": "Revolving door",
+  "kind": "Landing page",
+  "tech": "Real photos",
+  "line": "Six outfits on a revolving door you can spin by hand.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Lobby, a clothes shop. The first screen is a revolving door in real 3D: six tall panels stand in a ring, each with a full-length photo of one outfit. People drag it, click a side panel or use the arrow keys, and it always stops with one panel facing them. The page takes the backdrop colour of the photo in front. On the left are a headline, the name of the look, its pieces with prices, a size choice and one button to add the look. The door turns by itself until someone touches it. Then add a section to find the right trouser length: a height slider, three lengths and a drawing where the hem moves to the right place. End with a large photo, address and opening hours. On phones the door is on top and the details are below. Use Optima or Candara and free Unsplash photos. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the motion under prefers-reduced-motion.",
+  "motion": [
+   "Six panels stand 60 degrees apart. The ring radius is 0.98 of a panel's width and the perspective is 1500 px, or 900 px on phones.",
+   "The door moves 5.5% of the remaining way each frame, so it slows down softly.",
+   "Dragging turns it 0.22 degrees per pixel. On release it carries on a little and stops at the nearest panel.",
+   "Panels get darker as they turn away, up to 72% at the back.",
+   "It opens with a turn of 150 degrees, then moves one panel every 4.5 s. It waits 8 s after a touch.",
+   "The page colour changes over 0.9 s: #b3202a, #8e4244, #d3a672, #bcd2df, #cbc9df, #e6ddd6.",
+   "The hem moves 12% of the remaining way each frame. The inner leg is counted as 45% of body height.",
+   "Photos, all from images.unsplash.com/photo-: 1625503336205-fba8025fa0f1, 1659783498317-bb647c6cea97, 1785698549435-af3c955536c0, 1796130514536-caaf3d9f4355, 1789141732594-207d0e61cdf8, 1724128187169-33a5a3e24bd3, 1790455964599-965493fa6fa6."
+  ]
+ },
+ {
+  "id": "juice-tide",
+  "name": "Juice tide",
+  "kind": "Landing page",
+  "tech": "Real photos",
+  "line": "Each juice rises up the screen like a wave and fills it.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Tidal, a juice bar. The first screen shows one juice at a time: a solid colour with its name in enormous letters on the left, and a full-height photo of the glass on the right. When the juice changes, the next one rises from the bottom like liquid. Its edge is a moving wave with a line of foam and small bubbles, and it covers the old one completely. It changes by itself, and people can click a name, swipe or use the arrow keys. Then add a section where people mix their own drink from six ingredients: a drawn glass fills up, moves gently and takes the mixed colour, and the price updates. End with a large photo of juice being poured, with address and opening hours. On phones the photo sits above the text. Use Bahnschrift or DIN and free Unsplash photos. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the motion under prefers-reduced-motion.",
+  "motion": [
+   "The wave rises for 1.65 s with a cubic ease in and out. Its height swells to 5% of the screen in the middle and settles at the end.",
+   "The wave is a clip shape with 41 points along the top, made of two sine waves moving in opposite directions.",
+   "The foam line is 9 px thick with 26 bubbles of 2 to 11 px.",
+   "The new photo moves up 16% and shrinks from 114% to 100% while the wave rises.",
+   "A new juice comes every 4.2 s and waits 8 s after a click or swipe.",
+   "Colours: Green #1f4d2b, Mango #ffb02e, Berry #671c49, Melon #c4262b.",
+   "The mixing glass fills to 34%, 62% or 88% for one, two or three ingredients. Each costs €1.50 on top of €3.",
+   "Photos, all from images.unsplash.com/photo-: 1610970881699-44a5587cabec, 1525385133512-2f3bdd039054, 1643470758221-45463a3d210a, 1568909344668-6f14a07b56a0, 1610622930110-3c076902312a."
+  ]
+ },
+ {
   "id": "full-look-shop",
   "name": "Full look shop",
   "kind": "Landing page",

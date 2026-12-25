@@ -4,7 +4,7 @@ from playwright.async_api import async_playwright
 from PIL import Image
 root = pathlib.Path(__file__).resolve().parent.parent
 want = sys.argv[1:] or [p.stem for p in (root / "templates").glob("*.html")]
-WAIT = {"full-look-shop": 5600, "daylight-chair": 1800, "house-studio": 2400, "planet-travel": 1400, "zip-outerwear": 2100, "bead-bar": 4300, "fish-analytics": 3400, "scoop-gelato": 4200, "crowd-festival": 2500, "letter-pit": 3500, "split-flap": 6500, "particle-words": 3800, "ink-fluid": 3500, "porthole-scroll": 2600}
+WAIT = {"revolving-door": 4100, "juice-tide": 3450, "full-look-shop": 5600, "daylight-chair": 1800, "house-studio": 2400, "planet-travel": 1400, "zip-outerwear": 2100, "bead-bar": 4300, "fish-analytics": 3400, "scoop-gelato": 4200, "crowd-festival": 2500, "letter-pit": 3500, "split-flap": 6500, "particle-words": 3800, "ink-fluid": 3500, "porthole-scroll": 2600}
 async def shot(b, slug, w, h, mobile):
     p = await b.new_page(viewport={"width": w, "height": h}); errs = []
     p.on("pageerror", lambda e: errs.append(str(e)))
