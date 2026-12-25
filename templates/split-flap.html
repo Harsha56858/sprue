@@ -21,4 +21,7 @@ function draw(){x.clearRect(0,0,cv.width,cv.height);x.font=`700 ${ch*.66}px "Ari
 const cycle=()=>{clearInterval(timer);timer=setInterval(()=>show(MSG[k=(k+1)%MSG.length]),7500)};
 document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=document.getElementById('m').value.trim();if(v){clearInterval(timer);show(v);timer=setTimeout(cycle,12000)}};
 addEventListener('resize',size);size();cycle();requestAnimationFrame(function f(){draw();requestAnimationFrame(f)});
+// Preview mode: with #demo in the address it plays by itself, and waits while someone is using it.
+let idle=-9e9;const demo=()=>location.hash=='#demo'&&!still&&performance.now()-idle>4000;for(const k of['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>idle=performance.now(),{capture:true,passive:true});
+setInterval(()=>{if(demo()&&!document.getElementById('m').value)show(MSG[k=(k+1)%MSG.length])},3600);
 </script></body></html>

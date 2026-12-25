@@ -15,15 +15,18 @@ const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',still=matc
 // x, base width, height, colour, eye spacing, eye size, shape
 const G=[{x:190,w:170,h:430,c:'#5b2bd9',e:30,r:15,t:'tall'},{x:330,w:130,h:300,c:'#1d1a2b',e:26,r:14,t:'tall'},{x:120,w:270,h:190,c:'#ff6b3d',e:36,r:11,t:'dome'},{x:455,w:170,h:235,c:'#12a594',e:30,r:12,t:'pill'}];
 G.forEach(g=>{g.n=document.createElementNS(NS,'g');g.n.innerHTML=`<path class="b" fill="${g.c}"/><g class="face">${[-1,1].map(s=>`<g class="eye"><ellipse class="wh" cx="${s*g.e}" rx="${g.r}" ry="${g.r}" fill="#fff"/><circle class="pu" r="${g.r*.5}" fill="#0c0a14"/></g>`).join('')}<path class="mo" fill="none" stroke="${g.c=='#1d1a2b'?'#fff':'#0c0a14'}" stroke-width="6" stroke-linecap="round"/></g>`;$('s').append(g.n);g.lx=g.ly=g.k=g.m=0;g.bl=1;g.nb=Math.random()*3000});
-let mx=innerWidth*.7,my=innerHeight*.4,mood=0;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+let mx=innerWidth*.7,my=innerHeight*.4,mood=0,act=0;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
 $('v').onclick=()=>{const s=$('p').type=='password';$('p').type=s?'text':'password';$('v').textContent=s?'Hide':'Show';$('v').setAttribute('aria-pressed',s);$('p').focus()};
 $('f').onsubmit=e=>{e.preventDefault();const ok=$('e').value.includes('@')&&$('p').value.length>7;mood=ok?1:-1;$('msg').textContent=ok?'Looks right. Connect this form to your own sign-in.':'Enter your email and a password of 8 or more characters.';setTimeout(()=>mood=0,2600)};
-requestAnimationFrame(function f(t){const r=$('s').getBoundingClientRect(),k=Math.max(r.width,r.height)/600,ox=r.left+(r.width-600*k)/2,oy=r.bottom-600*k,A=document.activeElement,typing=A==$('e'),secret=A==$('p')&&$('p').type=='password',shown=$('p').type=='text'&&$('p').value;
+requestAnimationFrame(function f(t){const r=$('s').getBoundingClientRect(),k=Math.max(r.width,r.height)/600,ox=r.left+(r.width-600*k)/2,oy=r.bottom-600*k,A=act==2?$('e'):act==3?$('p'):document.activeElement,typing=A==$('e'),secret=A==$('p')&&$('p').type=='password',shown=$('p').type=='text'&&$('p').value;
  G.forEach((g,i)=>{const fy=600-g.h+(g.t=='dome'?80:62);let tx=((mx-ox)/k-g.x)/260,ty=((my-oy)/k-fy)/260;if(typing){const q=A.getBoundingClientRect();tx=((q.left+Math.min(q.width-20,14+A.value.length*8)-ox)/k-g.x)/200;ty=((q.top-oy)/k-fy)/260}if(secret){tx=-1.3;ty=-.7}if(shown){tx=i==0&&Math.sin(t/900)>.3?1.2:-1.2;ty=i==0?.3:-.6}
-  const c=v=>Math.max(-1,Math.min(1,v));g.lx+=(c(tx)-g.lx)*.12;g.ly+=(c(ty)-g.ly)*.12;g.m+=(mood-g.m)*.14;
+  const c=v=>Math.max(-1,Math.min(1,v));g.lx+=(c(tx)-g.lx)*.12;g.ly+=(c(ty)-g.ly)*.12;g.m+=((act==4?1:mood)-g.m)*.14;
   const tall=secret&&i==0?28:0;g.k+=(tall-g.k)*.1;const br=still?0:Math.sin(t/800+i*1.4)*3,h=g.h+g.k+br,w=g.w/2,top=600-h,l=g.lx*(g.t=='dome'?10:26),rr=g.t=='pill'?w:12;
   g.n.querySelector('.b').setAttribute('d',g.t=='dome'?`M${g.x-w} 610C${g.x-w+l} ${top-46} ${g.x+w+l} ${top-46} ${g.x+w} 610Z`:`M${g.x-w} 610L${g.x-w+l} ${top+rr}Q${g.x-w+l} ${top} ${g.x-w+l+rr} ${top}H${g.x+w+l-rr}Q${g.x+w+l} ${top} ${g.x+w+l} ${top+rr}L${g.x+w} 610Z`);
   const shake=g.m<-.2?Math.sin(t/45)*9*-g.m:0;g.n.querySelector('.face').setAttribute('transform',`translate(${g.x+l+g.lx*w*.16+shake} ${top+(g.t=='dome'?80:62)+g.ly*16})`);
   if(t>g.nb){g.bl=0;g.nb=t+2200+Math.random()*3200}g.bl+=(1-g.bl)*.16;g.n.querySelectorAll('.wh').forEach(e=>e.setAttribute('ry',Math.max(1,g.r*g.bl)));g.n.querySelectorAll('.pu').forEach((e,j)=>{e.setAttribute('cx',(j?1:-1)*g.e+g.lx*g.r*.5);e.setAttribute('cy',g.ly*g.r*.5);e.setAttribute('r',g.bl<.5?0:g.r*.5)});
   g.n.querySelector('.mo').setAttribute('d',`M-16 38Q0 ${38+(secret?-2:9)+g.m*17} 16 38`)});requestAnimationFrame(f)});
+// Preview mode: with #demo in the address it plays by itself, and waits while someone is using it.
+let idle=-9e9;const demo=()=>location.hash=='#demo'&&!still&&performance.now()-idle>4000;for(const k of['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>idle=performance.now(),{capture:true,passive:true});
+setInterval(()=>act=demo()&&!$('e').value&&!$('p').value&&document.activeElement==document.body?act%4+1:0,1500);setInterval(()=>{if(act){const t=performance.now();mx=innerWidth*(.5+.5*Math.sin(t/420));my=innerHeight*(.4+.4*Math.cos(t/610))}},16);
 </script></body></html>

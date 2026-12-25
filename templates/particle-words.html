@@ -20,4 +20,7 @@ cv.onclick=next;cv.onpointermove=e=>{mx=e.clientX;my=e.clientY;last=performance.
 requestAnimationFrame(function f(t){if(!still&&t-last>4600)next();x.clearRect(0,0,W,H);const by=[[],[],[],[],[]];
  for(const p of g){if(p.wait>0){p.wait--;p.vy+=.2}else{p.vx+=(p.tx-p.x)*p.e;p.vy+=(p.ty-p.y)*p.e}const dx=p.x-mx,dy=p.y-my,q=dx*dx+dy*dy;if(q<9000){const d=Math.sqrt(q)||1,k=(95-d)*.045;p.vx+=dx/d*k;p.vy+=dy/d*k}p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;by[p.c].push(p)}
  by.forEach((l,i)=>{x.fillStyle=COL[i];for(const p of l)x.fillRect(p.x,p.y,p.s,p.s)});requestAnimationFrame(f)});
+// Preview mode: with #demo in the address it plays by itself, and waits while someone is using it.
+let idle=-9e9;const demo=()=>location.hash=='#demo'&&!still&&performance.now()-idle>4000;for(const k of['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>idle=performance.now(),{capture:true,passive:true});
+setInterval(()=>{if(!demo())return;const t=performance.now();mx=W/2+Math.cos(t/800)*W*.42;my=H*.46+Math.sin(t/530)*H*.08},16);
 </script></body></html>

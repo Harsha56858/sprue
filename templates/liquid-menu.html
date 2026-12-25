@@ -19,5 +19,7 @@ $('t').onclick=()=>{toggle(!open);if(open)hold=setTimeout(()=>btn[cur].focus({pr
 requestAnimationFrame(function f(t){L.forEach((l,i)=>{const lead=open?(i?L[i-1].p>.16:true):(i<2?L[i+1].p<.84:true),goal=open&&lead?1:!open&&lead?0:l.p;if(still)l.p=open?1:0;else{l.v=(l.v+(goal-l.p)*.022)*.86;l.p+=l.v}
   const y=l.p*112-6,w=l.v*420,s=still?0:Math.sin(t/260+i)*Math.min(5,Math.abs(w)*.25);paths[i].setAttribute('d',l.p<.003?'':`M0-10H100V${y+s}C82 ${y+w*.35-s} 70 ${y+w*1.1} 50 ${y+w}S18 ${y+w*.25+s} 0 ${y-s}Z`)});
  const q=L[2].p;$('n').style.visibility=q>.3?'visible':'hidden';btn.forEach((b,i)=>{const g=open&&q>.42+i*.09?1:0;fade[i]+=(g-fade[i])*(still?1:.13);b.style.opacity=fade[i];b.style.transform=`translateY(${(1-fade[i])*60}px) rotate(${(1-fade[i])*5}deg)`});requestAnimationFrame(f)});
-if(location.hash=='#demo'&&!still){toggle(true);setInterval(()=>{if(open)go((cur+1)%4);toggle(!open)},2600)}
+// Preview mode: with #demo in the address it plays by itself, and waits while someone is using it.
+let idle=-9e9;const demo=()=>location.hash=='#demo'&&!still&&performance.now()-idle>4000;for(const k of['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>idle=performance.now(),{capture:true,passive:true});
+if(demo())toggle(true);setInterval(()=>{if(!demo())return;if(open)go((cur+1)%4);toggle(!open)},2000);
 </script></body></html>

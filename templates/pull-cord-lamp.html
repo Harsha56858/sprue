@@ -27,4 +27,7 @@ requestAnimationFrame(function f(t){const W=innerWidth,H=innerHeight,wide=W>H,S=
  Av*=.994;A+=Av;g+=(on-g)*.2;B.setProperty('--on',g.toFixed(3));B.setProperty('--lx',lx+'px');B.setProperty('--ly',ly+60*S+'px');
  $('wire').setAttribute('d',`M${X} -10L${lx} ${ly-70*S}`);$('lamp').setAttribute('transform',`translate(${lx} ${ly}) rotate(${-A*57}) scale(${S})`);$('gl').setAttribute('opacity',g);$('bulb').setAttribute('fill',g>.5?'#fffbe0':'#8d8a78');
  $('cord').setAttribute('d','M'+c.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join('L'));$('cord').setAttribute('stroke',g>.5?'#2b1408':'#fff6df');const e=c[N-1],q=c[N-2];$('k').setAttribute('transform',`translate(${e.x} ${e.y}) rotate(${Math.atan2(e.y-q.y,e.x-q.x)*57.3-90})`);requestAnimationFrame(f)});
+// Preview mode: with #demo in the address it plays by itself, and waits while someone is using it.
+let idle=-9e9;const demo=()=>location.hash=='#demo'&&!still&&performance.now()-idle>4000;for(const k of['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>idle=performance.now(),{capture:true,passive:true});
+setInterval(()=>{if(demo()&&!drag){flip();Av+=.006}},2200);
 </script></body></html>

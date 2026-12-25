@@ -27,4 +27,7 @@ requestAnimationFrame(function f(t){night+=(goal-night)*(still?1:.05);if(!still&
  for(const c of cars)if(!still){c.p+=c.v;if(c.p<0)c.p=G-.1;if(c.p>G-.1)c.p=0}
  for(let s=0;s<G*2-1;s++)for(let j=0;j<G;j++){const i=s-j;if(i<0||i>=G)continue;const b=B[id(i,j)];if(b.at>0)b.at--;else if(still)b.h=b.f;else{b.v=(b.v+(b.f-b.h)*.05)*.82;b.h+=b.v}if(!b.road)house(b,t);else for(const c of cars){const lane=c.v>0?.62:.26,ci=c.ax?c.p:c.l+lane,cj=c.ax?c.l+(1-lane):c.p;if(Math.floor(ci)==i&&Math.floor(cj)==j){const L=.17,q=(a,d,z)=>P(ci+(c.ax?a:d),cj+(c.ax?d:a),z),z=2*u,h=8*u;poly(tone(c.c),q(-L,.08,z),q(L,.08,z),q(L,.08,z+h),q(-L,.08,z+h));poly(tone('#b9a6ad'),q(L,-.08,z),q(L,.08,z),q(L,.08,z+h),q(L,-.08,z+h));poly(tone(c.c),q(-L,-.08,z+h),q(L,-.08,z+h),q(L,.08,z+h),q(-L,.08,z+h));if(night>.4){const[l,r]=q(c.v>0?L:-L,0,z+4*u);x.fillStyle='rgba(255,236,160,.8)';x.beginPath();x.arc(l,r,4*u,0,7);x.fill()}}}}
  requestAnimationFrame(f)});
+// Preview mode: with #demo in the address it plays by itself, and waits while someone is using it.
+let idle=-9e9;const demo=()=>location.hash=='#demo'&&!still&&performance.now()-idle>4000;for(const k of['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>idle=performance.now(),{capture:true,passive:true});
+let beat=0;setInterval(()=>{if(!demo())return;const l=B.filter(b=>!b.road&&!b.tree);for(let q=0;q<3;q++)add(l[Math.random()*l.length|0]);if(++beat%12==0)document.getElementById('d').click()},380);
 </script></body></html>

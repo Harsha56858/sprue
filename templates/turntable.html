@@ -27,8 +27,11 @@ $('go').onclick=()=>{start();ac.resume();on=!on;$('go').textContent=on?'Pause':'
 const ang=e=>{const r=disc.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)};
 disc.onpointerdown=e=>{start();ac.resume();drag=ang(e);disc.setPointerCapture(e.pointerId)};let pull=0;disc.onpointermove=e=>{if(drag===null)return;let d=ang(e)-drag;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;drag=ang(e);pull+=d};disc.onpointerup=disc.onpointercancel=()=>drag=null;
 load();requestAnimationFrame(function f(t){const dt=Math.min(.05,(t-last)/1000)||.016;last=t;const FULL=3.49,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- if(drag!==null){v=pull/dt;a+=pull;pull=0}else{const goal=on?FULL*$('sp').value:ac||calm?0:.5;v+=(goal-v)*(on?.07:.035);a+=v*dt}
+ if(drag!==null){v=pull/dt;a+=pull;pull=0}else{const goal=on||(demo()&&!ac)?FULL*$('sp').value:ac||calm?0:.5;v+=(goal-v)*(on?.07:.035);a+=v*dt}
  if(src)src.playbackRate.setTargetAtTime(Math.min(4,Math.abs(v)/FULL),ac.currentTime,.015);
- arm+=((on?9+Math.sin(t/900)*.4:-14)-arm)*.08;$('arm').setAttribute('transform',`rotate(${arm} 352 62)`);disc.setAttribute('transform',`rotate(${a*57.2958} 180 205)`);
- if(an)an.getByteFrequencyData(data);bars.forEach((b,i)=>b.style.transform=`scaleY(${Math.max(.05,data?data[i]/255:.12+.1*Math.sin(t/300+i))})`);requestAnimationFrame(f)});
+ arm+=((on||(demo()&&!ac)?9+Math.sin(t/900)*.4:-14)-arm)*.08;$('arm').setAttribute('transform',`rotate(${arm} 352 62)`);disc.setAttribute('transform',`rotate(${a*57.2958} 180 205)`);
+ if(an)an.getByteFrequencyData(data);bars.forEach((b,i)=>b.style.transform=`scaleY(${Math.max(.05,data?data[i]/255:demo()?.5+.4*Math.sin(t/140+i*1.7):.12+.1*Math.sin(t/300+i))})`);requestAnimationFrame(f)});
+// Preview mode: with #demo in the address it plays by itself, and waits while someone is using it.
+let idle=-9e9;const demo=()=>location.hash=='#demo'&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&performance.now()-idle>4000;for(const k of['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>idle=performance.now(),{capture:true,passive:true});
+setInterval(()=>{if(demo()&&!ac)$('next').click()},3600);
 </script></body></html>

@@ -27,4 +27,7 @@ function draw(g,t){const H=40+g*400,sway=still?0:Math.sin(t/1300)*(3+g*13),P=u=>
  const bloom=Math.max(0,Math.min(1,(g-.55)*3)),[x,y]=P(1);if(bloom>0)o+=`<g transform="translate(${x} ${y}) rotate(${sway}) scale(${bloom})">${[...Array(9)].map((_,i)=>`<ellipse cx="0" cy="-38" rx="16" ry="32" fill="${i%2?'#fff':'#ffe6ee'}" transform="rotate(${i*40})"/>`).join('')}<circle r="21" fill="#f3b52c"/></g>`;
  $('plant').innerHTML=`<path d="${d}" fill="none" stroke="#246632" stroke-width="${7+g*8}" stroke-linecap="round"/>`+o}
 show();requestAnimationFrame(function f(t){const goal=.08+.92*Math.sqrt((n-1)/59);vel=(vel+(goal-grow)*.035)*.84;grow=still?goal:grow+vel;const c=cost();shown+=(c-shown)*(still?1:.2);if(Math.abs(c-shown)<.5)shown=c;$('p').textContent='$'+Math.round(shown);draw(Math.max(0,grow),t);requestAnimationFrame(f)});
+// Preview mode: with #demo in the address it plays by itself, and waits while someone is using it.
+let idle=-9e9;const demo=()=>location.hash=='#demo'&&!still&&performance.now()-idle>4000;for(const k of['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>idle=performance.now(),{capture:true,passive:true});
+let went=1.1;setInterval(()=>{if(!demo())return;went+=.02;n=Math.round(30.5-29.5*Math.cos(went));$('r').value=n;show()},40);
 </script></body></html>

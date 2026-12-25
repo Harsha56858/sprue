@@ -27,4 +27,7 @@ document.getElementById('f').onsubmit=e=>{e.preventDefault();fill(document.getEl
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>fill(document.getElementById('w').value),200)});
 fill('play nicely');if(matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<600;i++)step();
 let last=0;requestAnimationFrame(function loop(t){let n=Math.min(3,Math.round((t-last)/16.7)||1);last=t;while(n--)step();requestAnimationFrame(loop)});
+// Preview mode: with #demo in the address it plays by itself, and waits while someone is using it.
+let idle=-9e9;const demo=()=>location.hash=='#demo'&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&performance.now()-idle>4000;for(const k of['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>idle=performance.now(),{capture:true,passive:true});
+setInterval(()=>{if(demo()&&!grab)for(const b of balls){b.vy-=7+Math.random()*13;b.vx+=(Math.random()-.5)*14}},2400);
 </script></body></html>

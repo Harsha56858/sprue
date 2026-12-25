@@ -28,6 +28,7 @@ let cur=-1;function frame(t){const max=story.offsetHeight-innerHeight,p=cl(scrol
  $('#boat').setAttribute('transform',`translate(${(q-.12)*520} ${Math.sin(t/900)*6}) rotate(${Math.sin(t/1200)*2.4} 800 690)`);
  const n=seg(q,.55,.92);$('#sun').setAttribute('cy',400+seg(q,.3,.85)*330);$('#s1').setAttribute('stop-color',mix([255,179,92],[18,16,62],n));$('#s2').setAttribute('stop-color',mix([255,122,89],[122,46,104],n));$('#stars').setAttribute('opacity',n);$('#glint').setAttribute('opacity',.75*(1-n));
  const o=(id,a,b,c,d)=>{const e=$(id);e.style.opacity=seg(q,a,b)*(1-seg(q,c,d));e.style.transform=`translateY(${(1-seg(q,a,b))*50-seg(q,c,d)*50}px)`};o('#a',-1,-.5,.05,.13);o('#a2',-1,-.5,.04,.1);o('#b',.3,.37,.47,.53);o('#c',.54,.6,.69,.75);o('#d',.8,.88,2,3);requestAnimationFrame(frame)}requestAnimationFrame(frame);
-// Preview mode: add #demo to the address and the page scrolls itself.
-if(location.hash=='#demo'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const t0=performance.now();setInterval(()=>{const s=((performance.now()-t0)/9000+.12)%2;scrollTo(0,(s<1?s:2-s)*(story.offsetHeight-innerHeight))},16)}
+// Preview mode: with #demo in the address it plays by itself, and waits while someone is using it.
+let idle=-9e9;const demo=()=>location.hash=='#demo'&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&performance.now()-idle>4000;for(const k of['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>idle=performance.now(),{capture:true,passive:true});
+let y=0,dir=1;setInterval(()=>{const m=story.offsetHeight-innerHeight;if(!demo()){y=scrollY;return}y=Math.max(m*.04,Math.min(m,y+dir*m/520));if(y>=m)dir=-1;if(y<=m*.04)dir=1;scrollTo(0,y)},16);
 </script></body></html>

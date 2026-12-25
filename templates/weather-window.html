@@ -12,7 +12,7 @@ const B=W.map((o,k)=>{const b=document.createElement('button');b.textContent=o.n
 function pick(k,u){i=k;if(u)touched=performance.now();B.forEach((b,j)=>b.setAttribute('aria-pressed',j==k));document.getElementById('s').textContent=W[k].s;document.querySelector('main').style.setProperty('--ink',W[k].ink)}pick(0);
 const size=()=>{const d=Math.min(devicePixelRatio,1.5);w=innerWidth;h=innerHeight;cv.width=w*d;cv.height=h*d;x.setTransform(d,0,0,d,0,0)};addEventListener('resize',size);size();const rgb=(a,o=0,k=1)=>`rgb(${a[o]*k|0},${a[o+1]*k|0},${a[o+2]*k|0})`;
 function hill(y,a,p,k){x.beginPath();x.moveTo(0,h);for(let q=0;q<=w+24;q+=24)x.lineTo(q,h*y+Math.sin(q/w*5+p)*h*a+Math.sin(q/w*11+p*2)*h*a*.3);x.lineTo(w,h);x.fillStyle=rgb(c.hill,0,k);x.fill()}
-requestAnimationFrame(function f(t){const dt=Math.min(40,t-last)/16.7;last=t;if(!still&&t-touched>9000&&t%6000<dt*16.7)pick((i+1)%5);const g=W[i],e=still?1:.035*dt;for(const k of['sun','cl','ra','sn','w'])c[k]+=(g[k]-c[k])*e;c.st+=((g.st||0)-c.st)*e;c.sky=c.sky.map((v,k)=>v+(g.sky[k]-v)*e);c.hill=c.hill.map((v,k)=>v+(g.hill[k]-v)*e);deg+=(g.d-deg)*(still?1:.09);document.getElementById('d').textContent=Math.round(deg)+'°';
+requestAnimationFrame(function f(t){const dt=Math.min(40,t-last)/16.7;last=t;if(!still&&!demo()&&t-touched>9000&&t%6000<dt*16.7)pick((i+1)%5);const g=W[i],e=still?1:.035*dt;for(const k of['sun','cl','ra','sn','w'])c[k]+=(g[k]-c[k])*e;c.st+=((g.st||0)-c.st)*e;c.sky=c.sky.map((v,k)=>v+(g.sky[k]-v)*e);c.hill=c.hill.map((v,k)=>v+(g.hill[k]-v)*e);deg+=(g.d-deg)*(still?1:.09);document.getElementById('d').textContent=Math.round(deg)+'°';
  const s=x.createLinearGradient(0,0,0,h);s.addColorStop(0,rgb(c.sky));s.addColorStop(.8,rgb(c.sky,3));x.fillStyle=s;x.fillRect(0,0,w,h);const T=still?0:t,m=Math.min(w,h);
  x.save();x.translate(w*.74,h*((w<700?.46:.3)+(1-c.sun)*.75));x.fillStyle='#ffd23f';x.rotate(T/9000);for(let k=0;k<12;k++){x.rotate(Math.PI/6);x.beginPath();x.moveTo(-m*.022,-m*.16);x.lineTo(0,-m*(.205+.012*Math.sin(T/500+k)));x.lineTo(m*.022,-m*.16);x.fill()}x.beginPath();x.arc(0,0,m*.135,0,7);x.fillStyle='#fff0a8';x.fill();x.restore();
  hill(.68,.055,1,.86);
@@ -24,4 +24,7 @@ requestAnimationFrame(function f(t){const dt=Math.min(40,t-last)/16.7;last=t;if(
  for(let k=rings.length;k--;){const r=rings[k];r[2]+=.05*dt;if(r[2]>1){rings.splice(k,1);continue}x.strokeStyle=`rgba(225,240,255,${(1-r[2])*.7*c.ra})`;x.beginPath();x.ellipse(r[0],r[1],r[2]*13,r[2]*4,0,0,7);x.stroke()}
  if(c.sn>.02){x.fillStyle=`rgba(255,255,255,${c.sn})`;x.beginPath();for(const o of drops){if(!still){o.y+=.0032*o.z*dt;o.x+=(Math.sin(T/900+o.p)*.0009+.0004*c.w)*dt}if(o.y>1){o.y=-.02;o.x=Math.random()}const r=1.4+o.z*3.4,a=((o.x%1)+1)%1*w;x.moveTo(a+r,o.y*h);x.arc(a,o.y*h,r,0,7)}x.fill()}
  if(flash>0){x.fillStyle=`rgba(255,250,225,${flash*.35})`;x.fillRect(0,0,w,h);flash-=.09*dt}requestAnimationFrame(f)});
+// Preview mode: with #demo in the address it plays by itself, and waits while someone is using it.
+let idle=-9e9;const demo=()=>location.hash=='#demo'&&!still&&performance.now()-idle>4000;for(const k of['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>idle=performance.now(),{capture:true,passive:true});
+setInterval(()=>{if(demo())pick((i+1)%5)},2600);
 </script></body></html>
