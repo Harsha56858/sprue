@@ -1,0 +1,10 @@
+// Colour and picture for each group in data/tools.json, in the same order.
+window.JOBS = [
+['ui', '#2749e6', '#fff', '<rect x="5" y="7" width="38" height="13" rx="4" fill="#fff"/><circle cx="36" cy="13.500" r="4" fill="#ffd21f"/><rect x="5" y="25" width="17" height="17" rx="4" fill="#8fa3ff"/><rect x="26" y="25" width="17" height="17" rx="4" fill="#ffd21f"/>'],
+['web', '#ffd21f', '#11142a', '<path d="M5 40H43" stroke="#11142a" stroke-width="4" stroke-linecap="round"/><path d="M7 36C10 12 21 12 24 35C27 20 33 20 35 27" fill="none" stroke="#11142a" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="36" cy="21" r="8" fill="#e2333f"/>'],
+['video', '#0b7d5d', '#fff', '<rect x="5" y="18" width="38" height="24" rx="4" fill="#fff"/><path d="M5 16L41 6L43 13L7 23Z" fill="#ffd21f"/><path d="M13 14L18 19.500M23 11L28 16.500M33 8.500L38 14" stroke="#11142a" stroke-width="3.500"/><path d="M20 24.500V37L31 30.700Z" fill="#0b7d5d"/>'],
+['animation', '#ff8a3d', '#11142a', '<rect x="12" y="5" width="30" height="24" rx="3" fill="#ffd9bd"/><rect x="8" y="11" width="30" height="24" rx="3" fill="#ffeadb"/><rect x="4" y="17" width="30" height="25" rx="3" fill="#fff"/><circle cx="14" cy="30" r="5" fill="#2749e6"/><path d="M44 18L30 36L24 39L25 32L39 14Z" fill="#11142a"/>'],
+['footage', '#7ad7ff', '#11142a', '<rect x="5" y="8" width="38" height="32" rx="4" fill="#fff"/><circle cx="33" cy="18" r="5" fill="#ffb51f"/><path d="M9 36L20 20L28 31L32 26L39 36Z" fill="#0b7d5d"/>'],
+['design', '#b99bff', '#11142a', '<path d="M24 5L36 26L28 40H20L12 26Z" fill="#fff"/><path d="M24 7V25" stroke="#11142a" stroke-width="3"/><circle cx="24" cy="27" r="3.500" fill="#11142a"/><rect x="17" y="38" width="14" height="6" rx="2" fill="#e2333f"/>'],
+['build', '#11142a', '#fff', '<path d="M24 4Q35 13 34 31H14Q13 13 24 4Z" fill="#fff"/><circle cx="24" cy="18" r="4.500" fill="#2749e6"/><path d="M14 23L7 34L15 33ZM34 23L41 34L33 33Z" fill="#8fa3ff"/><path d="M19 34H29L24 45Z" fill="#ffd21f"/>']
+].map(([id, c, t, d]) => ({ id, c, t, svg: `<svg viewBox="0 0 48 48" aria-hidden="true">${d}</svg>` }));

@@ -44,3 +44,14 @@ dialog{width:100vw;height:100dvh;border-radius:0}
 .peek button{flex:none;width:112px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:1.25;text-align:left;scroll-snap-align:start}
 .peek img{display:block;width:112px;height:70px;object-fit:cover;border-radius:10px;margin-bottom:6px}
 #none .btn{margin:12px 0 0;display:block}
+
+/* Animation videos */
+.film,.film.wide{grid-template-columns:minmax(0,1fr)}.film video{max-height:72svh;object-fit:contain}.film p{flex:none;max-height:250px}
+
+.nav .logo{display:flex;align-items:center;min-height:44px}
+
+/* Free tools */
+.go .btn{width:100%}.jobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.jobs>*{flex-direction:row;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;min-height:64px}.jobs svg{width:34px;height:34px;margin:0;flex:none}.jobs b{font-size:15px;flex:1}.jobs span{display:none}.pick span{display:block;margin:0;padding:0;font-size:15px}
+.thead>p{margin-bottom:22px;font-size:17px}
+.tbar{top:60px;padding:10px 16px}.tbar>div{gap:4px 14px;justify-content:space-between}.tbar input[type=search]{width:100%}.tbar .found{flex:0 1 auto;font-size:16px}.tbar .found b{font-size:21px}.sw{font-size:15px;gap:8px}
+.tlist section{padding-top:32px}.tlist h2{font-size:22px}.tlist li a{min-height:0}

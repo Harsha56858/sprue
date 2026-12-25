@@ -1,78 +1,89 @@
 [
-{
-"id": "anime-reunion",
-"name": "Anime reunion",
-"c": [
-"#26304f",
-"#ffb7c9"
-],
-"ratio": "16:9",
-"prompt": "Hand-drawn anime film look, one 15 second sequence with four shots. Shot one: a ruined city street at night in the rain, a boy with a backpack faces a girl who has turned into a monster. Shot two: slow push in on his face as tears fall. Shot three: he drops everything, runs to her and holds her tightly. Shot four: a hard cut to the past, the same two laughing under cherry blossom in warm daylight. Cold blue for the ruins, soft pink and green for the memory. No dialogue, quiet piano."
-},
-{
-"id": "paper-boat",
-"name": "Paper boat in the rain",
-"c": [
-"#2f7f9e",
-"#ffd166"
-],
-"scene": "boat",
-"ratio": "16:9",
-"prompt": "A folded newspaper boat rides rainwater along a stone street gutter at dusk. The camera sits at water level and tracks beside it for the whole shot. Warm shop windows reflect in the ripples, drops hit the water around the boat, and it tips slightly as it passes a drain. Real miniature photography, shallow focus, soft rain sound. One continuous 8 second shot."
-},
-{
-"id": "logo-assembly",
-"name": "Logo built by hand",
-"c": [
-"#ff5a36",
-"#fff1d6"
-],
-"scene": "blocks",
-"ratio": "1:1",
-"prompt": "Stop motion, shot from directly above on a cream paper table. Coloured paper shapes slide in from every edge, bump, turn and settle into place until they form [your logo]. Animate on twos at 12 frames a second with tiny position jitter. Real cut-paper edges and soft shadows from one lamp at the top left. The last piece lands on the final beat, then hold still for one second."
-},
-{
-"id": "product-splash",
-"name": "Product splash",
-"c": [
-"#e2447a",
-"#ffd9e6"
-],
-"scene": "drop",
-"ratio": "9:16",
-"prompt": "A [product] drops into a pool of glossy pink liquid in extreme slow motion. The crown of the splash rises around it, freezes for half a second while the camera moves a quarter circle, then falls. One large softbox from the left and a clean pink backdrop. The label stays sharp and readable the whole time. 6 seconds, vertical."
-},
-{
-"id": "cutaway-rocket",
-"name": "Rocket cutaway",
-"c": [
-"#1b2a6b",
-"#ff8a3d"
-],
-"scene": "rocket",
-"ratio": "9:16",
-"prompt": "A flat illustrated cutaway of a rocket standing on its pad. The outer skin peels away layer by layer to show the fuel tanks, the pumps and the crew cabin. Each part glows for a moment as it is revealed. Then the skin closes, the engines light and the rocket leaves the top of the frame. Clean vector shapes, navy sky, orange accents, no text. 10 seconds."
-},
-{
-"id": "day-to-night",
-"name": "One street, one day",
-"c": [
-"#f28f3b",
-"#2b1b5a"
-],
-"scene": "city",
-"ratio": "16:9",
-"prompt": "A locked-off wide view of a small corner cafe across a full day in 10 seconds. Shadows sweep over the pavement, awnings open, people blur past, a shower comes and goes, and the lamps turn on one by one as the sky goes from peach to deep violet. The building never moves. Painterly 3D animation with soft edges and warm light."
-},
-{
-"id": "kinetic-word",
-"name": "One word that moves",
-"c": [
-"#ffd400",
-"#141414"
-],
-"scene": "word",
-"ratio": "9:16",
-"prompt": "Kinetic typography of the single word STRETCH in very heavy black letters on solid yellow. The letters pull apart like rubber, snap back, squash on the beat, then stretch until they fill the frame from edge to edge. Strong easing with overshoot, no other elements, in time with a 110 beats per minute rhythm. 5 seconds, loops cleanly."
-}
+ {
+  "id": "storm-chase-part-one",
+  "name": "Storm chase, part one",
+  "c": [
+   "#22304a",
+   "#ff4a3d"
+  ],
+  "ratio": "9:16",
+  "prompt": "Hand-drawn 2D anime film look: clean ink lines, painted clouds, bright green grass bending in the wind, fast smear frames on every big move. Vertical 9:16, 15 seconds. A windy green hillside under a dark, heavy storm sky.\n\nFighter: [a tall young man with spiky white hair, a long dark navy coat and a black blindfold, always calm and smiling].\nRunner: [a small round robot animal with a white belly pocket full of gadgets, always panicking].\nKeep both looking exactly the same in every shot.\n\n0 to 3 seconds. Low camera tracking beside the runner as it sprints left through the grass. Lightning flashes and the fighter lands behind it, kicking up dirt. The runner screams, skids to a stop, reaches into its pocket, and a giant red boxing glove on a metal spring bursts out towards the fighter.\n3 to 4 seconds. Low angle on the fighter. He leans aside and the glove misses his head. Speed lines.\n4 to 5 seconds. The glove slams into the ground in the foreground. Dust and rocks fly, leaving a deep crater with the fighter crouched behind it.\n5 to 6 seconds. Medium shot. The fighter grins and raises one finger. A bright red spark glows at the tip and lights his face.\n6 to 7.5 seconds. Wide shot. A red bolt chases the runner across the field and explodes. The runner tumbles upside down into a small crater with black smoke behind it.\n7.5 to 10 seconds. The fighter lifts his open hand and a glowing blue orb forms above it. The camera tilts up with the orb. Rocks float off the ground and the clouds twist into a huge spiral around the light. The runner clings to a cliff edge.\n10 to 13 seconds. The rocks crash down and dust fills the frame. It clears, and the fighter is standing still with one hand in his pocket and lightning behind him.\n13 to 15 seconds. Extreme close-up. He hooks a thumb under the blindfold and lifts it to show one glowing ice-blue eye. He smiles. Hold.\n\nColours: slate blue and grey sky, vivid green grass, with red and then electric blue as the only bright lights. No text, no captions.",
+  "page": "animation"
+ },
+ {
+  "id": "storm-chase-part-two",
+  "name": "Storm chase, part two",
+  "c": [
+   "#2a1e4f",
+   "#b18cff"
+  ],
+  "ratio": "9:16",
+  "prompt": "Hand-drawn 2D anime film look: clean ink lines, painted clouds, bright green grass bending in the wind, fast smear frames on every big move. Vertical 9:16, 15 seconds. A windy green hillside under a dark, heavy storm sky.\n\nFighter: [a tall young man with spiky white hair, a long dark navy coat and a black blindfold, always calm and smiling].\nRunner: [a small round robot animal with a white belly pocket full of gadgets, always panicking].\nKeep both looking exactly the same in every shot.\n\nStart on the last frame of part one.\n\n0 to 1.5 seconds. Extreme close-up. The fighter pushes the blindfold up off both glowing ice-blue eyes and laughs as a violet aura flares around him. Embers drift past.\n1.5 to 5 seconds. Wide shot on the hill. He drops into a low stance with violet energy in one fist, then strikes. The runner spins into a blue and white blur, stops dizzy, sees the fighter standing right behind it, and runs at the camera.\n5 to 7 seconds. The runner stands still and whistles innocently with a tiny propeller spinning on its head, then shoots up into the storm. Violet lightning chases it through the clouds and the fighter leaps up beside it, smiling.\n7 to 10.5 seconds. The runner swoops back down to the grass and dives out of a bright pink door standing alone in the field. A violet blast tears up the ground, the fighter steps through the same door, and the runner peeks out from behind it, over his shoulder.\n10.5 to 13 seconds. Low angle. The fighter stands on a mound with one arm raised while the sky spirals violet above him. He pulls the light down into a huge glowing violet sphere. The runner stands small beside him, worried.\n13 to 13.5 seconds. Close on the runner. It pulls a small glowing gold gadget from its pocket and braces with one foot up.\n13.5 to 15 seconds. Wide shot. The violet beam hits the gold gadget. A white-gold burst and one clean shock ring fill the frame. Cut on the brightest moment.\n\nColours: slate grey storm, vivid green grass, violet for the fighter, gold for the runner. No text, no captions.",
+  "page": "animation"
+ },
+ {
+  "id": "anime-reunion",
+  "name": "Anime reunion",
+  "c": [
+   "#26304f",
+   "#ffb7c9"
+  ],
+  "ratio": "16:9",
+  "prompt": "Hand-drawn anime film look, one 15 second sequence with four shots. Shot one: a ruined city street at night in the rain, a boy with a backpack faces a girl who has turned into a monster. Shot two: slow push in on his face as tears fall. Shot three: he drops everything, runs to her and holds her tightly. Shot four: a hard cut to the past, the same two laughing under cherry blossom in warm daylight. Cold blue for the ruins, soft pink and green for the memory. No dialogue, quiet piano."
+ },
+ {
+  "id": "logo-assembly",
+  "name": "Logo built by hand",
+  "c": [
+   "#ff5a36",
+   "#fff1d6"
+  ],
+  "scene": "blocks",
+  "ratio": "1:1",
+  "prompt": "Stop motion, shot from directly above on a cream paper table. Coloured paper shapes slide in from every edge, bump, turn and settle into place until they form [your logo]. Animate on twos at 12 frames a second with tiny position jitter. Real cut-paper edges and soft shadows from one lamp at the top left. The last piece lands on the final beat, then hold still for one second."
+ },
+ {
+  "id": "product-splash",
+  "name": "Product splash",
+  "c": [
+   "#e2447a",
+   "#ffd9e6"
+  ],
+  "scene": "drop",
+  "ratio": "9:16",
+  "prompt": "A [product] drops into a pool of glossy pink liquid in extreme slow motion. The crown of the splash rises around it, freezes for half a second while the camera moves a quarter circle, then falls. One large softbox from the left and a clean pink backdrop. The label stays sharp and readable the whole time. 6 seconds, vertical."
+ },
+ {
+  "id": "cutaway-rocket",
+  "name": "Rocket cutaway",
+  "c": [
+   "#1b2a6b",
+   "#ff8a3d"
+  ],
+  "scene": "rocket",
+  "ratio": "9:16",
+  "prompt": "A flat illustrated cutaway of a rocket standing on its pad. The outer skin peels away layer by layer to show the fuel tanks, the pumps and the crew cabin. Each part glows for a moment as it is revealed. Then the skin closes, the engines light and the rocket leaves the top of the frame. Clean vector shapes, navy sky, orange accents, no text. 10 seconds."
+ },
+ {
+  "id": "day-to-night",
+  "name": "One street, one day",
+  "c": [
+   "#f28f3b",
+   "#2b1b5a"
+  ],
+  "scene": "city",
+  "ratio": "16:9",
+  "prompt": "A locked-off wide view of a small corner cafe across a full day in 10 seconds. Shadows sweep over the pavement, awnings open, people blur past, a shower comes and goes, and the lamps turn on one by one as the sky goes from peach to deep violet. The building never moves. Painterly 3D animation with soft edges and warm light."
+ },
+ {
+  "id": "kinetic-word",
+  "name": "One word that moves",
+  "c": [
+   "#ffd400",
+   "#141414"
+  ],
+  "scene": "word",
+  "ratio": "9:16",
+  "prompt": "Kinetic typography of the single word STRETCH in very heavy black letters on solid yellow. The letters pull apart like rubber, snap back, squash on the beat, then stretch until they fill the frame from edge to edge. Strong easing with overshoot, no other elements, in time with a 110 beats per minute rhythm. 5 seconds, loops cleanly."
+ }
 ]

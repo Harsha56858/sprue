@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1+Code&family=M+PLUS+2:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="phone.css" media="(max-width:760px)"></head><body>
 <a class="skip" href="#templates">Skip to templates</a>
-<nav class="nav"><a class="logo" href="#top">Sprue</a><div><a href="#templates">Templates</a><a href="video.html">Claude video</a><a href="skills.html">Claude skills</a><a href="#animation">Animation</a><a href="#tools">Free tools</a></div></nav>
+<nav class="nav"><a class="logo" href="#top">Sprue</a><div><a href="#templates">Templates</a><a href="video.html">Claude video</a><a href="skills.html">Claude skills</a><a href="#animation">Animation</a><a href="tools.html">Free tools</a></div></nav>
 <header class="hero" id="top"><canvas id="kit" aria-hidden="true"></canvas><div class="say"><h1>Snap off a great interface</h1><p>Original UI templates you can play with, copy and ship. Plus video skills for Claude, animation prompts and the best free tools.</p><div class="row"><a class="btn y" href="#templates">Browse templates</a><a class="btn o" href="video.html">Edit videos with Claude</a></div></div></header>
 <main>
 <section id="templates" class="band"><div class="head"><h2>UI templates</h2><p>Each one is a single HTML file with no libraries. Open one to try it.</p></div>
@@ -16,11 +16,11 @@
 <section id="skills" class="band"><div class="head"><h2>Video skills for Claude</h2><p>Type one line in Claude Code and get an edited video back. Choose a skill to see it.</p></div>
 <div class="more"><div><b>Claude video editing and content creation</b>Watch the full videos, copy their prompts and download the skills.</div><div class="row"><a class="btn y" href="video.html">Open the video page</a><a class="btn w" href="skills.html">See all skills and repos</a></div></div>
 <div class="deck"><div class="stage" id="stage"></div><div class="list" id="slist"></div></div></section>
-<section id="animation" class="band"><div class="head"><h2>Animation prompts</h2><p>Paste one into a video model, then change the words in brackets.</p></div><div class="reel" id="reel"></div></section>
-<section id="tools" class="band"><div class="head"><h2>Free tools</h2><p>Links go to each maker's own site. Check their licence before you use it in paid work.</p></div><input id="tq" type="search" placeholder="Search tools" aria-label="Search tools"><p class="found" id="tfound" role="status"></p><div id="tlist"></div><p id="tnone" hidden>No tool matches that search.</p></section>
+<section id="animation" class="band"><div class="head"><h2>Animation prompts</h2><p>Each prompt was written shot by shot from the finished video. Paste it into a video model and change the words in brackets.</p></div><div id="films"></div><div class="head sub"><h3>More prompts to try</h3><p>The moving pictures here are small drawings of the idea, not videos made with the prompt.</p></div><div class="reel" id="reel"></div></section>
+<section id="tools" class="band"><div class="go"><div><h2><span id="tn">60</span> free tools, sorted by job</h2><p>Editors, icons, fonts, footage, hosting and more. Each one opens on its maker's own site.</p></div><a class="btn y" href="tools.html">Open free tools</a></div><div class="jobs" id="jobs"></div></section>
 </main>
 <footer class="band"><a class="logo" href="#top">Sprue</a><p>A sprue is the frame that holds the parts of a model kit until you snap them off. The templates here are free to use in personal and commercial projects.</p></footer>
 <dialog id="dlg" aria-labelledby="dn"><div class="dtop"><h2 id="dn"></h2><div class="tabs" role="group" aria-label="View"><button data-t="live">Preview</button><button data-t="code">Code</button><button data-t="prompt">Prompt</button></div><button class="x" id="dx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="dmid" id="dm"></div><div class="dbot"><p id="dl"></p><div class="row"><button class="btn w" id="dphone" aria-pressed="false">Phone size</button><a class="btn w" id="dzip" download>Download code</a><button class="btn w" id="dprompt">Copy prompt</button><button class="btn y" id="dcode">Copy code</button></div></div></dialog>
 <div id="toast" role="status"></div>
-<script src="site.data.js"></script><script src="nav.js"></script><script src="site.js"></script><script src="hero.js" defer></script>
+<script src="site.data.js"></script><script src="nav.js"></script><script src="jobs.js"></script><script src="site.js"></script><script src="hero.js" defer></script>
 </body></html>

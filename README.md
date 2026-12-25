@@ -18,10 +18,14 @@ Save it as `templates/my-template.html` with one `<style>` and one `<script>`, a
 
 The Claude skills page (`skills.html`) reads `data/repos.json`. Add an entry with the maker, licence and GitHub repo, then run `npm run build`.
 
+## Add a free tool
+
+The Free tools page (`tools.html`) reads `data/tools.json`: name, link, what it does, price, and optional extra search words. Colours and pictures for each job are in `jobs.js`, in the same order. Then run `npm run build`.
+
 ## Phone styles
 
 `phone.css` loads only on screens up to 760px wide. Everything else is in `site.css`.
 
 ## Publish
 
-Upload `index.html`, `video.html`, `skills.html` and everything else except `node_modules`, `src`, `data`, `tools`, `package.json`, `package-lock.json` and `build.mjs`.
+Upload `index.html`, `video.html`, `skills.html`, `tools.html` and everything else except `node_modules`, `src`, `data`, `tools`, `package.json`, `package-lock.json` and `build.mjs`.
