@@ -11,10 +11,47 @@ const exact = t => `${D.EXACT}\n\n# ${t.name}\n\n${t.prompt.split('\n\nExact sty
 const HOW = 'Unzip the folder, then open it in VS Code to see the code';
 /* templates */
 let kind = 'All'; const saved = store.get(), kinds = ['All', ...new Set(D.ui.map(t => t.kind)), 'Saved'], byId = Object.fromEntries(D.ui.map(t => [t.id, t]));
-$('#kinds').innerHTML = kinds.map(k => `<button aria-pressed="${k === kind}">${k}</button>`).join('');
-$('#kinds').onclick = e => { const b = e.target.closest('button'); if (!b) return; kind = b.textContent; for (const x of $('#kinds').children) x.setAttribute('aria-pressed', x === b); draw(); };
-$('#grid').innerHTML = D.ui.map(t => `<article class="card" data-id="${t.id}"><button class="shot" data-a="open" aria-label="Open ${esc(t.name)}"><img src="assets/posters/${t.id}.webp" alt="" width="960" height="600" loading="lazy"></button><div class="meta"><h3>${esc(t.name)}<span>${esc(t.tech)}</span></h3><p>${esc(t.line)}</p></div><div class="acts"><button data-a="code">Copy code</button><button data-a="prompt">Copy prompt</button><a data-a="get" href="${t.zip}" download>Download code</a><button class="fav" data-a="fav" aria-label="Save ${esc(t.name)}" aria-pressed="${saved.has(t.id)}"><svg viewBox="0 0 24 24"><path d="M12 20C4 14 3 10 3 8a4.6 4.6 0 0 1 9-1.500A4.600 4.600 0 0 1 21 8c0 2-1 6-9 12Z"/></svg></button></div></article>`).join('');
-function draw() { const q = $('#q').value.trim().toLowerCase(); let n = 0; for (const c of $('#grid').children) { const t = byId[c.dataset.id], ok = (kind === 'All' || (kind === 'Saved' ? saved.has(t.id) : t.kind === kind)) && `${t.name} ${t.line} ${t.kind} ${t.tech}`.toLowerCase().includes(q); c.hidden = !ok; c.style.display = ok ? '' : 'none'; n += ok; } $('#grid').style.display = n ? '' : 'none'; $('#none').hidden = !!n; $('#none').textContent = kind === 'Saved' && !q ? 'Nothing saved yet. Press the heart on a template to keep it here.' : 'No template matches. Try another word or choose All.'; }
+$('#kinds').innerHTML = kinds.map(k => `<button data-k="${k}" aria-pressed="${k === kind}">${k}</button>`).join('');
+$('#kinds').onclick = e => { const b = e.target.closest('button'); if (!b) return; kind = b.dataset.k; for (const x of $('#kinds').children) x.setAttribute('aria-pressed', x === b); draw(); };
+$('#grid').innerHTML = D.ui.map(t => `<article class="card" data-id="${t.id}"><button class="shot" data-a="open" aria-label="Open ${esc(t.name)}"><img src="assets/posters/${t.id}.webp" alt="" width="960" height="600" loading="lazy"></button><div class="meta"><h3><b data-m>${esc(t.name)}</b><span><i data-m>${esc(t.kind)}</i>, <i data-m>${esc(t.tech)}</i></span></h3><p data-m>${esc(t.line)}</p></div><div class="acts"><button data-a="code">Copy code</button><button data-a="prompt">Copy prompt</button><a data-a="get" href="${t.zip}" download>Download code</a><button class="fav" data-a="fav" aria-label="Save ${esc(t.name)}" aria-pressed="${saved.has(t.id)}"><svg viewBox="0 0 24 24"><path d="M12 20C4 14 3 10 3 8a4.6 4.6 0 0 1 9-1.500A4.600 4.600 0 0 1 21 8c0 2-1 6-9 12Z"/></svg></button></div></article>`).join('');
+/* live search: mark the matching letters, count per type, slide the matching cards together */
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+function mark(el, q) { const s = el.dataset.s ??= el.textContent, low = s.toLowerCase(), had = !!el.querySelector('mark'); let h = '', i = 0, j; if (q) while ((j = low.indexOf(q, i)) >= 0) { h += esc(s.slice(i, j)) + `<mark${had ? '' : ' class="new"'}>${esc(s.slice(j, j + q.length))}</mark>`; i = j + q.length; } el.innerHTML = h + esc(s.slice(i)); }
+function say(el, html) { if (el.innerHTML === html) return; el.innerHTML = html; const b = el.querySelector('b'); if (b && !calm.matches) b.animate([{ transform: 'translateY(-45%) scale(1.25)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,1.6,.4,1)' }); }
+const rank = (t, q) => !q ? 0 : t.name.toLowerCase().startsWith(q) ? 0 : t.name.toLowerCase().includes(q) ? 1 : t.kind.toLowerCase().includes(q) ? 2 : 3;
+function order(box, list) { if (list.some((x, i) => box.children[i] !== x)) box.append(...list); }
+const cardOf = Object.fromEntries([...$('#grid').children].map(c => [c.dataset.id, c]));
+function draw() {
+  const raw = $('#q').value.trim(), q = raw.toLowerCase(), cards = D.ui.map(t => cardOf[t.id]).sort((a, b) => rank(byId[a.dataset.id], q) - rank(byId[b.dataset.id], q)), chips = [...$('#kinds').children], was = new Map(), hits = [], per = {}; let n = 0;
+  if (!calm.matches) for (const c of [...cards, ...chips]) if (!c.hidden) was.set(c, c.getBoundingClientRect());
+  for (const c of cards) {
+    const t = byId[c.dataset.id], m = `${t.name}\n${t.line}\n${t.kind}\n${t.tech}`.toLowerCase().includes(q), inKind = kind === 'All' || (kind === 'Saved' ? saved.has(t.id) : t.kind === kind), ok = m && inKind;
+    if (m) for (const k of ['All', t.kind, saved.has(t.id) && 'Saved']) if (k) per[k] = (per[k] || 0) + 1;
+    c.hidden = !ok; c.style.display = ok ? '' : 'none'; if (ok) { n++; hits.push(t); for (const el of c.querySelectorAll('[data-m]')) mark(el, q); }
+  }
+  order($('#grid'), cards); $('#grid').style.display = n ? '' : 'none'; $('#none').hidden = !!n;
+  for (const b of $('#kinds').children) { const k = b.dataset.k; b.innerHTML = esc(k) + (q ? `<i>${per[k] || 0}</i>` : ''); b.classList.toggle('hit', q.length > 1 && k !== 'All' && k !== 'Saved' && k.toLowerCase().includes(q)); b.classList.toggle('nil', !!q && !per[k]); }
+  /* categories: All first, then the ones named like the search, then the most matches */
+  const at = b => b.dataset.k === 'All' ? -1e4 : !q ? 0 : (b.classList.contains('hit') ? -1e3 : 0) - (per[b.dataset.k] || 0);
+  order($('#kinds'), kinds.map(k => chips.find(b => b.dataset.k === k)).sort((a, b) => at(a) - at(b)));
+  const place = kind === 'All' ? '' : ` in ${esc(kind)}`;
+  say($('#found'), q ? (n ? `<b>${n}</b> ${n > 1 ? 'templates match' : 'template matches'} <q>${esc(raw)}</q>${place}` : `Nothing matches <q>${esc(raw)}</q>${place}`) : `<b>${n}</b> ${n === 1 ? 'template' : 'templates'}${place}`);
+  $('#none').innerHTML = kind === 'Saved' && !q ? 'Nothing saved yet. Press the heart on a template to keep it here.' : `No template matches <q>${esc(raw)}</q>${place}. <button class="btn y" id="wipe">Clear search</button>`;
+  $('#peek').innerHTML = q ? hits.map(t => `<button data-id="${t.id}" aria-label="Open ${esc(t.name)}"><img src="assets/posters/${t.id}.webp" alt="" width="96" height="60"><span>${esc(t.name)}</span></button>`).join('') : '';
+  if (!calm.matches) for (const b of chips) {
+    b.slide?.cancel(); const a = was.get(b), z = b.getBoundingClientRect(), dx = a.left - z.left, dy = a.top - z.top;
+    if (Math.abs(dx) + Math.abs(dy) > 1) b.slide = b.animate([{ transform: `translate(${dx}px,${dy}px)` }, {}], { duration: 460, easing: 'cubic-bezier(.2,1.25,.4,1)' });
+  }
+  if (!calm.matches) for (const c of cards) {
+    c.slide?.cancel(); if (c.hidden) continue; const a = was.get(c), b = c.getBoundingClientRect(); if (b.top > innerHeight * 1.5 || b.bottom < -innerHeight) continue;
+    const dx = a ? a.left - b.left : 0, dy = a ? a.top - b.top : 0; if (a && !dx && !dy) continue;
+    c.slide = c.animate(a ? [{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }] : [{ transform: 'scale(.86)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1)' });
+  }
+}
+$('#none').onclick = e => { if (e.target.id !== 'wipe') return; $('#q').value = ''; $('#kinds').firstElementChild.click(); $('#q').focus(); };
+$('#peek').onclick = e => { const b = e.target.closest('button'); if (b) location.hash = 'ui/' + b.dataset.id; };
+$('#q').onkeydown = e => { if (e.key === 'Enter') { e.target.blur(); $('#found').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }); } };
+draw();
 $('#q').oninput = draw;
 $('#grid').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; const t = byId[b.closest('.card').dataset.id]; ({ open: () => location.hash = 'ui/' + t.id, code: () => copy(t.code, 'Code'), prompt: () => copy(exact(t), 'Exact prompt'), get: () => toast(HOW), fav: () => { saved.has(t.id) ? saved.delete(t.id) : saved.add(t.id); store.set(saved); b.setAttribute('aria-pressed', saved.has(t.id)); toast(saved.has(t.id) ? 'Saved' : 'Removed'); if (kind === 'Saved') draw(); } })[b.dataset.a](); };
 // One template runs at a time: the card under the pointer or keyboard focus.
@@ -61,5 +98,6 @@ for (const m of document.querySelectorAll('.sc')) { if (m.tagName !== 'VIDEO') m
 
 /* tools */
 $('#tlist').innerHTML = D.tools.map(([g, l]) => `<div class="tg"><h3>${esc(g)}</h3><ul>${l.map(([n, u, d, f]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(d)}</span><em>${esc(f)}</em></a></li>`).join('')}</ul></div>`).join('');
-$('#tq').oninput = e => { const q = e.target.value.trim().toLowerCase(); let n = 0; for (const g of $('#tlist').children) { const all = g.querySelector('h3').textContent.toLowerCase().includes(q); let k = 0; for (const li of g.querySelectorAll('li')) { const ok = all || li.textContent.toLowerCase().includes(q); li.style.display = ok ? '' : 'none'; k += ok; } g.style.display = k ? '' : 'none'; n += k; } $('#tnone').hidden = !!n; };
+$('#tq').oninput = () => { const raw = $('#tq').value.trim(), q = raw.toLowerCase(); let n = 0; for (const g of $('#tlist').children) { const h = g.querySelector('h3'), all = h.textContent.toLowerCase().includes(q); mark(h, q); let k = 0; for (const li of g.querySelectorAll('li')) { const parts = [...li.querySelectorAll('b,span,em')], ok = all || parts.some(x => x.textContent.toLowerCase().includes(q)); li.style.display = ok ? '' : 'none'; if (ok) { k++; for (const x of parts) mark(x, q); } } g.style.display = k ? '' : 'none'; n += k; } $('#tnone').hidden = !!n; say($('#tfound'), q ? (n ? `<b>${n}</b> ${n > 1 ? 'tools match' : 'tool matches'} <q>${esc(raw)}</q>` : `Nothing matches <q>${esc(raw)}</q>`) : `<b>${n}</b> tools`); };
+$('#tq').oninput();
 }
