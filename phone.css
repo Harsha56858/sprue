@@ -1,0 +1,40 @@
+/* Phones and small screens only (760px and narrower). Desktop styles live in site.css. */
+
+/* Menu */
+.nav{height:60px;padding:0 16px}
+.nav.js .burger{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--d);color:#fff;font:inherit;font-weight:700}
+.burger svg{width:24px;height:24px}.burger path{stroke:var(--y);stroke-width:3;stroke-linecap:round;transform-origin:12px 12px;transition:transform .25s}
+.open .burger path:first-child{transform:translateY(4px) rotate(45deg)}.open .burger path:last-child{transform:translateY(-4px) rotate(-45deg)}
+.nav.js div{display:none}
+.nav.js.open div{display:grid;gap:0;position:absolute;left:0;right:0;top:60px;background:var(--b);padding:6px 16px 20px;max-height:calc(100dvh - 60px);overflow:auto;box-shadow:0 100vh 0 100vh #11142a99}
+.nav.js div a{font-size:23px;font-weight:700;padding:15px 4px;border-bottom:2px solid #4b68f2}
+
+/* Main page and template dialog */
+.sprue{--p:14px;--r:10px;border-radius:24px;gap:44px}
+.card::before{left:-20px;right:-20px;bottom:-27px}
+.card::after{top:-18px;bottom:-18px}
+.list button{grid-template-columns:minmax(0,1fr);gap:0}
+dialog{width:100vw;height:100dvh;border-radius:0}
+.dtop h2{font-size:20px}
+.tabs{order:3;width:100%}
+.tabs button{flex:1}
+.dbot p,#dphone{display:none}
+.dbot .row{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dbot .btn{padding:10px 6px;font-size:15px}
+.dbot #dcode{grid-column:1/-1;grid-row:1}
+.acts{flex-wrap:wrap}.acts [data-a=get]{flex:1 1 60%}
+.more .row,.more .btn{width:100%}
+
+/* Claude video page */
+.wall h3{font-size:17px;flex-basis:100%}
+.cp{width:100%;padding:10px 8px}
+.play svg{width:44px}
+.vside .btn,.vside .row{width:100%}
+.att{gap:10px}.cmd{padding-left:12px}
+
+/* Claude skills page */
+.stop{grid-template-columns:minmax(0,1fr)}
+.repo{grid-template-columns:minmax(0,1fr);border-radius:20px}.tag{padding:22px 20px}.lic{padding-top:12px}.does{padding:20px}.does .row .btn{width:100%}
+.parts{grid-template-columns:minmax(0,1fr)}.parts .btn,.own>.btn{width:100%}
+.apps a{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.apps span{grid-row:2}.apps i{grid-row:1/3;grid-column:2}
+.noweb ul{grid-template-columns:minmax(0,1fr)}

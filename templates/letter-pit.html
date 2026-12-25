@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Letter pit</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#ffc9de;color:#3a0b22;font:600 17px/1.5 "Trebuchet MS",sans-serif;overflow:hidden}
+#pit{position:fixed;inset:0;touch-action:none;user-select:none}
+.b{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-items:center;font-weight:900;cursor:grab;will-change:transform;box-shadow:inset -.12em -.12em 0 rgba(0,0,0,.13)}
+.b:active{cursor:grabbing}
+header{position:relative;z-index:1;pointer-events:none;padding:clamp(20px,4vw,48px);display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+p{margin:0;max-width:26ch}form{pointer-events:auto;display:flex;gap:8px}
+input,button{font:inherit;font-size:16px;padding:10px 16px;border-radius:99px;border:2px solid #3a0b22;background:#fff;color:#3a0b22;width:11em;max-width:46vw}button{width:auto;background:#3a0b22;color:#fff;cursor:pointer}
+</style></head><body><header><p>Pick up a letter and throw it. The others get out of the way.</p><form id="f"><input id="w" aria-label="Word to drop" maxlength="14" value="play nicely"><button>Drop it</button></form></header><div id="pit"></div>
+<script>
+const pit=document.getElementById('pit'),cols=[['#ff4d2e','#fff'],['#1f5eff','#fff'],['#ffd400','#3a0b22'],['#0b8f6a','#fff'],['#fff','#3a0b22'],['#7a1fd1','#fff']];
+let balls=[],grab=null,mx=0,my=0;
+function fill(word){pit.textContent='';balls=[];const chars=[...word.replace(/\s/g,'')];if(!chars.length)return;
+ const area=innerWidth*innerHeight,base=Math.min(Math.sqrt(area/(chars.length*3)/3.14)*.8,innerWidth*.13);
+ for(let k=0;k<3;k++)chars.forEach((ch,i)=>{const r=base*(k==0?1.25:.55+Math.random()*.4),el=document.createElement('div'),c=cols[(i+k*2)%cols.length];el.className='b';el.textContent=ch.toUpperCase();el.style.cssText=`width:${2*r}px;height:${2*r}px;font-size:${r*1.15}px;background:${c[0]};color:${c[1]}`;pit.append(el);
+  const b={el,r,x:r+Math.random()*(innerWidth-2*r),y:-r-Math.random()*innerHeight*1.1,vx:0,vy:0,a:(Math.random()-.5)*1.2,w:0};el.onpointerdown=e=>{grab=b;mx=e.clientX;my=e.clientY;pit.setPointerCapture(e.pointerId)};balls.push(b)})}
+pit.onpointermove=e=>{mx=e.clientX;my=e.clientY};pit.onpointerup=pit.onpointercancel=()=>grab=null;
+function step(){const W=innerWidth,H=innerHeight;
+ for(const b of balls){if(b===grab){b.vx=(mx-b.x)*.28;b.vy=(my-b.y)*.28}else{b.vy+=.42;b.vx*=.995}b.x+=b.vx;b.y+=b.vy}
+ for(let k=0;k<5;k++){for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){const a=balls[i],b=balls[j],dx=b.x-a.x,dy=b.y-a.y,s=a.r+b.r,d=Math.hypot(dx,dy)||1;if(d<s){const nx=dx/d,ny=dy/d,ma=a.r*a.r,mb=b.r*b.r,o=(s-d)/(ma+mb)*.8;a.x-=nx*o*mb;a.y-=ny*o*mb;b.x+=nx*o*ma;b.y+=ny*o*ma;const v=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(v<0){const q=-1.25*v/(ma+mb);a.vx-=nx*q*mb;a.vy-=ny*q*mb;b.vx+=nx*q*ma;b.vy+=ny*q*ma}}}
+  for(const b of balls){if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*.5}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)*.5}if(b.y>H-b.r){b.y=H-b.r;b.vy=Math.abs(b.vy)<1.5?0:-b.vy*.42;b.vx*=.985}}}
+ for(const b of balls){b.w+=(b.vx/b.r-b.w)*.12;b.a+=b.w;b.el.style.transform=`translate(${b.x-b.r}px,${b.y-b.r}px) rotate(${b.a}rad)`}}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();fill(document.getElementById('w').value)};
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>fill(document.getElementById('w').value),200)});
+fill('play nicely');if(matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<600;i++)step();
+let last=0;requestAnimationFrame(function loop(t){let n=Math.min(3,Math.round((t-last)/16.7)||1);last=t;while(n--)step();requestAnimationFrame(loop)});
+</script></body></html>

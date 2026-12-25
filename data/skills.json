@@ -1,0 +1,502 @@
+[
+{
+"id": "text-behind-reel",
+"name": "Text behind the speaker",
+"word": "DUET",
+"c": [
+"#e3141f",
+"#e9e9e9"
+],
+"group": "Example videos",
+"line": "Huge red words that sit behind the head, with cards and a coin.",
+"prompt": "/reel-motion-graphics Edit my-clip.mp4 on a light grey studio look. Put one huge heavy italic word in a dark-to-bright red gradient behind my head on each key point, with a thin italic lead-in line above it. Add small white cards with red borders, a red full-screen cutaway for the main offer, and end on a follow card with a moving cursor."
+},
+{
+"id": "window-layout-reel",
+"name": "Window layout reel",
+"word": "GUESS",
+"c": [
+"#3446f0",
+"#f2f1ee"
+],
+"group": "Example videos",
+"line": "The speaker moves between full screen, a window and a circle.",
+"prompt": "/reel-motion-graphics Edit my-clip.mp4 with an off-white, ink and electric blue palette. Switch between me full screen, me in a rounded window above clean white interface cards, and full blue slides. Use diagonal colour wipes between sections, bold headline words that end in a red full stop, and captions with one yellow key word."
+},
+{
+"id": "app-launch-promo",
+"name": "App launch promo, 30 seconds",
+"word": "LAUNCH",
+"c": [
+"#4a9af0",
+"#1d1e20"
+],
+"group": "Example videos",
+"line": "A phone, key lines and a product dashboard over a blue horizon.",
+"prompt": "/reel-motion-graphics Make a 30 second wide launch promo for [app]. Dark graphite background with a soft blue horizon glow. Open on a phone with notifications floating out of it, then light, thin headlines that blur in word by word. Show the dashboard as a tilted 3D panel with a cursor using two features, then end on the logo."
+},
+{
+"id": "app-tour-film",
+"name": "Product tour, 2 minutes",
+"word": "TOUR",
+"c": [
+"#4a9af0",
+"#1d1e20"
+],
+"group": "Example videos",
+"line": "A longer film that walks through each feature of an app.",
+"prompt": "/reel-motion-graphics Make a 2 minute wide product tour for [app]. Keep a dark graphite background with a blue horizon glow. Give every feature its own scene: one short headline with the key word in blue, then the real screen as a tilted 3D panel with one clear action. Add an outlined giant word behind some headlines and close on the logo."
+},
+{
+"id": "clean-green-explainer",
+"name": "Clean green explainer",
+"word": "SKILL",
+"c": [
+"#19c219",
+"#ffffff"
+],
+"group": "Example videos",
+"line": "White space, one green accent and simple moving diagrams.",
+"prompt": "/reel-motion-graphics Make a 60 second vertical explainer about [topic] with no footage. White background, black type, one bright green accent and a green italic serif for the emotional word. Give every line its own small diagram: a gauge, a row of icons, linked hexagons, a day counter. Blur between scenes and finish on a two-word call to action."
+},
+{
+"id": "paper-studio-explainer",
+"name": "3D object explainer",
+"word": "PICK 1",
+"c": [
+"#c8101e",
+"#1f6b48"
+],
+"group": "Example videos",
+"line": "Condensed red headlines with solid 3D props on a green floor.",
+"prompt": "/reel-motion-graphics Make a 60 second vertical explainer about [topic] with no footage. Pale grey studio, deep green floor and condensed red headlines mixed with a handwritten word. Stage each point with one solid 3D prop: boxes, an instant photo, a retro television, a pillar with a diamond on top. Move between scenes with block wipes."
+},
+{
+"id": "year-end-gallery",
+"name": "Year in review gallery",
+"word": "2026",
+"c": [
+"#ffffff",
+"#17130f"
+],
+"group": "Example videos",
+"line": "A ring of your clips floating in 3D around one portrait.",
+"prompt": "/reel-motion-graphics Make a 40 second wide year-in-review from the photos and clips in this folder. Open on my portrait with all the clips floating around me in a 3D ring and a small year title below. Then cut fast between three-panel layouts in time with the music, with the year large in the middle, and return to the ring for the thank you."
+},
+{
+"id": "reel-motion-graphics",
+"name": "Reel motion graphics",
+"word": "MOVE",
+"c": [
+"#1f5eff",
+"#f4f1ea"
+],
+"group": "Free downloads",
+"line": "Plans and builds text videos, product promos and overlays.",
+"prompt": "/reel-motion-graphics Make a 15 second promo for my product. Here is what it does: ",
+"files": [
+"SKILL.md",
+"styles.md",
+"scripts/render.py",
+"scripts/reels_safe.py"
+]
+},
+{
+"id": "silence-cut",
+"name": "Silence cut",
+"word": "SHHH",
+"c": [
+"#ff5a36",
+"#4a0d12"
+],
+"group": "Free downloads",
+"line": "Finds the pauses in a talking clip and removes them.",
+"files": [
+"SKILL.md",
+"cut.py"
+],
+"prompt": "/silence-cut Remove the long pauses from my-clip.mp4. Show me the list of cuts before you render."
+},
+{
+"id": "vertical-reframe",
+"name": "Vertical reframe",
+"word": "TALL",
+"c": [
+"#2749e6",
+"#0a1650"
+],
+"group": "Free downloads",
+"line": "Turns a wide video into a 1080 by 1920 vertical one.",
+"files": [
+"SKILL.md"
+],
+"prompt": "/vertical-reframe Make my-clip.mp4 vertical for Reels. Keep my face in the frame the whole time."
+},
+{
+"id": "burn-captions",
+"name": "Burn captions",
+"word": "SAY IT",
+"c": [
+"#0b8f6a",
+"#04372a"
+],
+"group": "Free downloads",
+"line": "Transcribes on your computer and burns in clean captions.",
+"files": [
+"SKILL.md"
+],
+"prompt": "/burn-captions Add captions to my-clip.mp4. Let me check the transcript before you burn it in."
+},
+{
+"id": "reelfx-editor",
+"name": "Editor",
+"word": "CUT",
+"c": [
+"#d81159",
+"#2b0414"
+],
+"group": "Everyday edits",
+"line": "Picks the look, the cuts, the sound effects and the timing for you."
+},
+{
+"id": "reelfx-clean",
+"name": "Clean",
+"word": "CLEAN",
+"c": [
+"#f3a712",
+"#3a2200"
+],
+"group": "Everyday edits",
+"line": "Giant word behind the head, karaoke captions and punch-in zooms."
+},
+{
+"id": "reelfx-grade",
+"name": "Grade",
+"word": "COLOR",
+"c": [
+"#e07b39",
+"#0c3b44"
+],
+"group": "Everyday edits",
+"line": "Measures and corrects colour, then applies a film look."
+},
+{
+"id": "reelfx-creator",
+"name": "Creator",
+"word": "HYPED",
+"c": [
+"#ffd400",
+"#141414"
+],
+"group": "Everyday edits",
+"line": "Heavy outlined captions typed letter by letter."
+},
+{
+"id": "reelfx-signature",
+"name": "Signature",
+"word": "FOCUS",
+"c": [
+"#c81d25",
+"#0d0d0d"
+],
+"group": "Everyday edits",
+"line": "Widescreen band on black with tall captions."
+},
+{
+"id": "reelfx-story",
+"name": "Story",
+"word": "THEN",
+"c": [
+"#7a1fd1",
+"#ffc9de"
+],
+"group": "Everyday edits",
+"line": "A floating card that changes colour with each chapter."
+},
+{
+"id": "reelfx-studio",
+"name": "Studio",
+"word": "STUDIO",
+"c": [
+"#e63946",
+"#e8e6e1"
+],
+"group": "Everyday edits",
+"line": "Wide type and clean subtitles that brighten word by word."
+},
+{
+"id": "reelfx-keynote",
+"name": "Keynote",
+"word": "ONE MORE",
+"c": [
+"#b8c4d6",
+"#10151d"
+],
+"group": "Everyday edits",
+"line": "Letterbox, film grain and lens flares, like a product film."
+},
+{
+"id": "reelfx-hype",
+"name": "Hype",
+"word": "WOW",
+"c": [
+"#ff3d00",
+"#ffe600"
+],
+"group": "High energy",
+"line": "Phrases slam onto the speaker on the strongest lines."
+},
+{
+"id": "reelfx-phonk",
+"name": "Phonk",
+"word": "DRIFT",
+"c": [
+"#b3001b",
+"#0a0a0c"
+],
+"group": "High energy",
+"line": "Hard fan-edit style with crushed contrast."
+},
+{
+"id": "reelfx-comic",
+"name": "Comic panels",
+"word": "POW!",
+"c": [
+"#ffde21",
+"#e5243b"
+],
+"group": "High energy",
+"line": "Key moments burst out as inked comic panels."
+},
+{
+"id": "reelfx-impact",
+"name": "Impact letters",
+"word": "SLAM",
+"c": [
+"#8d99ae",
+"#7a1500"
+],
+"group": "High energy",
+"line": "Chrome letters drop from the sky and crack the wall."
+},
+{
+"id": "reelfx-doodle",
+"name": "Doodle",
+"word": "sketch",
+"c": [
+"#ffffff",
+"#2f7d5b"
+],
+"group": "Handmade",
+"line": "White hand-drawn marks over a moving camera."
+},
+{
+"id": "reelfx-papercut",
+"name": "Paper cut",
+"word": "SNIP",
+"c": [
+"#c99a5b",
+"#fff6e2"
+],
+"group": "Handmade",
+"line": "The clip becomes a torn-paper collage."
+},
+{
+"id": "reelfx-float",
+"name": "Float",
+"word": "DRIFT",
+"c": [
+"#1fae7a",
+"#123c8c"
+],
+"group": "Frames and rooms",
+"line": "The clip floats in 3D glass over a living gradient."
+},
+{
+"id": "reelfx-glass",
+"name": "Glass",
+"word": "CLEAR",
+"c": [
+"#9fd3f0",
+"#2c4a78"
+],
+"group": "Frames and rooms",
+"line": "Frosted panes and light sweeps for tech clips."
+},
+{
+"id": "reelfx-grid",
+"name": "Grid",
+"word": "SPLIT",
+"c": [
+"#ff2e4d",
+"#f2f2f2"
+],
+"group": "Frames and rooms",
+"line": "Studio type on a moving grid of shots."
+},
+{
+"id": "reelfx-gallery",
+"name": "Gallery",
+"word": "LOOK",
+"c": [
+"#d7a86e",
+"#3a2417"
+],
+"group": "Frames and rooms",
+"line": "Your pictures stand on a curved wall behind you."
+},
+{
+"id": "reelfx-room",
+"name": "Room",
+"word": "INSIDE",
+"c": [
+"#cdb7ff",
+"#1a1330"
+],
+"group": "Frames and rooms",
+"line": "The camera pulls out into a room made from the footage."
+},
+{
+"id": "reelfx-scenes",
+"name": "Scenes",
+"word": "PLACES",
+"c": [
+"#f28f3b",
+"#1d4e5f"
+],
+"group": "Frames and rooms",
+"line": "Moves the speaker into new sets on the key words."
+},
+{
+"id": "reelfx-orbit",
+"name": "Orbit",
+"word": "ORBIT",
+"c": [
+"#ffb300",
+"#1b1464"
+],
+"group": "3D effects",
+"line": "Rings, planets and your words circle your head."
+},
+{
+"id": "reelfx-coil",
+"name": "Word coil",
+"word": "AROUND",
+"c": [
+"#ff7ac6",
+"#3a0b52"
+],
+"group": "3D effects",
+"line": "Everything you say winds around you in a spiral."
+},
+{
+"id": "reelfx-helix",
+"name": "DNA helix",
+"word": "HELIX",
+"c": [
+"#36d6c3",
+"#0a2a4a"
+],
+"group": "3D effects",
+"line": "Two ribbons of light twist around the speaker."
+},
+{
+"id": "reelfx-timeline",
+"name": "Chrome timeline",
+"word": "ROLL",
+"c": [
+"#dfe3ea",
+"#5b6472"
+],
+"group": "3D effects",
+"line": "Every word stands on a rolling chrome pipe."
+},
+{
+"id": "reelfx-split",
+"name": "Split world",
+"word": "VERSUS",
+"c": [
+"#ff9f43",
+"#1b6ca8"
+],
+"group": "3D effects",
+"line": "A glowing seam divides before from after."
+},
+{
+"id": "reelfx-warp",
+"name": "Warp tunnel",
+"word": "JUMP",
+"c": [
+"#6fc3ff",
+"#0b0f3a"
+],
+"group": "3D effects",
+"line": "Each key word is a jump through a tunnel of light."
+},
+{
+"id": "reelfx-spiral",
+"name": "Spiral",
+"word": "FLICKER",
+"c": [
+"#00c2d1",
+"#c2185b"
+],
+"group": "3D effects",
+"line": "The speaker flickers in like a hologram, room untouched."
+},
+{
+"id": "reelfx-holo",
+"name": "Hologram grid",
+"word": "HOLO",
+"c": [
+"#28e0b0",
+"#06281f"
+],
+"group": "3D effects",
+"line": "The room dissolves into a glowing grid."
+},
+{
+"id": "reelfx-clone",
+"name": "Clone",
+"word": "ME & ME",
+"c": [
+"#f7c59f",
+"#004e89"
+],
+"group": "Camera tricks",
+"line": "You appear two or three times in the same shot."
+},
+{
+"id": "reelfx-invisible",
+"name": "Invisible",
+"word": "GONE",
+"c": [
+"#bfe0d6",
+"#37505c"
+],
+"group": "Camera tricks",
+"line": "You fade to a glass outline over the empty room."
+},
+{
+"id": "reelfx-worldswap",
+"name": "World swap",
+"word": "PORTAL",
+"c": [
+"#ff6b35",
+"#2e0f59"
+],
+"group": "Camera tricks",
+"line": "A portal opens and drops you somewhere else."
+},
+{
+"id": "reelfx-xray",
+"name": "X-ray",
+"word": "BONES",
+"c": [
+"#cfe8ff",
+"#0b1d33"
+],
+"group": "Camera tricks",
+"line": "A scanner sweep shows a skeleton that moves with you."
+}
+]

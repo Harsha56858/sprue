@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ink in water</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#f4f1ea;color:#16130f;font:17px/1.5 Georgia,serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+main{position:relative;height:100%;display:grid;place-content:center;text-align:center;pointer-events:none;padding:24px}
+h1{margin:0;font-size:clamp(48px,11vw,170px);line-height:.95;font-weight:400;letter-spacing:-.045em;color:#fff;mix-blend-mode:difference}
+p{margin:18px auto 0;max-width:36ch}
+button{position:fixed;right:24px;bottom:24px;font:inherit;padding:11px 20px;border:1.5px solid #16130f;background:#f4f1ea;color:#16130f;border-radius:4px;cursor:pointer}
+button:hover{background:#16130f;color:#f4f1ea}
+</style></head><body><canvas id="c" aria-hidden="true"></canvas><main><h1>Still water</h1><p>Drag through the page to stir the ink.</p></main><button id="clear">Rinse</button>
+<script>
+const cv=document.getElementById('c'),gl=cv.getContext('webgl2',{alpha:false,antialias:false}),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(gl&&gl.getExtension('EXT_color_buffer_float')){
+ gl.getExtension('OES_texture_float_linear');
+ const vs=`#version 300 es
+ in vec2 p;out vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`,head=`#version 300 es
+ precision highp float;in vec2 v;out vec4 o;uniform vec2 px;uniform sampler2D a,b;`;
+ const prog=src=>{const p=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,head+src]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);const u={};return{p,u:n=>u[n]??=gl.getUniformLocation(p,n)}};
+ const P={
+  advect:prog(`uniform float dt,fade;void main(){o=texture(a,v-dt*texture(b,v).xy*px)*fade;}`),
+  splat:prog(`uniform vec2 at;uniform vec3 val;uniform float r,asp;void main(){vec2 d=v-at;d.x*=asp;o=vec4(texture(a,v).xyz+exp(-dot(d,d)/r)*val,1.);}`),
+  curl:prog(`void main(){float c=texture(a,v+vec2(px.x,0)).y-texture(a,v-vec2(px.x,0)).y-texture(a,v+vec2(0,px.y)).x+texture(a,v-vec2(0,px.y)).x;o=vec4(c*.5);}`),
+  vort:prog(`uniform float dt;void main(){float l=texture(b,v-vec2(px.x,0)).x,r=texture(b,v+vec2(px.x,0)).x,t=texture(b,v+vec2(0,px.y)).x,m=texture(b,v-vec2(0,px.y)).x,c=texture(b,v).x;vec2 f=vec2(abs(t)-abs(m),abs(l)-abs(r));f=f/(length(f)+1e-4)*c*24.;o=vec4(texture(a,v).xy+f*dt,0,1);}`),
+  div:prog(`void main(){o=vec4(.5*(texture(a,v+vec2(px.x,0)).x-texture(a,v-vec2(px.x,0)).x+texture(a,v+vec2(0,px.y)).y-texture(a,v-vec2(0,px.y)).y));}`),
+  pres:prog(`void main(){o=vec4((texture(a,v+vec2(px.x,0)).x+texture(a,v-vec2(px.x,0)).x+texture(a,v+vec2(0,px.y)).x+texture(a,v-vec2(0,px.y)).x-texture(b,v).x)*.25);}`),
+  grad:prog(`void main(){o=vec4(texture(a,v).xy-.5*vec2(texture(b,v+vec2(px.x,0)).x-texture(b,v-vec2(px.x,0)).x,texture(b,v+vec2(0,px.y)).x-texture(b,v-vec2(0,px.y)).x),0,1);}`),
+  show:prog(`void main(){vec3 d=max(texture(a,v).rgb,0.);o=vec4(vec3(.957,.945,.918)*exp(-d),1.);}`)};
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ let vel,dye,prs,dvg,crl,asp;
+ const tex=(w,h)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const [k,x] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);return{t,f,w,h}};
+ const two=(w,h)=>{let r=tex(w,h),q=tex(w,h);return{get r(){return r},get w(){return q},swap(){[r,q]=[q,r]}}};
+ const run=(k,out,a,b,set)=>{const s=P[k];gl.useProgram(s.p);gl.bindFramebuffer(gl.FRAMEBUFFER,out?out.f:null);gl.viewport(0,0,out?out.w:cv.width,out?out.h:cv.height);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,a.t);gl.uniform1i(s.u('a'),0);if(b){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,b.t);gl.uniform1i(s.u('b'),1)}gl.uniform2f(s.u('px'),1/a.w,1/a.h);set&&set(s);gl.drawArrays(gl.TRIANGLES,0,3)};
+ const init=()=>{const s=Math.min(devicePixelRatio,1.5);cv.width=innerWidth*s;cv.height=innerHeight*s;asp=innerWidth/innerHeight;const h=160,w=Math.round(h*asp),H=Math.min(640,cv.height),W=Math.round(H*asp);vel=two(w,h);prs=two(w,h);dvg=tex(w,h);crl=tex(w,h);dye=two(W,H)};init();
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(init,150)});
+ const inks=[[1.5,.5,.06],[.08,1.1,.75],[.1,.25,1.5],[1.1,1.1,1.0]];let n=0;
+ const splat=(x,y,dx,dy,c,r)=>{run('splat',vel.w,vel.r,null,s=>{gl.uniform2f(s.u('at'),x,y);gl.uniform3f(s.u('val'),dx,dy,0);gl.uniform1f(s.u('r'),r);gl.uniform1f(s.u('asp'),asp)});vel.swap();run('splat',dye.w,dye.r,null,s=>{gl.uniform2f(s.u('at'),x,y);gl.uniform3fv(s.u('val'),c);gl.uniform1f(s.u('r'),r*.8);gl.uniform1f(s.u('asp'),asp)});dye.swap()};
+ let last=null,idle=0;
+ cv.addEventListener('pointerdown',()=>n++);cv.addEventListener('pointerleave',()=>last=null);
+ cv.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth,y=1-e.clientY/innerHeight;if(last){const dx=x-last[0],dy=y-last[1];if(dx||dy)splat(x,y,dx*4200,dy*4200,inks[n%4].map(k=>k*.22),.0016)}last=[x,y];idle=performance.now()});
+ document.getElementById('clear').onclick=init;
+ const drop=()=>{const a=Math.random()*6.28,x=.15+Math.random()*.7,y=.15+Math.random()*.7;splat(x,y,Math.cos(a)*420,Math.sin(a)*420,inks[n++%4],.006)};
+ for(let i=0;i<7;i++)drop();
+ let f=0;const step=()=>{const dt=.016;
+  if(!still&&performance.now()-idle>1500&&f++%100==0)drop();
+  run('curl',crl,vel.r);run('vort',vel.w,vel.r,crl,s=>gl.uniform1f(s.u('dt'),dt));vel.swap();
+  run('div',dvg,vel.r);for(let i=0;i<18;i++){run('pres',prs.w,prs.r,dvg);prs.swap()}
+  run('grad',vel.w,vel.r,prs.r);vel.swap();
+  const v=vel.r,adv=(d,fade)=>{run('advect',d.w,d.r,v,s=>{gl.uniform2f(s.u('px'),1/v.w,1/v.h);gl.uniform1f(s.u('dt'),dt);gl.uniform1f(s.u('fade'),fade)});d.swap()};
+  adv(dye,.9975);adv(vel,.996);run('show',null,dye.r);requestAnimationFrame(step)};step();
+}
+</script></body></html>

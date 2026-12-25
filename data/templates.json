@@ -1,0 +1,373 @@
+[
+ {
+  "id": "liquid-chrome",
+  "name": "Liquid chrome",
+  "kind": "Hero",
+  "tech": "WebGL",
+  "line": "Molten metal that follows the pointer and joins back up.",
+  "prompt": "Build a full-screen landing hero in one HTML file, no libraries. Behind the text, raymarch six metaballs in a WebGL fragment shader, blended with a smooth minimum so they stretch and merge. Shade them as chrome by sampling a procedural studio environment with the reflection vector: a dark floor, a bright horizontal softbox, a black band and a white top light, all tinted by a hot vermilion #ff4326 page colour. One extra blob follows the pointer with easing. Give the blobs a soft contact glow on the background. Put a very large tight white headline top left, a short line bottom left and a dark pill button, 'Stir the metal', bottom right. Keep the metal clear of the headline. Cap the canvas resolution for speed and freeze the motion under prefers-reduced-motion.",
+  "motion": [
+   "Six blobs, radius 0.3 to 0.43, drift on slow sine paths and merge with a smooth minimum of 0.55.",
+   "The pointer blob has radius 0.42 and follows with 7% easing per frame.",
+   "On wide screens the metal sits right of and below the centre, clear of the headline. On phones it sits near the centre.",
+   "Pressing \"Stir the metal\" sets a stir value to 1 that fades by 2.5% per frame. It speeds time up by as much as 8 times and roughens the surface.",
+   "March at most 64 steps. Render at no more than 1100 px wide times a pixel ratio of up to 1.25.",
+   "With reduced motion the metal stays still until it is stirred."
+  ]
+ },
+ {
+  "id": "lookbook-rail",
+  "name": "Lookbook rail",
+  "kind": "Page",
+  "tech": "SVG",
+  "line": "Clothes on a rail that swing when you push them along.",
+  "prompt": "Build a fashion lookbook as a clothes rail in one HTML file, no libraries. Draw six garments as flat SVG illustrations on wooden hangers with metal hooks: a coat, a knit, a slip dress, a field jacket, a shirt and a checked wrap. They hang from a steel rod and loop forever. Dragging, scrolling or arrow keys move the rail with momentum and snap the nearest garment to the centre. Each garment swings around its hook as a damped pendulum driven by its own acceleration. The page colour fades to match the garment in the centre, and its name in a high-contrast serif and its fabric and price update at the bottom left. Add an 'Add to bag' button with feedback. Respect prefers-reduced-motion.",
+  "motion": [
+   "Garments in order, with material, price and page colour: Harbour coat, \"Boiled wool, 420\", #c9d3ea; Ember knit, \"Lambswool, 185\", #f4c5b4; Night slip, \"Silk satin, 310\", #d9c2de; Field jacket, \"Waxed cotton, 365\", #d7dcb4; Paper shirt, \"Crisp poplin, 140\", #f3dc8f; Checked wrap, \"Double-faced wool, 480\", #bfe0d6.",
+   "Repeat the six garments three times so the rail loops. Space them by the smallest of 52% of the width, 36% of the height or 270 px.",
+   "The centre garment is scaled to 1.04 and the others to 0.84. The page colour fades in 0.7 s.",
+   "Snap with a spring of 0.012 and damping 0.88. Each garment swings with a pull of 0.03 and damping 0.94.",
+   "Move on by one garment after 4.2 s without input. \"Add to bag\" reads \"Added\" for 1.4 s."
+  ]
+ },
+ {
+  "id": "cloth-banner",
+  "name": "Cloth banner",
+  "kind": "Hero",
+  "tech": "WebGL",
+  "line": "Print any word on real simulated cloth, then grab it.",
+  "prompt": "Build a cloth banner simulation in one HTML file, no libraries. Use Verlet integration on a 44 by 26 grid with structural and diagonal constraints, pinned along the top to a dark rail, under a blue sky gradient. Render it as a lit WebGL mesh: compute normals each frame, shade with one key light and a faint weave, and texture it from a 2D canvas showing a word in heavy cream letters on red with a cream border. Wind comes from layered sine waves. The user can grab and drag the cloth, brush it by moving the pointer, type a new word to print, and press a Gust button. Scale all forces to the cell size so it behaves the same on phones.",
+  "motion": [
+   "Pin every fourth point along the top edge. Run 12 constraint passes per step, damping 0.985, gravity 0.26 scaled to the cell size divided by 16.",
+   "The cloth fits in 86% of the width and 60% of the height, starting 12% from the top.",
+   "Wind is two sine waves of strength 0.5 and 0.38, mostly pushing towards and away from the viewer.",
+   "Grabbing takes every point within 3 cells. Moving the pointer over the cloth without pressing pushes points within 70 px.",
+   "Gust adds a force of 3 that fades by 1.5% per step.",
+   "The print is #e8262e with a 26 px border and letters in #fff3dc, in Arial Black, on a 1408 by 832 canvas. The starting word is HELLO, up to 7 letters."
+  ]
+ },
+ {
+  "id": "ink-fluid",
+  "name": "Ink in water",
+  "kind": "Background",
+  "tech": "WebGL",
+  "line": "A real fluid simulation, on paper instead of black.",
+  "prompt": "Build an interactive ink-in-water background in one HTML file with WebGL2 and no libraries. Implement stable fluids on half-float textures: advection, vorticity confinement, divergence, 18 Jacobi pressure iterations and gradient subtraction. Treat the dye as absorbance and display paper colour times exp(-dye), so inks mix subtractively on warm white paper like real pigment. Dragging injects velocity and one of four inks; pressing changes the ink. When idle, release a drop now and then. Set a large serif headline over it that stays readable, and a Rinse button that clears the water.",
+  "motion": [
+   "Velocity grid 160 cells high, ink texture up to 640 px high, both matched to the screen shape.",
+   "Time step 0.016, vorticity strength 24, 18 pressure passes. Ink keeps 99.75% per frame and velocity 99.6%.",
+   "Ink absorbance values (red, green, blue): 1.5, 0.5, 0.06; 0.08, 1.1, 0.75; 0.1, 0.25, 1.5; and 1.1, 1.1, 1.0. They look blue, pink, yellow and grey on the paper.",
+   "Start with 7 drops at random places. After 1.5 s without input, add a drop every 100 frames.",
+   "The headline is white with mix-blend-mode difference, so it stays readable over any ink. Rinse resets all textures."
+  ]
+ },
+ {
+  "id": "poster-tunnel",
+  "name": "Poster tunnel",
+  "kind": "Gallery",
+  "tech": "CSS 3D",
+  "line": "An endless 3D gallery you scroll, drag or key through.",
+  "prompt": "Build an infinite 3D gallery tunnel in one HTML file using CSS 3D transforms, no libraries. Place 18 poster cards on a spiral around the centre axis at increasing depth, each angled slightly inward, and wrap their z position so the tunnel never ends. Wheel, drag and arrow keys move the camera with easing; it drifts forward when idle. Shift perspective-origin with the pointer for parallax. Fade cards in at the far end and out as they pass the camera. Draw the posters as bold flat SVG compositions in a mixed print palette on deep green #123c34. Clicking a poster travels to it. Keep the centre headline readable on a plate of the page colour.",
+  "motion": [
+   "18 posters, 230 px apart in depth, each turned 2.4 radians further round the spiral than the last.",
+   "Cards tilt up to 26 degrees sideways and 16 degrees up or down, facing the centre.",
+   "Perspective is 760 px and its origin shifts by up to 12% with the pointer.",
+   "The camera eases 7.5% per frame. The wheel moves it 1.3 times the scroll, an arrow key 260 px, a drag 4 times the distance. After 1.8 s without input it drifts 2.2 px per frame.",
+   "Cards fade in over the first 900 px of depth and fade out over the last 160 px.",
+   "Five poster designs repeat: a sun over waves, a target, diagonal stripes, a leaf and an arched doorway. Six palettes start with #ff5a36, #ffb300, #2f6bff, #ff9cc4, #f2ead8 and #6fcdb6."
+  ]
+ },
+ {
+  "id": "bakery-dashboard",
+  "name": "Bakery dashboard",
+  "kind": "Dashboard",
+  "tech": "SVG",
+  "line": "Live takings, an oven timer and orders that keep arriving.",
+  "prompt": "Build a live dashboard for a bakery in one HTML file, no libraries. Use a warm palette with each panel its own flat colour: salmon page, cream, burgundy, butter yellow and teal. Panels: takings with a large animated number and a smooth area chart with a hover value; an oven panel with a progress ring around a loaf that slowly rises; best sellers as springy bars; an incoming order list where new rows slide in; and coffee cups left as a grid that empties. Add a Today and Week switch that morphs the chart between data sets. Simulate new orders on a timer and update every related panel. Stack to one column on phones.",
+  "motion": [
+   "Panels: \"Takings\", \"Sourdough in the oven\", \"Selling now\", \"Orders\" and \"Coffee before the beans run out\".",
+   "Today data for 6 to 2 o'clock: 40, 155, 390, 520, 610, 560, 840, 790, 905. Week data from Monday: 2310, 2480, 2205, 2790, 3360, 4720, 4180. Amounts are in euros.",
+   "Items start at Croissant 46, Sourdough 38, Cardamom bun 31, Rye tin 17. Coffee starts at 17 of 24 cups.",
+   "A new order of 1 to 4 items arrives every 2.4 s and shows a name and an item. Keep the last four. Half of the orders use a cup.",
+   "Chart line #d63c2e at 5 px, fill #ffb59c, with a dark dot and a pill showing the value. Points ease 10% per frame and the total 9%.",
+   "Bars grow in 0.8 s with cubic-bezier(.3,1.5,.5,1). The oven ring starts at 62% and the panel shows the time left and 238°C."
+  ]
+ },
+ {
+  "id": "pull-cord-lamp",
+  "name": "Pull-cord lamp",
+  "kind": "Hero",
+  "tech": "SVG",
+  "line": "Pull the cord to light the whole page.",
+  "prompt": "Build a hero where a pendant lamp lights the page, in one HTML file, no libraries. Draw a metal lamp shade in SVG on a wire that swings as a damped pendulum. A pull cord hangs from it, simulated as a Verlet rope with nine points and a small handle. Dragging the handle stretches the rope and swings the lamp; past about 1.3 times its length the light clicks on or off with a short synthesised click. When on, the dark green page fills with a warm radial glow centred on the bulb as it swings, and text colour changes to stay readable. Offer four shade colours and a normal on and off button for keyboard users.",
+  "motion": [
+   "The lamp turns itself on after 0.9 s. It hangs at 68% of the width on wide screens and 56% on tall ones.",
+   "The lamp swings with a pull of 0.0022 and damping of 0.994 per frame.",
+   "The cord has 9 points, 14 constraint passes, gravity 0.5 and damping 0.97. It can stretch to 1.55 times its length.",
+   "The light switches at 1.32 times the length and is ready again below 1.1.",
+   "The click is a tone at 1500 Hz for on and 950 Hz for off, fading in 0.05 s.",
+   "The light fades in by 20% per frame. Shade colours: orange #ff6a3d, blue #2f6df6, yellow #e8b400, pink #e2447a.",
+   "The button reads \"Switch on\" or \"Switch off\"."
+  ]
+ },
+ {
+  "id": "letter-pit",
+  "name": "Letter pit",
+  "kind": "Playful",
+  "tech": "DOM physics",
+  "line": "Type a word, then throw its letters around.",
+  "prompt": "Build a playful letter ball pit in one HTML file, no libraries. The word the user types drops in as large coloured discs, one letter each, in three size groups. Write a small circle physics solver: gravity, mass-weighted collisions with several iterations per frame, wall and floor bounce, and rolling rotation tied to horizontal speed. Letters can be grabbed and thrown. Use a pink page with saturated red, blue, yellow, green, white and purple discs, each with a simple inner shade. Size the discs from the screen area so they fill about two thirds of it. Refill when the window is resized.",
+  "motion": [
+   "Start with the words \"play nicely\", up to 14 characters. Each letter appears three times: once large (1.25 times the base size) and twice small (0.55 to 0.95 times).",
+   "Disc colours with letter colours: #ff4d2e white, #1f5eff white, #ffd400 dark, #0b8f6a white, white dark, #7a1fd1 white. Dark is #3a0b22.",
+   "Gravity 0.42 per step, 5 collision passes, wall bounce 0.5, floor bounce 0.42.",
+   "A held disc moves 28% of the way to the pointer each step, so it can be thrown on release.",
+   "Discs roll to match their sideways speed. They fall in from above the screen."
+  ]
+ },
+ {
+  "id": "living-map",
+  "name": "Living map",
+  "kind": "Background",
+  "tech": "WebGL",
+  "line": "A contour map where the land rises under your pointer.",
+  "prompt": "Build an animated topographic map background in one HTML file with a WebGL fragment shader. Make the terrain from domain-warped sine waves that drift slowly. Colour it in stepped elevation tints from sea teal through green and sand to rust and snow, with thin brown contour lines at a constant pixel width using fwidth, every fifth line heavier, and light hill shading. The pointer raises a hill with easing; holding the button digs a pit instead. Draw a red survey cross at the pointer. Evaluate the same height function in JavaScript to show the height in metres in a paper-coloured label box.",
+  "motion": [
+   "The land uses waves at 230 px per unit and drifts slowly.",
+   "Draw contour lines at 20 levels, 1.1 px wide, with every fifth line 1.9 px wide, in brown.",
+   "Ten height colours run from teal through green, sand and rust to off-white.",
+   "The pointer hill has a height of 0.42 and is about 150 px wide. It follows with 8% easing. Holding the button turns it into a pit, also with 8% easing.",
+   "The survey cross is red with 14 px arms. The real cursor is hidden.",
+   "Show the height as a whole number followed by \"m\". After 2.5 s without input the hill wanders by itself."
+  ]
+ },
+ {
+  "id": "shy-login",
+  "name": "Shy login",
+  "kind": "Form",
+  "tech": "SVG",
+  "line": "Four characters who look away while you type a password.",
+  "prompt": "Build a split-screen sign-in page in one HTML file, no libraries. On the left, on yellow, draw four simple characters as SVG shapes: a tall purple block, a black block, an orange dome and a teal pill. They breathe, blink at random times, lean and follow the pointer with their eyes. While the email field has focus they watch the text being typed. While the password field has focus they all turn away and one stretches taller. If the password is shown, one of them sneaks a peek now and then. On an invalid submit they shake their heads and frown; on a valid one they smile. Use real labels, a show password button and a live status message. Do not send the data anywhere.",
+  "motion": [
+   "Characters from left to right on a 600 by 600 drawing: an orange dome #ff6b3d 270 wide and 190 high, a purple block #5b2bd9 170 by 430, a black block #1d1a2b 130 by 300 and a teal pill #12a594 170 by 235.",
+   "Eyes follow with 12% easing per frame. Bodies lean by up to 26 units, the dome by 10. They breathe by 3 units.",
+   "Each blinks at a random time every 2.2 to 5.4 s.",
+   "While the password has focus they all look up and to the left, and the purple one grows by 28 units. If the password is shown, only the purple one peeks.",
+   "Sign in checks for an @ in the email and a password of 8 or more characters. The mood lasts 2.6 s.",
+   "Messages: \"Looks right. Connect this form to your own sign-in.\" and \"Enter your email and a password of 8 or more characters.\""
+  ]
+ },
+ {
+  "id": "silk-background",
+  "name": "Silk background",
+  "kind": "Background",
+  "tech": "WebGL",
+  "line": "Folding silk with live colour, fold and speed controls.",
+  "prompt": "Build an animated silk background generator in one HTML file with a WebGL fragment shader. Create a height field from layered, domain-warped sine folds, take its normal, and light it with a soft key light and a tight specular so it looks like flowing satin. Blend three user-chosen colours by height. Add fine noise to stop banding. The pointer gently bends the folds. Put a white control bar at the bottom with three round colour pickers, Folds and Speed sliders, and a Surprise me button that eases to a new palette. Speed starts at zero under prefers-reduced-motion.",
+  "motion": [
+   "Start with #1747d1, #ff5fa2 and #ffe8c7, Folds at 4 (range 1 to 9) and Speed at 1 (range 0 to 3).",
+   "\"Surprise me\" steps through these palettes and sets Folds between 2 and 7: #0b4f4a #ff8a3d #fff0c9; #7a0f3c #ff4f3a #ffd9e6; #241a7a #28b8d8 #f4ffd9; #c2410c #ffc22e #fffbe8; #1747d1 #ff5fa2 #ffe8c7; #3a2417 #c98a5b #fbeedd.",
+   "Colours, folds and the pointer position all ease by 5% per frame.",
+   "The highlight has a sharpness of 26. Cap the pixel ratio at 1.25."
+  ]
+ },
+ {
+  "id": "porthole-scroll",
+  "name": "Porthole scroll",
+  "kind": "Scroll story",
+  "tech": "SVG",
+  "line": "Scroll through a ship's window and into the night.",
+  "prompt": "Build a scroll-driven story in one HTML file, no libraries. A tall section holds a sticky full-height stage. It opens on a sand-coloured page with a copper porthole in the centre showing a sea at sunset. As the reader scrolls, the porthole's clip-path circle grows until the scene fills the screen, layered SVG hills and foreground rocks part with parallax, a sailing boat crosses, the sun sinks and the sky turns from orange to indigo with stars. A title with a hint, then three short lines of text, fade in and out at set points. Smooth the scroll progress with easing. Finish with a normal section and a link back to the top.",
+  "motion": [
+   "The story section is 520vh tall. Smooth the scroll progress by 14% per frame.",
+   "The opening has a radius of 17vmin and grows by 110vmin between 2% and 30% of the scroll.",
+   "Text appears in this order: \"There is a window here\" with \"Keep scrolling to go through it.\", then \"Out past the harbour\" at 30 to 53%, \"the light goes slowly\" at 54 to 75% and \"then all at once\" from 80%.",
+   "Four depth layers zoom out by different amounts, the nearest rocks the most. The boat moves 520 units across, bobs by 6 and rocks by 2.4 degrees.",
+   "The sun drops 330 units between 30% and 85%. Between 55% and 92% the sky goes from #ffb35c and #ff7a59 to #12103e and #7a2e68 while 90 stars fade in."
+  ]
+ },
+ {
+  "id": "split-flap",
+  "name": "Split-flap board",
+  "kind": "Component",
+  "tech": "Canvas",
+  "line": "A station board that flips to whatever you type.",
+  "prompt": "Build a split-flap departure board in one HTML file on a 2D canvas, no libraries. Use 30 columns by 7 rows on desktop and 18 by 9 on phones. Each cell steps through the character set in order until it reaches its target, drawing a top and a bottom half with the falling flap scaled vertically and shaded. Stagger the start by column and row so changes ripple across. Use deep burgundy flaps with cream letters on an ochre page. Cycle through sample departures and let the user type a message, wrapped by word. Expose the current text to screen readers with aria-label.",
+  "motion": [
+   "Characters in order: space, A to Z, 0 to 9, then . , ! ? : - &",
+   "Each flap takes 2 frames. A cell waits 1.1 frames per column plus 3 frames per row before it starts.",
+   "Cells are 1.42 times as high as they are wide. The top half is #5e1c31, the bottom half #521528 and the letters #ffe9c4 in a bold narrow sans at 66% of the cell height.",
+   "First screen: 10:05 LISBON ON TIME, 10:20 KYOTO BOARDING, 10:45 REYKJAVIK DELAYED, 11:10 VALPARAISO ON TIME, 11:30 HOME ANY TIME. Second screen: THE BEST INTERFACES, MAKE A SOUND, EVEN WHEN THEY, DO NOT.",
+   "Change screen every 7.5 s. A typed message stays for 12 s. Text is left aligned and centred vertically."
+  ]
+ },
+ {
+  "id": "foil-card",
+  "name": "Foil card",
+  "kind": "Component",
+  "tech": "CSS",
+  "line": "A holographic trading card that catches the light.",
+  "prompt": "Build a holographic trading card in one HTML file with CSS blend modes and no libraries. The card tilts in 3D towards the pointer with spring physics driven by two CSS variables. Layer a rainbow foil gradient with color-burn, masked by a conic starburst, whose position moves with the tilt, and a soft-light highlight that tracks the pointer. Inside, illustrate a moth wearing a crown over a moonlit sky in SVG, split into two layers that move in opposite directions for depth. Include a name, a number and a rule text. Sway gently when nobody is touching it.",
+  "motion": [
+   "The card turns up to 19 degrees sideways and 15 degrees up or down. The spring is 0.06 with damping 0.8.",
+   "After 1.8 s without the pointer it sways by itself in a slow loop.",
+   "The back layer of the picture moves 5% against the tilt and the moth layer 9% with it.",
+   "The foil is a 115 degree rainbow at 42% opacity. Its mask is a starburst of 5 degree rays centred at 50% 38%.",
+   "The moth is orange #ff7a4d and #e2563b with cream eye spots, a cream body and a gold crown, in front of a pale moon on #33207a."
+  ]
+ },
+ {
+  "id": "particle-words",
+  "name": "Particle words",
+  "kind": "Hero",
+  "tech": "Canvas",
+  "line": "Coloured grains that scatter and rebuild as new words.",
+  "prompt": "Build a particle text animation in one HTML file on a 2D canvas, no libraries. Draw a word off screen, sample its pixels on a grid, and give each sample to a small square grain with its own spring strength. Colour the grains in five bands across the word. Every few seconds, or on click, burst the grains outward and let them settle into the next word: sand, salt, spice, sugar. The pointer pushes nearby grains away. Batch drawing by colour to stay at 60 frames a second, and skip the burst under prefers-reduced-motion.",
+  "motion": [
+   "Words in order: sand, salt, spice, sugar. Bands from left to right: #e4572e, #f3a712, #1b998b, #2d3a8c, #d81159.",
+   "Letters are Arial Black, up to 88% of the width, centred at 46% of the height.",
+   "Grains are 2 to 4.8 px squares with a spring of 0.018 to 0.048 and damping 0.86. Colours mix slightly where bands meet.",
+   "Change word on click or after 4.6 s. Each grain gets a random push of up to 13 px and waits up to 26 frames.",
+   "The pointer pushes grains away within 95 px."
+  ]
+ },
+ {
+  "id": "spring-dock",
+  "name": "Spring dock",
+  "kind": "Navigation",
+  "tech": "DOM",
+  "line": "An app dock with springy magnification and a bounce.",
+  "prompt": "Build an app dock in one HTML file, no libraries. Seven icons drawn as simple SVG sit in a translucent bar at the bottom of a layered sunset landscape. Icons near the pointer magnify along a cosine curve, each with its own spring so the wave overshoots slightly and neighbours make room. Clicking bounces the icon and opens a small window that springs out from the dock. Show labels on hover and keyboard focus, and a dot under the open app. Reduce the magnification on phones so the dock always fits, and turn it off under prefers-reduced-motion.",
+  "motion": [
+   "Apps with icon colour and message: Mail #2b7fff \"Three new letters, none of them urgent.\"; Music #ff3d6e \"Side B is where the good ones are.\"; Photos white \"Two hundred pictures of the same dog.\"; Clock #201a2e \"You have more time than you think.\"; Notes #ffc629 \"Buy lemons. Call back. Finish the dock.\"; Maps #19a974 \"Twelve minutes on foot, nicer by the river.\"; Paint #7b3ff2 \"A blank page and every colour.\"",
+   "Photos is open at the start.",
+   "Icons are 54 px and grow to 1.85 times, or 1.5 times below 600 px wide. The wave reaches 2.6 icons to each side. Spring 0.2, damping 0.68.",
+   "A click throws the icon up at 13 px per frame with gravity 1.1, and it bounces once or twice at half speed.",
+   "The window opens from 20% size with a spring of 0.12 and damping 0.76, growing out of its icon.",
+   "After 2.2 s without the pointer the wave moves by itself."
+  ]
+ },
+ {
+  "id": "turntable",
+  "name": "Turntable player",
+  "kind": "Widget",
+  "tech": "Audio",
+  "line": "A record you can grab and scratch, with sound that follows.",
+  "prompt": "Build a music player as a record deck in one HTML file, no libraries. Draw a cream turntable in flat SVG on an orange page: black grooved record, coloured label, metal tonearm. Compose three short looping tunes in code into Web Audio buffers, so there are no audio files. The record has real momentum: Play spins it up slowly, Pause lets it wind down, and the playback speed always follows the platter, so the pitch bends. Dragging the record scratches it. Add Play, Next record, a speed slider and a small equaliser driven by an analyser. The tonearm swings on when playing, and each record changes the page colour. Start sound only after a click, keep the buttons keyboard friendly and respect prefers-reduced-motion.",
+  "motion": [
+   "Records: Tangerine Bossa #f2683c at 96 beats a minute, Night Bus Home #6f7bf0 at 78, Lemon Machine #f4c430 at 122. Each loops 16 half beats with a melody, hi-hat, kick and bass.",
+   "Full speed is 3.49 radians a second. Play spins up by 7% per frame and pause slows down by 3.5%.",
+   "The speed slider runs from 0.5 to 1.6. Sound speed always equals the platter speed, up to 4 times.",
+   "The tonearm turns from -14 degrees at rest to 9 degrees while playing.",
+   "The equaliser has 14 bars. Before any sound, the record turns slowly and the bars ripple."
+  ]
+ },
+ {
+  "id": "growing-pricing",
+  "name": "Growing pricing",
+  "kind": "Page",
+  "tech": "SVG",
+  "line": "A price slider that grows a plant as the team grows.",
+  "prompt": "Build a pricing section in one HTML file, no libraries. Half the page is a pink illustration of a plant in a terracotta pot, half is the pricing. A large slider picks a team size from 1 to 60. The plant is generated in SVG from that number: the stem lengthens on a spring, leaves pop out one by one, it sways gently and a flower opens for big teams. The plan changes at set sizes (Seed, Sprout, Garden, Forest), the price counts up smoothly, and included features go from faded to solid. Add a yearly switch with 20% off that shows the yearly total, and a button that fires a plan-chosen event with the plan, people and price. Stack it on phones and respect prefers-reduced-motion.",
+  "motion": [
+   "Team size runs from 1 to 60 and starts at 14. Plans per person per month: Seed is free for 1 to 3 people, Sprout is $9 from 4 people, Garden $8 from 16 and Forest $7 from 36.",
+   "Yearly payment takes 20% off and shows the yearly total.",
+   "The stem grows from 40 to 440 units with a spring of 0.035 and damping 0.84. It carries up to 15 leaves in three greens, #2f7d3b, #46a052 and #246632, on alternating sides.",
+   "The flower has nine petals and opens in the top part of the range.",
+   "Features: Unlimited projects (all plans), Shared workspaces (Sprout), Roles and approvals (Garden), Audit history and single sign-on (Forest). Locked ones show at 42% opacity.",
+   "The price eases by 20% per frame."
+  ]
+ },
+ {
+  "id": "liquid-menu",
+  "name": "Liquid menu",
+  "kind": "Navigation",
+  "tech": "SVG",
+  "line": "A full-screen menu that pours down like paint.",
+  "prompt": "Build a site header with a full-screen menu in one HTML file, no libraries. When the round menu button is pressed, three coloured sheets (orange, red, deep wine) pour down one after another as SVG paths. Each sheet runs on its own spring and its lower edge bulges according to its speed, so it looks like thick liquid. Four huge serif links then rise in with a slight tilt. Closing drains the sheets back up in reverse order. Choosing a link changes the headline, text and page colour behind it. Turn the two menu lines into a cross, move focus into the menu and back, close on Escape, set aria-expanded and respect prefers-reduced-motion.",
+  "motion": [
+   "Links with headline, text and page colour: Kitchen, \"A counter with twelve seats\", \"Everything is cooked in front of you, over fruit wood, and served when it is ready.\", #ffe9b8; Cellar, \"Bottles from small growers\", \"Two hundred wines, most of them from farms you could walk across in ten minutes.\", #e6d3ea; Rooms, \"Six rooms above the shop\", \"Linen, a window over the orchard and breakfast whenever you come down.\", #cfe6dc; Journal, \"Notes from the garden\", \"What is ripe this week, and what we plan to do with it.\", #ffd0bd.",
+   "Sheets are #ff8c42, #d7263d and #5c0f2e. Each starts when the one before is 16% down. Spring 0.022, damping 0.86.",
+   "The lower edge bulges by 4.2 times the sheet's speed, more right of the centre.",
+   "Links appear once the last sheet is 42% down, 9% apart, rising 60 px and turning from 5 degrees."
+  ]
+ },
+ {
+  "id": "elastic-panels",
+  "name": "Elastic panels",
+  "kind": "Gallery",
+  "tech": "SVG",
+  "line": "Five illustrated places that stretch open like rubber.",
+  "prompt": "Build a full-screen gallery of five tall panels in one HTML file, no libraries. Each panel is a flat SVG landscape: dunes, a coral reef, a birch wood, an ice shelf and a night market. Hovering, tapping or focusing a panel springs it wide with a small overshoot while its neighbours squeeze, and the artwork shifts slightly with the pointer. The open panel shows its name and one line of text on a solid plate in the panel's own colour. Drive the widths with a spring on flex-grow, not CSS transitions. When nobody touches it, move to the next panel every few seconds. Stack the panels vertically on portrait screens, make each a real button and respect prefers-reduced-motion.",
+  "motion": [
+   "Panels in order with colour and line: Dunes #f0a348 \"Walk early, before the sand turns hot.\"; Reef #0d7f8f \"Float still for a minute and it comes to you.\"; Birch wood #d8dcc3 \"The path is marked in red. Ignore it.\"; Ice shelf #a9cdf2 \"You hear it move before you see it.\"; Night market #5b1846 \"Follow the queue, not the sign.\"",
+   "The open panel grows to 6.4 parts, its neighbours to 1.15 and the rest to 0.85. Spring 0.05, damping 0.8.",
+   "The pictures shift by up to 20 px with the pointer.",
+   "Without input, open the next panel after 3.2 s and then about every 3.8 s."
+  ]
+ },
+ {
+  "id": "weather-window",
+  "name": "Weather window",
+  "kind": "Widget",
+  "tech": "Canvas",
+  "line": "Five kinds of weather that blend into each other.",
+  "prompt": "Build a full-screen weather app view in one HTML file, no libraries. Draw one flat landscape on canvas: layered green hills, a small house with a lit window, clouds and a sun with turning rays. Five buttons switch between clear, cloudy, rain, snow and storm. Never cut between them: blend the sky, hills, sun height, cloud cover, wind and rain or snow amounts so one weather turns into the next. Rain slants with the wind and leaves ripples, snow drifts, and storms draw random forked lightning with a flash. Show the city, a huge temperature that counts to its new value and a one-line forecast. Cycle by itself until someone picks one, and show a still scene under prefers-reduced-motion.",
+  "motion": [
+   "The city is Bergen. Clear 21° \"Bright until ten tonight\"; Cloudy 14° \"Low cloud, dry until evening\"; Rain 9° \"Heavy rain for two hours\"; Snow -4° \"Fifteen centimetres by morning\"; Storm 12° \"Lightning close by, stay inside\".",
+   "Sky colours top to bottom: clear rgb(88,182,240) to rgb(206,236,252); cloudy rgb(132,160,184) to rgb(205,216,222); rain rgb(52,78,106) to rgb(112,140,158); snow rgb(122,142,182) to rgb(216,224,240); storm rgb(34,28,62) to rgb(92,74,116).",
+   "Everything blends by 3.5% per frame and the temperature by 9%.",
+   "Use 420 drops or flakes and 9 clouds. The sun has 12 turning rays. Wind strength runs from 0.3 when clear to 2.6 in a storm.",
+   "Text is dark for clear, cloudy and snow, and white for rain and storm. Change every 6 s until someone picks one, then wait 9 s."
+  ]
+ },
+ {
+  "id": "tear-ticket",
+  "name": "Tear-off ticket",
+  "kind": "Widget",
+  "tech": "CSS",
+  "line": "A paper ticket you tear in half by hand.",
+  "prompt": "Build a paper ticket that can be torn in one HTML file, no libraries. The ticket is for a ghost train: red sunburst, a friendly ghost, a heavy condensed title and a cream stub with seat, time and barcode. Dragging the stub peels it away with a spring. Past a point it rips off, spins, falls out of the page and throws paper scraps. Create one random ragged edge and use it in the clip-path of both halves, so the torn pieces really match. Let go early and it stays partly torn. Add a button that tears it without dragging, then turns into 'New ticket'. Fire a ticket-torn event, announce the result to screen readers and respect prefers-reduced-motion.",
+  "motion": [
+   "The torn edge has 27 points that alternate left and right by 1.5 to 4.1 px.",
+   "Peeling moves the stub 22 px, turns it 16 degrees and skews it 3 degrees. Spring 0.2, damping 0.66.",
+   "It rips off after a drag of about the width of the stub. Then it flies up at 6 px per frame with gravity 0.5 and spins 2.2 degrees per frame.",
+   "Throw 34 paper scraps, two cream for each red one.",
+   "\"Tear it for me\" takes about one second. Letting go early gives back 6% of the tear.",
+   "Messages: \"Drag the stub to tear it off.\" and \"Enjoy the ride.\""
+  ]
+ },
+ {
+  "id": "pocket-city",
+  "name": "Pocket city",
+  "kind": "Hero",
+  "tech": "Canvas",
+  "line": "A tiny city you build by clicking the blocks.",
+  "prompt": "Build an isometric city on canvas in one HTML file, no libraries. Lay out a 9 by 9 board on a thick slab with roads, dashed lines, trees and coloured apartment blocks with windows on both visible faces. Buildings spring up from the ground in a wave on load, taller towards the centre. Clicking a block adds a floor with a bounce, clicking a tree builds a house, and a counter shows the number of homes. Small cars drive along the roads and pass behind buildings correctly. A button fades the whole city to night, with lit windows, car headlights and blinking roof lights. Add a 'New city' button, grow by itself when nobody clicks, and respect prefers-reduced-motion.",
+  "motion": [
+   "Every third row and column is a road. About 16% of the plots are trees.",
+   "Buildings have 1 to 11 floors, tallest in the centre. A click adds one floor up to 14, then starts again at 1. Each floor counts as 4 homes.",
+   "Five building colours, front face first: #ff7a59, #ffc24b, #4aa8a0, #f7f0e4 and #8067c9, each with a darker side and a lighter roof.",
+   "Buildings rise with a spring of 0.05 and damping 0.82, starting from the back corner.",
+   "Eight cars drive both ways. Roofs get a small top room above 6 floors and a mast with a blinking red light above 9.",
+   "Night blends in by 5% per frame. After 4 s without a click the city adds a floor about once a second.",
+   "The button reads \"Turn on the night\" or \"Bring back the day\"."
+  ]
+ },
+ {
+  "id": "rubber-marquee",
+  "name": "Rubber marquee",
+  "kind": "Page",
+  "tech": "CSS",
+  "line": "Huge words that lean and stretch as you scroll.",
+  "prompt": "Build a loud agency page in one HTML file, no libraries. The first screen is three rows of enormous heavy type running in opposite directions on bright yellow, one row in a pink band, with small drawn icons between the phrases. Scrolling and dragging both feed one velocity value. That value speeds the rows up and, through a spring, skews and stretches the letters so they feel like rubber, then they wobble back. Below, on black, add an accordion of four services with very large headings, using native details elements. Loop the rows without a visible seam, hide the repeated text from screen readers, and stop the constant motion under prefers-reduced-motion.",
+  "motion": [
+   "Rows: LOUD BRANDS with a pink smiling face, STRETCH IT with a yellow star in the pink #f0386b band, SAY IT TWICE with a black switch, in blue #2b46e8.",
+   "Rows move 2.2 px per frame. The middle row goes the other way.",
+   "Scrolling adds 9% of the distance to the speed and dragging adds 14%. The speed fades by 7% per frame.",
+   "The spring is 0.09 with damping 0.8. It skews letters by up to about 37 degrees and stretches them by up to about half.",
+   "Rows also pulse in height by 3.5%.",
+   "The first list item is open at the start."
+  ]
+ }
+]

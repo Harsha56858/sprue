@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cloth banner</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:linear-gradient(#58b7ef,#bfe6fb);color:#0c2b45;font:600 17px/1.5 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.rail{position:fixed;left:0;right:0;top:12vh;height:6px;margin-top:-6px;background:#0c2b45}
+form{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:8px;max-width:calc(100vw - 32px)}
+input,button{font:inherit;font-size:16px;padding:11px 16px;border:0;border-radius:8px;background:#fff;color:#0c2b45;min-width:0}input{width:9em}button{background:#0c2b45;color:#fff;cursor:pointer;white-space:nowrap}
+</style></head><body><div class="rail"></div><canvas id="c" role="img" aria-label="A cloth banner moving in the wind"></canvas><form id="f"><input id="w" maxlength="7" value="HELLO" aria-label="Banner word"><button type="submit">Print</button><button type="button" id="g">Gust</button></form>
+<script>
+const cv=document.getElementById('c'),gl=cv.getContext('webgl',{antialias:true,premultipliedAlpha:true}),still=matchMedia('(prefers-reduced-motion:reduce)').matches,C=44,R=26,w=C+1,N=w*(R+1);
+const p=new Float32Array(N*3),q=new Float32Array(N*3),nor=new Float32Array(N*3),uv=new Float32Array(N*2),pin=new Uint8Array(N),idx=[],S=[];
+let cell,W,H,mx=-1,my=-1,held=null,gust=0;
+for(let j=0;j<=R;j++)for(let i=0;i<=C;i++){const k=j*w+i;uv[k*2]=i/C;uv[k*2+1]=j/R;pin[k]=j==0&&i%4==0?1:0;if(i<C)S.push(k,k+1);if(j<R)S.push(k,k+w);if(i<C&&j<R){S.push(k,k+w+1);idx.push(k,k+1,k+w,k+1,k+w+1,k+w)}}
+const diag=Math.SQRT2;
+function reset(){const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cell=Math.min(W*.86/C,H*.6/R);const ox=(W-C*cell)/2,oy=H*.12;for(let k=0;k<N;k++){const i=k%w,j=k/w|0;p[k*3]=q[k*3]=ox+i*cell;p[k*3+1]=q[k*3+1]=oy+j*cell;p[k*3+2]=q[k*3+2]=Math.sin(i*.5)*cell*.5}}
+function step(t){gust*=.985;const f=cell/16;
+ for(let k=0;k<N;k++){if(pin[k])continue;const a=k*3,x=p[a],y=p[a+1],z=p[a+2],b=still?0:Math.sin(t*.0016+x*.009+y*.004)*.5+Math.sin(t*.0033-x*.019+y*.006)*.38;p[a]+=(x-q[a])*.985+b*.05*f;p[a+1]+=(y-q[a+1])*.985+.26*f;p[a+2]+=(z-q[a+2])*.985+(b*.75+gust*Math.sin(x*.015+t*.008))*f;q[a]=x;q[a+1]=y;q[a+2]=z}
+ if(held)for(const h of held){p[h[0]*3]=mx+h[1];p[h[0]*3+1]=my+h[2]}
+ for(let n=0;n<12;n++)for(let s=0;s<S.length;s+=2){const i=S[s],j=S[s+1],a=i*3,b=j*3,dx=p[b]-p[a],dy=p[b+1]-p[a+1],dz=p[b+2]-p[a+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1,L=j==i+w+1?cell*diag:cell,m=(d-L)/d,u=pin[i]?0:pin[j]?1:.5,v=pin[j]?0:1-u;if(pin[i]&&pin[j])continue;p[a]+=dx*m*u;p[a+1]+=dy*m*u;p[a+2]+=dz*m*u;p[b]-=dx*m*v;p[b+1]-=dy*m*v;p[b+2]-=dz*m*v}}
+function normals(){for(let k=0;k<N;k++){const i=k%w,j=k/w|0,l=(i?k-1:k)*3,r=(i<C?k+1:k)*3,u=(j?k-w:k)*3,d=(j<R?k+w:k)*3,ax=p[r]-p[l],ay=p[r+1]-p[l+1],az=p[r+2]-p[l+2],bx=p[d]-p[u],by=p[d+1]-p[u+1],bz=p[d+2]-p[u+2];nor[k*3]=ay*bz-az*by;nor[k*3+1]=az*bx-ax*bz;nor[k*3+2]=ax*by-ay*bx}}
+const pr=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,`attribute vec3 p,n;attribute vec2 t;uniform vec2 R;varying vec3 N;varying vec2 T;void main(){N=n;T=t;float s=1.+p.z*.0006;vec2 c=(p.xy-vec2(.5,.12)*R)*s+vec2(.5,.12)*R;gl_Position=vec4(c.x/R.x*2.-1.,1.-c.y/R.y*2.,-p.z*.0005,1.);}`],[gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 N;varying vec2 T;uniform sampler2D m;void main(){vec3 n=normalize(N);if(n.z<0.)n=-n;float l=dot(n,normalize(vec3(-.55,-.35,.75)));float weave=.985+.015*sin(T.x*900.)*sin(T.y*520.);vec3 c=texture2D(m,T).rgb*(.42+.68*max(l,0.))*weave;c+=pow(max(dot(n,normalize(vec3(-.3,-.25,1.))),0.),30.)*.1;gl_FragColor=vec4(c,1.);}`]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(pr,o)}
+gl.linkProgram(pr);gl.useProgram(pr);const buf=(name,size,data)=>{const b=gl.createBuffer(),l=gl.getAttribLocation(pr,name);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0);return b},bp=buf('p',3,p),bn=buf('n',3,nor);buf('t',2,uv);
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);gl.enable(gl.DEPTH_TEST);const uR=gl.getUniformLocation(pr,'R');
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+function print(word){const o=document.createElement('canvas');o.width=1408;o.height=832;const k=o.getContext('2d');k.fillStyle='#e8262e';k.fillRect(0,0,1408,832);k.strokeStyle='#fff3dc';k.lineWidth=26;k.strokeRect(38,38,1332,756);k.fillStyle='#fff3dc';k.textAlign='center';k.textBaseline='middle';let s=560;do{k.font=`900 ${s}px "Arial Black",Impact,sans-serif`;s-=10}while(k.measureText(word).width>1200);k.fillText(word,704,436);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,o)}
+cv.onpointerdown=e=>{mx=e.clientX;my=e.clientY;held=[];for(let k=0;k<N;k++)if(!pin[k]&&Math.hypot(p[k*3]-mx,p[k*3+1]-my)<cell*3)held.push([k,p[k*3]-mx,p[k*3+1]-my]);cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{const d=Math.max(-14,Math.min(14,e.clientX-mx));if(!held&&mx>=0)for(let k=0;k<N;k++)if(!pin[k]&&Math.hypot(p[k*3]-e.clientX,p[k*3+1]-e.clientY)<70)p[k*3+2]+=d*.4;mx=e.clientX;my=e.clientY};cv.onpointerup=cv.onpointercancel=()=>held=null;
+document.getElementById('f').onsubmit=e=>{e.preventDefault();print(document.getElementById('w').value.toUpperCase()||'HELLO')};document.getElementById('g').onclick=()=>gust=3;
+addEventListener('resize',reset);print('HELLO');reset();for(let i=0;i<120;i++)step(i*16);
+let last=0;requestAnimationFrame(function f(t){let n=Math.min(2,Math.round((t-last)/16.7)||1);last=t;while(n--)step(t);normals();gl.viewport(0,0,cv.width,cv.height);gl.clear(16640);gl.uniform2f(uR,W,H);gl.bindBuffer(gl.ARRAY_BUFFER,bp);gl.bufferSubData(gl.ARRAY_BUFFER,0,p);gl.bindBuffer(gl.ARRAY_BUFFER,bn);gl.bufferSubData(gl.ARRAY_BUFFER,0,nor);gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);requestAnimationFrame(f)});
+</script></body></html>

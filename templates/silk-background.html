@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Silk background</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#1747d1;color:#fff;font:500 16px/1.5 "Helvetica Neue",Arial,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+form{position:fixed;left:50%;bottom:clamp(16px,4vh,40px);transform:translateX(-50%);background:#fff;color:#14131a;border-radius:18px;padding:16px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 32px)}
+label{display:grid;gap:4px;font-size:14px;font-weight:650}input[type=range]{width:120px;accent-color:#14131a;height:22px}.cs{display:flex;gap:6px}input[type=color]{appearance:none;width:44px;height:44px;border:0;padding:0;background:none;cursor:pointer}input::-webkit-color-swatch-wrapper{padding:0}input::-webkit-color-swatch{border:2px solid #14131a22;border-radius:50%}
+button{font:inherit;font-weight:700;border:0;border-radius:99px;background:#14131a;color:#fff;padding:12px 20px;cursor:pointer}:focus-visible{outline:3px solid #f04;outline-offset:2px}
+</style></head><body><canvas id="c" aria-hidden="true"></canvas><form id="f"><div class="cs"><input type="color" value="#1747d1" aria-label="Deep colour"><input type="color" value="#ff5fa2" aria-label="Middle colour"><input type="color" value="#ffe8c7" aria-label="Light colour"></div><label for="fo">Folds<input type="range" id="fo" min="1" max="9" step=".1" value="4"></label><label for="sp">Speed<input type="range" id="sp" min="0" max="3" step=".05" value="1"></label><button type="button" id="sh">Surprise me</button></form>
+<script>
+const cv=document.getElementById('c'),gl=cv.getContext('webgl'),cs=[...document.querySelectorAll('[type=color]')],still=matchMedia('(prefers-reduced-motion:reduce)').matches,fo=document.getElementById('fo'),sp=document.getElementById('sp');if(still)sp.value=0;
+const fs=`precision highp float;uniform vec2 R,M;uniform float T,F;uniform vec3 A,B,C;
+float h(vec2 p){p+=.35*vec2(sin(p.y*1.7+T*.5),cos(p.x*1.4-T*.4));p+=.22*vec2(sin(p.y*3.1-T*.3),sin(p.x*2.7+T*.45));float d=length(p-M);return sin(p.x*F+p.y*F*.55+T*.6+1.6*exp(-d*d*3.))*.5+.5*sin(p.y*F*.6-p.x*1.3+T*.35);}
+void main(){vec2 p=(gl_FragCoord.xy*2.-R)/min(R.x,R.y)*.8;float e=.006,a=h(p);vec3 n=normalize(vec3(a-h(p+vec2(e,0)),a-h(p+vec2(0,e)),e*2.6));
+ float l=max(dot(n,normalize(vec3(-.5,.6,.65))),0.),s=pow(max(dot(n,normalize(vec3(-.3,.45,1.))),0.),26.),k=smoothstep(-1.,1.,a+p.y*.35);
+ vec3 c=mix(A,B,smoothstep(.12,.75,k));c=mix(c,C,smoothstep(.62,1.05,k)*.85);c=c*(.5+.62*l)+C*s*.38;
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.2)))*43758.5)-.5)/150.;gl_FragColor=vec4(c,1.);}`;
+const pr=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(pr,o)}
+gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n),u={R:U('R'),M:U('M'),T:U('T'),F:U('F')},uc=['A','B','C'].map(U),rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);const col=cs.map(c=>rgb(c.value));let T=4,last=0,F=4,mx=0,my=0,tx=0,ty=0;
+const size=()=>{const d=Math.min(devicePixelRatio,1.25);cv.width=innerWidth*d;cv.height=innerHeight*d;gl.viewport(0,0,cv.width,cv.height)};addEventListener('resize',size);size();addEventListener('pointermove',e=>{const m=Math.min(innerWidth,innerHeight);tx=(e.clientX*2-innerWidth)/m*.8;ty=(innerHeight-e.clientY*2)/m*.8});
+const sets=[['#0b4f4a','#ff8a3d','#fff0c9'],['#7a0f3c','#ff4f3a','#ffd9e6'],['#241a7a','#28b8d8','#f4ffd9'],['#c2410c','#ffc22e','#fffbe8'],['#1747d1','#ff5fa2','#ffe8c7'],['#3a2417','#c98a5b','#fbeedd']];let si=0;document.getElementById('sh').onclick=()=>{sets[si++%6].forEach((c,i)=>cs[i].value=c);fo.value=2+Math.random()*5};document.getElementById('f').onsubmit=e=>e.preventDefault();
+requestAnimationFrame(function f(t){T+=Math.min(50,t-last)/1000*sp.value;last=t;F+=(fo.value-F)*.05;mx+=(tx-mx)*.05;my+=(ty-my)*.05;cs.forEach((c,i)=>{const g=rgb(c.value);col[i]=col[i].map((v,k)=>v+(g[k]-v)*.05);gl.uniform3fv(uc[i],col[i])});gl.uniform2f(u.R,cv.width,cv.height);gl.uniform2f(u.M,mx,my);gl.uniform1f(u.T,T);gl.uniform1f(u.F,F);gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(f)});
+</script></body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Split-flap board</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#d9a441;color:#2b1a05;font:600 17px/1.5 "Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:16px;overflow:hidden}
+.board{background:#3b0f1d;padding:clamp(10px,2vw,26px);border-radius:14px;width:min(1180px,100%);box-shadow:0 18px 0 #8d6118}
+canvas{display:block;width:100%}
+form{display:flex;gap:8px;width:min(560px,100%)}input,button{font:inherit;font-size:16px;padding:12px 16px;border-radius:8px;border:2px solid #2b1a05;background:#fff6e2;color:inherit;min-width:0}input{flex:1}button{background:#2b1a05;color:#fff6e2;cursor:pointer}
+</style></head><body><div class="board"><canvas id="c" role="img"></canvas></div><form id="f"><input id="m" maxlength="80" aria-label="Your message" placeholder="Type a message for the board"><button>Send</button></form>
+<script>
+const SET=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?:-&',MSG=['10:05 LISBON         ON TIME|10:20 KYOTO          BOARDING|10:45 REYKJAVIK      DELAYED|11:10 VALPARAISO     ON TIME|11:30 HOME           ANY TIME','','THE BEST INTERFACES|MAKE A SOUND|EVEN WHEN THEY|DO NOT'];
+const cv=document.getElementById('c'),x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let cols,rows,cells=[],cw,ch,k=0,timer;
+MSG.splice(1,1);
+function wrap(t){if(cols<28&&/\S {2,}\S/.test(t))return t.split('|').map(l=>{const[a,b]=l.slice(6).split(/ {2,}/);return a.padEnd(cols-b.length)+b});if(t.includes('|')&&cols>27)return t.split('|');const out=[];for(const part of t.split('|')){let l='';for(const w of part.split(/\s+/)){if((l+' '+w).trim().length>cols){out.push(l);l=w.slice(0,cols)}else l=(l+' '+w).trim()}out.push(l)}return out}
+function show(t){const L=wrap(t.toUpperCase()).slice(0,rows),top=Math.max(0,(rows-L.length)>>1);cv.setAttribute('aria-label','Board: '+L.join(', '));for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const s=cells[r*cols+c];s.to=Math.max(0,SET.indexOf((L[r-top]||'')[c]||' '));s.wait=still?0:c*1.1+r*3;if(still)s.at=s.to}}
+function size(){cols=innerWidth<640?18:30;rows=innerWidth<640?9:7;const w=cv.clientWidth,d=Math.min(devicePixelRatio,2);cw=w/cols;ch=cw*1.42;cv.style.height=ch*rows+'px';cv.width=w*d;cv.height=ch*rows*d;x.setTransform(d,0,0,d,0,0);cells=[...Array(cols*rows)].map(()=>({at:0,to:0,t:0,wait:0}));show(MSG[k])}
+const half=(px,py,char,top,sy,shade)=>{const g=cw*.05,w=cw-g*2,h=ch-g*2,mid=py+ch/2;x.save();x.translate(0,mid);x.scale(1,sy);x.translate(0,-mid);x.beginPath();top?x.roundRect(px+g,py+g,w,h/2-.6,[cw*.1,cw*.1,0,0]):x.roundRect(px+g,mid+.6,w,h/2-.6,[0,0,cw*.1,cw*.1]);x.fillStyle=top?'#5e1c31':'#521528';x.fill();x.clip();x.fillStyle='#ffe9c4';x.fillText(char,px+cw/2,mid+ch*.03);if(shade){x.fillStyle=`rgba(25,0,8,${shade})`;x.fillRect(px,py,cw,ch)}x.restore()};
+function draw(){x.clearRect(0,0,cv.width,cv.height);x.font=`700 ${ch*.66}px "Arial Narrow","Helvetica Neue",Arial,sans-serif`;x.textAlign='center';x.textBaseline='middle';
+ cells.forEach((s,i)=>{const px=i%cols*cw,py=(i/cols|0)*ch,A=SET[s.at],B=SET[(s.at+1)%SET.length];if(s.wait>0)s.wait--;else if(s.at!=s.to||s.t){s.t+=.5;if(s.t>=1){s.t=0;s.at=(s.at+1)%SET.length}}
+  if(!s.t){half(px,py,A,1,1);half(px,py,A,0,1)}else{half(px,py,B,1,1);half(px,py,A,0,1);s.t<.5?half(px,py,A,1,1-s.t*2,s.t):half(px,py,B,0,s.t*2-1,1-s.t)}})}
+const cycle=()=>{clearInterval(timer);timer=setInterval(()=>show(MSG[k=(k+1)%MSG.length]),7500)};
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=document.getElementById('m').value.trim();if(v){clearInterval(timer);show(v);timer=setTimeout(cycle,12000)}};
+addEventListener('resize',size);size();cycle();requestAnimationFrame(function f(){draw();requestAnimationFrame(f)});
+</script></body></html>

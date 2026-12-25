@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Particle words</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#fffdf7;color:#20140a;font:500 17px/1.5 Verdana,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+p{position:fixed;left:24px;right:24px;bottom:22px;margin:0;text-align:center;pointer-events:none}
+</style></head><body><canvas id="c" role="img" aria-label="Words built from coloured grains"></canvas><p>Sweep the grains away, or click for the next word.</p>
+<script>
+const WORDS=['sand','salt','spice','sugar'],COL=['#e4572e','#f3a712','#1b998b','#2d3a8c','#d81159'];
+const cv=document.getElementById('c'),x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,g=[],n=0,mx=-999,my=-999,last=0;
+function aim(){const o=document.createElement('canvas');o.width=W;o.height=H;const k=o.getContext('2d',{willReadFrequently:true});let s=Math.min(H*.72,W*.5);k.textAlign='center';k.textBaseline='middle';do{k.font=`900 ${s}px "Arial Black",Impact,sans-serif`;s*=.95}while(k.measureText(WORDS[n]).width>W*.88);k.fillText(WORDS[n],W/2,H*.46);
+ const d=k.getImageData(0,0,W,H).data,pts=[],st=Math.max(3,Math.round(Math.sqrt(W*H/90000)*1.35));for(let j=0;j<H;j+=st)for(let i=0;i<W;i+=st)if(d[(j*W+i)*4+3]>128)pts.push([i,j]);
+ for(let i=pts.length;i--;){const r=Math.random()*(i+1)|0;[pts[i],pts[r]]=[pts[r],pts[i]]}
+ while(g.length<pts.length)g.push({x:Math.random()*W,y:H+Math.random()*80,vx:0,vy:0,c:g.length%5,s:2+Math.random()*2.8,e:.018+Math.random()*.03});g.length=Math.max(pts.length,1);
+ g.forEach((p,i)=>{[p.tx,p.ty]=pts[i%pts.length];p.c=Math.floor((p.tx/W*5+Math.random()*.9))%5;p.wait=still?0:Math.random()*26})}
+function size(){const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);aim();if(still)g.forEach(p=>{p.x=p.tx;p.y=p.ty})}
+const next=()=>{n=(n+1)%WORDS.length;last=performance.now();if(!still)for(const p of g){const a=Math.random()*6.3,f=Math.random()*13;p.vx+=Math.cos(a)*f;p.vy+=Math.sin(a)*f-4}aim()};
+cv.onclick=next;cv.onpointermove=e=>{mx=e.clientX;my=e.clientY;last=performance.now()};cv.onpointerleave=()=>mx=-999;addEventListener('resize',size);size();
+requestAnimationFrame(function f(t){if(!still&&t-last>4600)next();x.clearRect(0,0,W,H);const by=[[],[],[],[],[]];
+ for(const p of g){if(p.wait>0){p.wait--;p.vy+=.2}else{p.vx+=(p.tx-p.x)*p.e;p.vy+=(p.ty-p.y)*p.e}const dx=p.x-mx,dy=p.y-my,q=dx*dx+dy*dy;if(q<9000){const d=Math.sqrt(q)||1,k=(95-d)*.045;p.vx+=dx/d*k;p.vy+=dy/d*k}p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;by[p.c].push(p)}
+ by.forEach((l,i)=>{x.fillStyle=COL[i];for(const p of l)x.fillRect(p.x,p.y,p.s,p.s)});requestAnimationFrame(f)});
+</script></body></html>

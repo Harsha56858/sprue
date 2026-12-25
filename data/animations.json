@@ -1,0 +1,78 @@
+[
+{
+"id": "anime-reunion",
+"name": "Anime reunion",
+"c": [
+"#26304f",
+"#ffb7c9"
+],
+"ratio": "16:9",
+"prompt": "Hand-drawn anime film look, one 15 second sequence with four shots. Shot one: a ruined city street at night in the rain, a boy with a backpack faces a girl who has turned into a monster. Shot two: slow push in on his face as tears fall. Shot three: he drops everything, runs to her and holds her tightly. Shot four: a hard cut to the past, the same two laughing under cherry blossom in warm daylight. Cold blue for the ruins, soft pink and green for the memory. No dialogue, quiet piano."
+},
+{
+"id": "paper-boat",
+"name": "Paper boat in the rain",
+"c": [
+"#2f7f9e",
+"#ffd166"
+],
+"scene": "boat",
+"ratio": "16:9",
+"prompt": "A folded newspaper boat rides rainwater along a stone street gutter at dusk. The camera sits at water level and tracks beside it for the whole shot. Warm shop windows reflect in the ripples, drops hit the water around the boat, and it tips slightly as it passes a drain. Real miniature photography, shallow focus, soft rain sound. One continuous 8 second shot."
+},
+{
+"id": "logo-assembly",
+"name": "Logo built by hand",
+"c": [
+"#ff5a36",
+"#fff1d6"
+],
+"scene": "blocks",
+"ratio": "1:1",
+"prompt": "Stop motion, shot from directly above on a cream paper table. Coloured paper shapes slide in from every edge, bump, turn and settle into place until they form [your logo]. Animate on twos at 12 frames a second with tiny position jitter. Real cut-paper edges and soft shadows from one lamp at the top left. The last piece lands on the final beat, then hold still for one second."
+},
+{
+"id": "product-splash",
+"name": "Product splash",
+"c": [
+"#e2447a",
+"#ffd9e6"
+],
+"scene": "drop",
+"ratio": "9:16",
+"prompt": "A [product] drops into a pool of glossy pink liquid in extreme slow motion. The crown of the splash rises around it, freezes for half a second while the camera moves a quarter circle, then falls. One large softbox from the left and a clean pink backdrop. The label stays sharp and readable the whole time. 6 seconds, vertical."
+},
+{
+"id": "cutaway-rocket",
+"name": "Rocket cutaway",
+"c": [
+"#1b2a6b",
+"#ff8a3d"
+],
+"scene": "rocket",
+"ratio": "9:16",
+"prompt": "A flat illustrated cutaway of a rocket standing on its pad. The outer skin peels away layer by layer to show the fuel tanks, the pumps and the crew cabin. Each part glows for a moment as it is revealed. Then the skin closes, the engines light and the rocket leaves the top of the frame. Clean vector shapes, navy sky, orange accents, no text. 10 seconds."
+},
+{
+"id": "day-to-night",
+"name": "One street, one day",
+"c": [
+"#f28f3b",
+"#2b1b5a"
+],
+"scene": "city",
+"ratio": "16:9",
+"prompt": "A locked-off wide view of a small corner cafe across a full day in 10 seconds. Shadows sweep over the pavement, awnings open, people blur past, a shower comes and goes, and the lamps turn on one by one as the sky goes from peach to deep violet. The building never moves. Painterly 3D animation with soft edges and warm light."
+},
+{
+"id": "kinetic-word",
+"name": "One word that moves",
+"c": [
+"#ffd400",
+"#141414"
+],
+"scene": "word",
+"ratio": "9:16",
+"prompt": "Kinetic typography of the single word STRETCH in very heavy black letters on solid yellow. The letters pull apart like rubber, snap back, squash on the beat, then stretch until they fill the frame from edge to edge. Strong easing with overshoot, no other elements, in time with a 110 beats per minute rhythm. 5 seconds, loops cleanly."
+}
+]

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Turntable player</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#f2683c;color:#2a0f0a;font:600 17px/1.45 "Trebuchet MS",sans-serif;display:grid;place-items:center;overflow:hidden;transition:background .6s}
+.deck{width:min(94vw,860px,148vh);background:#fff1dc;border-radius:28px;padding:3.2%;box-shadow:0 22px 0 #0002;display:grid;grid-template-columns:1.45fr 1fr;gap:4%}
+svg{width:100%;display:block;overflow:visible;touch-action:none}#disc{cursor:grab}#disc:active{cursor:grabbing}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}h1{margin:0;font-size:clamp(24px,4.2vw,44px);line-height:1;letter-spacing:-.03em}p{margin:0}
+.keys{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;border:0;border-radius:12px;min-height:46px;padding:0 18px;background:#2a0f0a;color:#fff1dc;cursor:pointer}button:hover{background:#5a2418}button:focus-visible,input:focus-visible{outline:3px solid #2a0f0a;outline-offset:3px}
+label{display:grid;gap:4px}input{width:100%;accent-color:#2a0f0a;height:26px}#eq{display:flex;align-items:flex-end;gap:5px;height:70px;margin-top:auto}#eq i{flex:1;background:#2a0f0a;border-radius:3px;height:100%;transform-origin:bottom;transform:scaleY(.05)}
+@media(max-width:640px){.deck{grid-template-columns:1fr;width:min(92vw,56vh);gap:14px;padding:18px}#eq{height:34px}h1{font-size:26px}.side{gap:10px}}
+</style></head><body><div class="deck"><svg viewBox="0 0 400 400" role="img" aria-label="Record player"><rect x="4" y="4" width="392" height="392" rx="26" fill="#e9d3b4"/><circle cx="180" cy="205" r="172" fill="#c9ab84"/>
+<g id="disc"><circle cx="180" cy="205" r="164" fill="#1d1416"/><g fill="none" stroke="#3b2c2f" stroke-width="1.6"><circle cx="180" cy="205" r="152"/><circle cx="180" cy="205" r="140"/><circle cx="180" cy="205" r="127"/><circle cx="180" cy="205" r="113"/><circle cx="180" cy="205" r="99"/><circle cx="180" cy="205" r="86"/><circle cx="180" cy="205" r="74"/></g><circle id="lab" cx="180" cy="205" r="58" fill="#f2683c"/><path d="M180 147A58 58 0 0 1 238 205H180Z" fill="#fff1dc"/><circle cx="154" cy="228" r="13" fill="#fff1dc"/><circle cx="180" cy="205" r="6" fill="#e9d3b4"/></g>
+<path d="M180 205L64 90A164 164 0 0 1 132 48ZM180 205L296 320A164 164 0 0 1 228 362Z" fill="#fff" opacity=".1" pointer-events="none"/>
+<g id="arm"><circle cx="352" cy="62" r="30" fill="#8d6a48"/><path d="M352 62V250L330 300" fill="none" stroke="#fffaf0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M340 288L318 280 306 312 330 322Z" fill="#2a0f0a"/><circle cx="352" cy="62" r="13" fill="#2a0f0a"/><rect x="340" y="14" width="24" height="26" rx="5" fill="#2a0f0a"/></g></svg>
+<div class="side"><h1 id="name"></h1><p>Press play, then grab the record and scratch it.</p><div class="keys"><button id="go" aria-pressed="false">Play</button><button id="next">Next record</button></div><label for="sp">Speed<input id="sp" type="range" min=".5" max="1.6" step=".01" value="1"></label><div id="eq" aria-hidden="true"></div></div></div>
+<script>
+const $=i=>document.getElementById(i),disc=$('disc'),R=[{n:'Tangerine Bossa',c:'#f2683c',b:96,m:[0,4,7,11,9,7,4,2],r:220},{n:'Night Bus Home',c:'#6f7bf0',b:78,m:[0,3,7,10,12,10,7,3],r:174.6},{n:'Lemon Machine',c:'#f4c430',b:122,m:[0,0,7,5,3,5,7,12],r:261.6}];
+$('eq').innerHTML='<i></i>'.repeat(14);const bars=[...$('eq').children];
+let k=0,on=false,a=0,v=0,drag=null,ac,rate,buf,src,gain,an,data,last=0,arm=-14;
+// Each record is composed into a sound buffer, so its speed can follow the platter exactly.
+function press(t){const sr=ac.sampleRate,beat=60/t.b/2,len=Math.floor(beat*16*sr),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0),add=(at,f,dur,g,type)=>{const s=Math.floor(at*sr),n=Math.floor(dur*sr);for(let i=0;i<n;i++){const x=i/sr,e=Math.min(1,i/200)*Math.exp(-x*(type=='bass'?4:6)),w=type=='hat'?Math.random()*2-1:type=='kick'?Math.sin(2*Math.PI*(50*x+18*(1-Math.exp(-x*30))/6*2)):Math.sin(2*Math.PI*f*x)+.35*Math.sin(4*Math.PI*f*x)+(type=='bass'?.3*Math.sin(6*Math.PI*f*x):0);d[(s+i)%len]+=w*e*g*(type=='hat'?Math.exp(-x*60):1)}};
+ for(let i=0;i<16;i++){add(i*beat,t.r*2**(t.m[i%8]/12),beat*2.2,.17);if(i%2)add(i*beat,0,.06,.09,'hat');if(i%4==0)add(i*beat,0,.35,.5,'kick');if(i%4==0||i%8==6)add(i*beat,t.r/4*2**(t.m[(i>>2)*2%8]/12),beat*3,.3,'bass')}return b}
+function load(){src?.stop();src=null;$('name').textContent=R[k].n;document.body.style.background=$('lab').style.fill=R[k].c;if(!ac)return;src=ac.createBufferSource();src.buffer=press(R[k]);src.loop=true;src.playbackRate.value=0;src.connect(gain);src.start()}
+function start(){if(ac)return;ac=new AudioContext();gain=ac.createGain();gain.gain.value=.55;an=ac.createAnalyser();an.fftSize=64;data=new Uint8Array(32);gain.connect(an).connect(ac.destination);load()}
+$('go').onclick=()=>{start();ac.resume();on=!on;$('go').textContent=on?'Pause':'Play';$('go').setAttribute('aria-pressed',on)};$('next').onclick=()=>{k=(k+1)%R.length;load()};
+const ang=e=>{const r=disc.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)};
+disc.onpointerdown=e=>{start();ac.resume();drag=ang(e);disc.setPointerCapture(e.pointerId)};let pull=0;disc.onpointermove=e=>{if(drag===null)return;let d=ang(e)-drag;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;drag=ang(e);pull+=d};disc.onpointerup=disc.onpointercancel=()=>drag=null;
+load();requestAnimationFrame(function f(t){const dt=Math.min(.05,(t-last)/1000)||.016;last=t;const FULL=3.49,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(drag!==null){v=pull/dt;a+=pull;pull=0}else{const goal=on?FULL*$('sp').value:ac||calm?0:.5;v+=(goal-v)*(on?.07:.035);a+=v*dt}
+ if(src)src.playbackRate.setTargetAtTime(Math.min(4,Math.abs(v)/FULL),ac.currentTime,.015);
+ arm+=((on?9+Math.sin(t/900)*.4:-14)-arm)*.08;$('arm').setAttribute('transform',`rotate(${arm} 352 62)`);disc.setAttribute('transform',`rotate(${a*57.2958} 180 205)`);
+ if(an)an.getByteFrequencyData(data);bars.forEach((b,i)=>b.style.transform=`scaleY(${Math.max(.05,data?data[i]/255:.12+.1*Math.sin(t/300+i))})`);requestAnimationFrame(f)});
+</script></body></html>

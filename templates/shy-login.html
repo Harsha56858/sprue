@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shy login</title>
+<style>
+*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh;font:500 16px/1.5 "Segoe UI",system-ui,sans-serif;color:#1d1a2b;background:#fff}
+.gang{background:#ffcf4a;position:relative;overflow:hidden;min-height:250px}.gang svg{position:absolute;inset:0;width:100%;height:100%}
+form{align-self:center;justify-self:center;width:min(360px,100%);padding:28px 20px;display:grid;gap:14px}h1{font-size:38px;line-height:1.05;margin:0;letter-spacing:-.03em}p{margin:0 0 8px;color:#57526b}
+label{display:grid;gap:5px;font-weight:650}input{font:inherit;font-size:16px;padding:13px 14px;border:2px solid #cfcada;border-radius:10px;width:100%;color:inherit;background:#fff}input:focus{outline:0;border-color:#5b2bd9}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:6px;bottom:6px;border:0;background:#eee9fb;color:#3b1a96;border-radius:7px;padding:0 13px;font:inherit;font-weight:650;cursor:pointer}.pw input{padding-right:80px}
+.go{font:inherit;font-weight:700;border:0;border-radius:10px;padding:14px;background:#1d1a2b;color:#fff;cursor:pointer}.go:hover{background:#5b2bd9}:is(.go,.pw button):focus-visible{outline:3px solid #ff6b3d;outline-offset:2px}#msg{min-height:1.5em;margin:0;color:#1d1a2b}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:38vh 1fr}}
+</style></head><body><div class="gang"><svg id="s" viewBox="0 0 600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+<form id="f"><h1>Welcome back</h1><p>They promise not to look.</p><label>Email<input id="e" type="email" autocomplete="username"></label><label for="p">Password</label><div class="pw"><input id="p" type="password" autocomplete="current-password"><button type="button" id="v" aria-pressed="false">Show</button></div><button class="go">Sign in</button><p id="msg" role="status"></p></form>
+<script>
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// x, base width, height, colour, eye spacing, eye size, shape
+const G=[{x:190,w:170,h:430,c:'#5b2bd9',e:30,r:15,t:'tall'},{x:330,w:130,h:300,c:'#1d1a2b',e:26,r:14,t:'tall'},{x:120,w:270,h:190,c:'#ff6b3d',e:36,r:11,t:'dome'},{x:455,w:170,h:235,c:'#12a594',e:30,r:12,t:'pill'}];
+G.forEach(g=>{g.n=document.createElementNS(NS,'g');g.n.innerHTML=`<path class="b" fill="${g.c}"/><g class="face">${[-1,1].map(s=>`<g class="eye"><ellipse class="wh" cx="${s*g.e}" rx="${g.r}" ry="${g.r}" fill="#fff"/><circle class="pu" r="${g.r*.5}" fill="#0c0a14"/></g>`).join('')}<path class="mo" fill="none" stroke="${g.c=='#1d1a2b'?'#fff':'#0c0a14'}" stroke-width="6" stroke-linecap="round"/></g>`;$('s').append(g.n);g.lx=g.ly=g.k=g.m=0;g.bl=1;g.nb=Math.random()*3000});
+let mx=innerWidth*.7,my=innerHeight*.4,mood=0;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+$('v').onclick=()=>{const s=$('p').type=='password';$('p').type=s?'text':'password';$('v').textContent=s?'Hide':'Show';$('v').setAttribute('aria-pressed',s);$('p').focus()};
+$('f').onsubmit=e=>{e.preventDefault();const ok=$('e').value.includes('@')&&$('p').value.length>7;mood=ok?1:-1;$('msg').textContent=ok?'Looks right. Connect this form to your own sign-in.':'Enter your email and a password of 8 or more characters.';setTimeout(()=>mood=0,2600)};
+requestAnimationFrame(function f(t){const r=$('s').getBoundingClientRect(),k=Math.max(r.width,r.height)/600,ox=r.left+(r.width-600*k)/2,oy=r.bottom-600*k,A=document.activeElement,typing=A==$('e'),secret=A==$('p')&&$('p').type=='password',shown=$('p').type=='text'&&$('p').value;
+ G.forEach((g,i)=>{const fy=600-g.h+(g.t=='dome'?80:62);let tx=((mx-ox)/k-g.x)/260,ty=((my-oy)/k-fy)/260;if(typing){const q=A.getBoundingClientRect();tx=((q.left+Math.min(q.width-20,14+A.value.length*8)-ox)/k-g.x)/200;ty=((q.top-oy)/k-fy)/260}if(secret){tx=-1.3;ty=-.7}if(shown){tx=i==0&&Math.sin(t/900)>.3?1.2:-1.2;ty=i==0?.3:-.6}
+  const c=v=>Math.max(-1,Math.min(1,v));g.lx+=(c(tx)-g.lx)*.12;g.ly+=(c(ty)-g.ly)*.12;g.m+=(mood-g.m)*.14;
+  const tall=secret&&i==0?28:0;g.k+=(tall-g.k)*.1;const br=still?0:Math.sin(t/800+i*1.4)*3,h=g.h+g.k+br,w=g.w/2,top=600-h,l=g.lx*(g.t=='dome'?10:26),rr=g.t=='pill'?w:12;
+  g.n.querySelector('.b').setAttribute('d',g.t=='dome'?`M${g.x-w} 610C${g.x-w+l} ${top-46} ${g.x+w+l} ${top-46} ${g.x+w} 610Z`:`M${g.x-w} 610L${g.x-w+l} ${top+rr}Q${g.x-w+l} ${top} ${g.x-w+l+rr} ${top}H${g.x+w+l-rr}Q${g.x+w+l} ${top} ${g.x+w+l} ${top+rr}L${g.x+w} 610Z`);
+  const shake=g.m<-.2?Math.sin(t/45)*9*-g.m:0;g.n.querySelector('.face').setAttribute('transform',`translate(${g.x+l+g.lx*w*.16+shake} ${top+(g.t=='dome'?80:62)+g.ly*16})`);
+  if(t>g.nb){g.bl=0;g.nb=t+2200+Math.random()*3200}g.bl+=(1-g.bl)*.16;g.n.querySelectorAll('.wh').forEach(e=>e.setAttribute('ry',Math.max(1,g.r*g.bl)));g.n.querySelectorAll('.pu').forEach((e,j)=>{e.setAttribute('cx',(j?1:-1)*g.e+g.lx*g.r*.5);e.setAttribute('cy',g.ly*g.r*.5);e.setAttribute('r',g.bl<.5?0:g.r*.5)});
+  g.n.querySelector('.mo').setAttribute('d',`M-16 38Q0 ${38+(secret?-2:9)+g.m*17} 16 38`)});requestAnimationFrame(f)});
+</script></body></html>

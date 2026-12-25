@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foil trading card</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#0f7c86;display:grid;place-items:center;perspective:1100px;overflow:hidden;font:600 15px/1.35 "Trebuchet MS",sans-serif;color:#241436}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,#5fd0c5,#0f7c86 62%)}
+.card{--x:.5;--y:.5;position:relative;height:min(84vh,590px,130vw);aspect-ratio:5/7;border-radius:4.6%/3.3%;background:#ffd76a;padding:3.4%;transform-style:preserve-3d;transform:rotateY(calc((var(--x) - .5)*38deg)) rotateX(calc((.5 - var(--y))*30deg));box-shadow:0 34px 60px #04343a88;touch-action:none;container-type:inline-size}
+.in{position:absolute;inset:3.4% 4.6%;border-radius:3%;background:#fff3cf;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;padding:3cqw 4cqw;font-size:6.4cqw;font-weight:900}.top b{color:#d1345b}
+.pic{position:relative;flex:1;margin:0 4cqw;overflow:hidden;border:1cqw solid #ffd76a;background:#2f1c6a}.pic svg{position:absolute;inset:-8%;width:116%;height:116%}
+.pic .l1{transform:translate(calc((var(--x) - .5)*-5%),calc((var(--y) - .5)*-5%))}.pic .l2{transform:translate(calc((var(--x) - .5)*9%),calc((var(--y) - .5)*9%))}
+.txt{padding:3cqw 5cqw 4cqw;font-size:4cqw}.txt h2{margin:0 0 1cqw;font-size:4.8cqw}.txt p{margin:0;font-weight:500}
+.foil,.shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.foil{background:repeating-linear-gradient(115deg,#ff5d8f 0 6%,#ffe45e 12%,#5dffb0 18%,#5dc9ff 24%,#b98cff 30%,#ff5d8f 36%);background-size:280% 280%;background-position:calc(var(--x)*100%) calc(var(--y)*100%);mix-blend-mode:color-burn;opacity:.42;-webkit-mask:repeating-conic-gradient(from 20deg at 50% 38%,#000 0 5deg,#0003 5deg 10deg);mask:repeating-conic-gradient(from 20deg at 50% 38%,#000 0 5deg,#0003 5deg 10deg)}
+.shine{background:radial-gradient(circle at calc(var(--x)*100%) calc(var(--y)*100%),#ffffffd9,#fff0 46%);mix-blend-mode:soft-light}
+</style></head><body><article class="card" id="k" tabindex="0" aria-label="Moth Regent trading card"><div class="in"><div class="top"><span>Moth Regent</span><b>140</b></div><div class="pic">
+<svg class="l1" viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice"><rect width="300" height="260" fill="#33207a"/><circle cx="150" cy="105" r="78" fill="#ffd98a"/><circle cx="172" cy="92" r="66" fill="#33207a" opacity=".22"/><g fill="#fff"><circle cx="40" cy="40" r="2"/><circle cx="260" cy="52" r="2.5"/><circle cx="230" cy="22" r="1.6"/><circle cx="66" cy="88" r="1.6"/><circle cx="24" cy="120" r="2"/><circle cx="280" cy="118" r="1.7"/></g><path d="M0 210Q60 170 110 200T220 190T300 205V260H0Z" fill="#1d1149"/></svg>
+<svg class="l2" viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice"><path id="w" d="M150 120C110 40 40 40 30 82C24 112 60 140 92 142C60 156 58 200 88 204C122 208 146 170 150 140Z" fill="#ff7a4d"/><path d="M150 120C190 40 260 40 270 82C276 112 240 140 208 142C240 156 242 200 212 204C178 208 154 170 150 140Z" fill="#e2563b"/><g fill="#ffe3a8"><circle cx="76" cy="88" r="17"/><circle cx="224" cy="88" r="17"/><circle cx="96" cy="176" r="10"/><circle cx="204" cy="176" r="10"/></g><g fill="#33207a"><circle cx="76" cy="88" r="8"/><circle cx="224" cy="88" r="8"/></g><path d="M150 98C164 98 166 126 162 156Q158 200 150 210Q142 200 138 156C134 126 136 98 150 98Z" fill="#fff0cc"/><path d="M138 136H162M137 152H163M139 168H161M142 184H158" stroke="#d1a05a" stroke-width="4"/><circle cx="150" cy="96" r="15" fill="#fff0cc"/><circle cx="144" cy="95" r="4" fill="#241436"/><circle cx="156" cy="95" r="4" fill="#241436"/><path d="M144 83Q132 56 112 54M156 83Q168 56 188 54" stroke="#fff0cc" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M136 82L141 68L150 77L159 68L164 82Z" fill="#ffc531"/></svg></div>
+<div class="txt"><h2>Lantern court</h2><p>While the lamps are lit, every other moth in play gains 20.</p></div></div><div class="foil"></div><div class="shine"></div></article>
+<script>
+const k=document.getElementById('k'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let x=.5,y=.5,vx=0,vy=0,tx=.62,ty=.4,last=-9e9;
+addEventListener('pointermove',e=>{const r=k.getBoundingClientRect(),c=v=>Math.min(1,Math.max(0,v));tx=c((e.clientX-r.left)/r.width);ty=c((e.clientY-r.top)/r.height);last=performance.now()});
+requestAnimationFrame(function f(t){if(t-last>1800&&!still){tx=.5+Math.sin(t/1100)*.4;ty=.5+Math.cos(t/1500)*.32}vx=(vx+(tx-x)*.06)*.8;vy=(vy+(ty-y)*.06)*.8;x+=vx;y+=vy;k.style.setProperty('--x',x);k.style.setProperty('--y',y);requestAnimationFrame(f)});
+</script></body></html>

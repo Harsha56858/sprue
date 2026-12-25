@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poster tunnel</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#123c34;color:#fff3d6;font:500 17px/1.5 "Gill Sans","Gill Sans MT",Calibri,sans-serif;overflow:hidden}
+#s{position:fixed;inset:0;perspective:760px;perspective-origin:50% 50%;touch-action:none;cursor:grab}
+.p{position:absolute;left:50%;top:50%;width:min(36vw,330px);aspect-ratio:3/4;padding:0;border:0;background:none;cursor:pointer;will-change:transform,opacity}
+.p svg{width:100%;height:100%;display:block;border-radius:3px}.p:focus-visible{outline:4px solid #ffb300}
+main{position:relative;height:100%;display:grid;place-content:center;text-align:center;pointer-events:none;padding:20px}
+h1{font:700 clamp(40px,8vw,112px)/.95 Georgia,serif;letter-spacing:-.03em;margin:0;max-width:8.4em;background:#123c34;padding:.22em .4em .3em;border-radius:4px}
+p{position:fixed;left:0;right:0;bottom:18px;margin:0 auto;width:fit-content;max-width:calc(100vw - 32px);text-align:center;background:#123c34;padding:6px 16px;border-radius:4px}
+</style></head><body><div id="s"></div><main><h1>Walk through the work</h1><p>Scroll, drag or press the arrow keys. Choose a poster to stop beside it.</p></main>
+<script>
+const s=document.getElementById('s'),N=18,GAP=230,LEN=N*GAP,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pal=[['#ff5a36','#ffd9c2','#4a0d12'],['#ffb300','#fff3d6','#8a2b00'],['#2f6bff','#d5e2ff','#0a1c5c'],['#ff9cc4','#7d0b45','#fff'],['#f2ead8','#d2331f','#1a1a1a'],['#6fcdb6','#0b3b34','#fff3d6']];
+const art=[c=>`<circle cx="150" cy="170" r="105" fill="${c[1]}"/><path d="M0 270Q75 190 150 270T300 270V400H0Z" fill="${c[2]}"/>`,
+ c=>[0,1,2,3,4].map(i=>`<circle cx="150" cy="200" r="${170-i*34}" fill="${c[i%2?0:1]}"/>`).join('')+`<circle cx="150" cy="200" r="16" fill="${c[2]}"/>`,
+ c=>[0,1,2,3,4,5].map(i=>`<path d="M${-60+i*62} 400L${40+i*62} 0h32L${-28+i*62} 400Z" fill="${c[1+i%2]}"/>`).join(''),
+ c=>`<path d="M150 50C260 120 260 260 150 350C40 260 40 120 150 50Z" fill="${c[1]}"/><path d="M150 50V390" stroke="${c[2]}" stroke-width="9"/>`+[0,1,2,3].map(i=>`<path d="M150 ${140+i*55}Q200 ${120+i*50} 218 ${90+i*50}M150 ${140+i*55}Q100 ${120+i*50} 82 ${90+i*50}" stroke="${c[2]}" stroke-width="6" fill="none"/>`).join(''),
+ c=>`<path d="M50 330V160a100 100 0 0 1 200 0V330Z" fill="${c[1]}"/><path d="M95 330V180a55 55 0 0 1 110 0V330Z" fill="${c[2]}"/><circle cx="150" cy="180" r="24" fill="${c[0]}"/>`];
+const ps=[...Array(N)].map((_,i)=>{const b=document.createElement('button'),c=pal[i%6],a=i*2.4;b.className='p';b.setAttribute('aria-label','Poster '+(i+1));b.innerHTML=`<svg viewBox="0 0 300 400"><rect width="300" height="400" fill="${c[0]}"/>${art[i%5](c)}</svg>`;b.onclick=()=>{if(moved<6)goal=pos+(i*GAP-pos%LEN+LEN*1.5)%LEN-LEN/2+430};s.append(b);return{b,x:Math.cos(a)*1.02,y:Math.sin(a)*.72,z:i*GAP}});
+let pos=0,goal=0,drag=null,moved=0,rest=0;const poke=d=>{goal+=d;rest=performance.now()};
+addEventListener('wheel',e=>{e.preventDefault();poke(e.deltaY*1.3)},{passive:false});
+addEventListener('keydown',e=>{if(e.key=='ArrowUp'||e.key=='ArrowRight')poke(260);if(e.key=='ArrowDown'||e.key=='ArrowLeft')poke(-260)});
+s.onpointerdown=e=>{drag=e.clientY;moved=0};addEventListener('pointermove',e=>{if(drag!==null){const d=drag-e.clientY;moved+=Math.abs(d);poke(d*4);drag=e.clientY}});addEventListener('pointerup',()=>drag=null);
+let px=0,py=0,mx=0,my=0;addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
+requestAnimationFrame(function f(t){if(!still&&t-rest>1800)goal+=2.2;pos+=(goal-pos)*.075;mx+=(px-mx)*.06;my+=(py-my)*.06;
+ const W=Math.min(innerWidth*.46,620),H=Math.min(innerHeight*.5,480);
+ s.style.perspectiveOrigin=`${50+mx*24}% ${50+my*24}%`;
+ for(const p of ps){let z=((pos-p.z)%LEN+LEN)%LEN;const d=z-LEN+700,o=Math.min(1,z/900)*Math.min(1,(700-d)/160);p.b.style.transform=`translate(-50%,-50%) translate3d(${p.x*W}px,${p.y*H}px,${d}px) rotateY(${-p.x*26}deg) rotateX(${p.y*16}deg)`;p.b.style.opacity=o;p.b.style.visibility=o<.02?'hidden':'visible';p.b.style.zIndex=Math.round(z)}
+ requestAnimationFrame(f)});
+</script></body></html>
