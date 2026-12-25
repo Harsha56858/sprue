@@ -112,3 +112,17 @@ mark{color:var(--k);background:linear-gradient(var(--y),var(--y)) 0 0/100% 100% 
 .bac .row{display:flex;flex-wrap:wrap;gap:10px}.made{font-size:16px}
 @media(max-width:1000px){.chap{grid-template-columns:minmax(0,1fr)}.chap button{padding:11px 16px}}
 #toast:empty{visibility:hidden}
+/* motion: the page is a model kit, so parts click in, fill up and snap off */
+h1 .w1{display:inline-block;animation:click .62s calc(var(--i)*85ms) cubic-bezier(.25,1.7,.45,1) backwards;transform-origin:0 100%}@keyframes click{from{transform:translateY(.55em) rotate(var(--a));opacity:0}}
+.card::before{transition:scale .7s cubic-bezier(.4,0,.2,1);transform-origin:0 50%}.card.dry::before{scale:0 1}.card.dry::after{scale:1 0}.card::after{transform-origin:50% 0;transition:scale .55s cubic-bezier(.4,0,.2,1)}
+.card.snap::after{scale:.35 1!important;transition:none}.piece{position:fixed;z-index:25;object-fit:cover;border-radius:16px;pointer-events:none;box-shadow:0 18px 40px #11142a55}
+#tn{display:inline-block;min-width:2ch;font-variant-numeric:tabular-nums}
+.jobs svg{overflow:visible}.jobs.in>* svg,.jobs>:hover svg{animation:var(--mv) var(--ms,.7s) var(--md,0s) cubic-bezier(.3,1.3,.5,1) backwards}.jobs>:hover svg{animation-delay:0s;animation-name:var(--mh)}
+.jobs>:nth-child(7n+1){--mv:j1;--mh:h1}.jobs>:nth-child(7n+2){--mv:j2;--mh:h2;--md:.07s;--ms:.9s}.jobs>:nth-child(7n+3){--mv:j3;--mh:h3;--md:.15s;--ms:.6s}.jobs>:nth-child(7n+4){--mv:j4;--mh:h4;--md:.2s;--ms:.75s}.jobs>:nth-child(7n+5){--mv:j5;--mh:h5;--md:.29s;--ms:.65s}.jobs>:nth-child(7n+6){--mv:j6;--mh:h6;--md:.35s;--ms:.8s}.jobs>:nth-child(7n){--mv:j7;--mh:h7;--md:.44s;--ms:.95s}
+@keyframes j1{0%{transform:translateX(-26px)}60%{transform:translateX(6px)}}@keyframes h1{40%{transform:translateX(8px)}}
+@keyframes j2{0%{transform:translateY(-34px)}45%{transform:scale(1.15,.8)}70%{transform:translateY(-9px)}}@keyframes h2{35%{transform:translateY(-14px)}70%{transform:scale(1.14,.82)}}
+@keyframes j3{0%{transform:rotate(-38deg)}65%{transform:rotate(7deg)}}@keyframes h3{40%{transform:rotate(-22deg)}65%{transform:rotate(5deg)}}
+@keyframes j4{0%{transform:rotate(16deg) scale(.7)}40%{transform:rotate(-10deg)}70%{transform:rotate(5deg)}}@keyframes h4{25%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
+@keyframes j5{0%{transform:scale(.35)}60%{transform:scale(1.16)}}@keyframes h5{45%{transform:scale(1.22)}}
+@keyframes j6{0%{transform:translate(-14px,-14px) rotate(-30deg)}50%{transform:translate(7px,5px) rotate(12deg)}}@keyframes h6{40%{transform:translate(6px,4px) rotate(18deg)}}
+@keyframes j7{0%{transform:translateY(48px);opacity:0}55%{transform:translateY(-14px)}}@keyframes h7{45%{transform:translateY(-22px)}46%{transform:translateY(-22px)}}
