@@ -1,5 +1,53 @@
 [
  {
+  "id": "full-look-shop",
+  "name": "Full look shop",
+  "kind": "Landing page",
+  "tech": "Real photos",
+  "line": "Pick an outfit, zoom in on each piece and buy the full look.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Ardel, a clothing shop with a quiet white design. The first screen has a thin header, a row of five full-length outfit photos and a panel on the right. One photo is wide and in colour, and the other four are narrow grey strips. Clicking a strip opens it like a sliding door. The panel lists the three pieces of the open look with a cropped photo, price, size menu and an on/off switch. Pointing at a piece zooms the big photo to it. The total updates, and the full look costs 10% less. Then add a large photo beside a short story and a row with delivery, returns and sizing. Use Helvetica, black, white and light grey, and free Unsplash photos of people in studio light. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the motion under prefers-reduced-motion.",
+  "motion": [
+   "The open photo takes 6.5 parts of the row and each strip takes 1. On phones it is 8 to 1.",
+   "Columns change width over 0.95 s with cubic-bezier(.2,.8,.1,1). The photo keeps its own width, so it is uncovered and never stretched.",
+   "Pointing at a piece zooms the photo 2.1 times to that spot in 1.1 s.",
+   "The three rows rise 16 px and fade in over 0.7 s, 70 ms apart.",
+   "Looks: Weekend, Off duty, All black, Late dinner, Studio. Arrow keys move between them.",
+   "Photos, all from images.unsplash.com/photo-: 1666358086975-a98c4c908603, 1780566759997-6a4eabceaa10, 1771092358890-0db24db44e56, 1787044864685-a46c18614e8e, 1768696082055-1f2360d7ee15, 1768696081771-062d3b0ab4f0."
+  ]
+ },
+ {
+  "id": "daylight-chair",
+  "name": "Daylight chair",
+  "kind": "Landing page",
+  "tech": "Real photos",
+  "line": "Slide from morning to night and watch the light on a chair.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Morrow, a furniture maker. The first screen shows one cream wool armchair on the right, with a large headline, a clock and a slider on the left. The slider runs from 7:00 to 22:00. Moving it fades between three photos of the same chair in different light, then darkens the room and turns on a warm glow. The page background follows the colour of the wall, so photo and page look like one room. A short line of text changes with the hour. Then add a section where choosing a detail zooms the photo to it, a mustard section with three more chairs, and a dark green section with an email form. Use Gill Sans and free Unsplash photos. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the motion under prefers-reduced-motion.",
+  "motion": [
+   "The page follows the slider with 9% easing per frame.",
+   "The second photo fades in from 11:00 to 13:30 and the third from 15:00 to 17:00.",
+   "The room darkens from 17:30 to 21:30. The lamp comes on between 18:36 and 19:48.",
+   "The wall colour goes through rgb(186,190,196), (205,204,201), (186,183,178), (180,173,163), (66,64,74) and (38,42,60).",
+   "Choosing a detail zooms the photo 1.5 to 2.3 times in 1 s.",
+   "Photos, all from images.unsplash.com/photo-: 1634148737510-727f137375e0, 1634148740767-a0f5d1421059, 1634148739177-775032f3feb1, 1634712282287-14ed57b9cc89, 1631700679578-621a258507bb, 1691380303111-49566faa902e."
+  ]
+ },
+ {
+  "id": "house-studio",
+  "name": "House studio",
+  "kind": "Landing page",
+  "tech": "Real photos",
+  "line": "House photos change in slices, and a drawing becomes a home.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Holt and Vane, a small architecture studio. The first screen is a full-size photo of a modern house with a very large light headline and five project names along the bottom. The photo changes by itself: it is cut into tall slices that slide up one after another. A yellow line above the project name shows the time left, and clicking a name jumps to it. Then add a white section about the studio, and a wide photo with a line to pull. On one side is the finished house, on the other the same house as a blue line drawing, made from the photo in code. End with a yellow section and a contact form. Use Avenir or Segoe UI, dark blue, white and yellow, and free Unsplash photos. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the motion under prefers-reduced-motion.",
+  "motion": [
+   "7 slices on wide screens and 4 on phones. Each one moves for 1.15 s with cubic-bezier(.75,0,.15,1), 75 ms after the one before it.",
+   "The old photo moves up by 28% while the new one covers it.",
+   "A new project shows every 5 s.",
+   "The drawing finds edges with a Sobel filter and draws them in #1c3a68 on #eaf0f4, with light hatching in dark areas and a 60 px grid.",
+   "The dividing line is #ffcf5c with a 58 px round handle. Arrow keys move it too.",
+   "Photos, all from images.unsplash.com/photo-: 1748063578185-3d68121b11ff, 1613490493576-7fde63acd811, 1766603636700-e9d80473f40f, 1712799430351-8baa17927177, 1768200498972-fd56353d73fc."
+  ]
+ },
+ {
   "id": "planet-travel",
   "name": "Planet travel",
   "kind": "Landing page",
