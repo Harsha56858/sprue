@@ -1,5 +1,137 @@
 [
  {
+  "id": "planet-travel",
+  "name": "Planet travel",
+  "kind": "Landing page",
+  "tech": "WebGL",
+  "line": "A travel site where you spin tiny paper planets.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Smallworld, a travel company for very small planets. A sticky full-screen WebGL canvas stays behind five screens of text. It shows one layered paper planet with stepped land, cast shadows, puffy clouds and a moon going round it. Each planet comes from one height and cloud map made in code. As you scroll, the planet shrinks away and the next one pops up, and the page colour changes with it. Dragging spins it. On wide screens text is on the left and the planet on the right; on phones the planet is above the text. After the planets, add a dark plum section with three drawn steps and a yellow section with an email form. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the constant motion under prefers-reduced-motion.",
+  "motion": [
+   "Planets in order: the opening one, Meadowbun, Emberly, Frostnip and Plumgarden. Page colours: #ffc7a1, #ffb9cf, #ffdf8e, #bfe3ea, #cfe8b0.",
+   "Land rises in 7 steps of 5% of the planet's radius. Each step has its own colour: shore, low ground, high ground, peak.",
+   "The map is 512 by 256 pixels, made once per planet from three layers of noise.",
+   "Clouds sit at 1.36 times the radius and cast shadows on the ground.",
+   "The planet turns 0.0035 radians per frame. A drag adds spin that fades by 5% per frame.",
+   "To change planets it shrinks to 10%, swaps, then springs back with a slight overshoot.",
+   "Page and text colours change over 0.9 s."
+  ]
+ },
+ {
+  "id": "zip-outerwear",
+  "name": "Zip outerwear",
+  "kind": "Landing page",
+  "tech": "SVG",
+  "line": "Scroll to unzip the page and find the coat inside.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Norrby, a brand that only sells coats. The first screen is a closed coat: blue cloth with the brand name in huge yellow letters and a zip down the middle. Scrolling, or dragging the zip pull, opens it. The two halves of cloth part along a curve, the teeth turn to follow the edge, and the yellow first screen with headline and quilted coat shows behind. Then add three illustrated benefits on white and a buying section with four colours. Choosing a colour recolours the coat, the cloth and the section together. Draw everything as SVG. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the constant motion under prefers-reduced-motion.",
+  "motion": [
+   "The first section is 230vh tall with a sticky screen. The zip reaches the bottom at 74% of the scroll and the cloth has left the screen at 100%.",
+   "The gap at each height is (distance above the pull / screen height) to the power 1.45, times 56% of the width.",
+   "Teeth sit every 9 px on alternate sides and turn with the edge. The tape is 34 px wide with a dashed yellow stitch 46 px from the edge.",
+   "The opening follows the scroll with 12% easing per frame.",
+   "The pull tab swings on a spring driven by how fast the zip moves, up to 60 degrees.",
+   "Colours: Harbour blue #1f4fd8, Signal red #e0382b, Moss #2f7a4b, Plum #7a2b74."
+  ]
+ },
+ {
+  "id": "snack-machine",
+  "name": "Snack machine",
+  "kind": "Landing page",
+  "tech": "SVG",
+  "line": "A shop where a vending machine drops your order.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Crunchbox, a snack shop. The first screen has a large headline and a working blue vending machine with six drawn snacks behind metal coils. Pressing a snack turns its coil, drops the packet past the shelf into the tray with a bounce, shakes the machine and adds it to a bag with a running total. The machine's display shows what is happening. Then add a grid with the six snacks and a yellow section where a slider sets the size of a monthly box, with the price and the box filling to match. Draw all packets and cans as SVG. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the constant motion under prefers-reduced-motion.",
+  "motion": [
+   "Snacks and prices: Salty Waves €2.40, Hot Lips €2.60, Fizz Lime €1.90, Nutty Bits €3.10, Pink Cloud €2.20, Night Cola €1.90.",
+   "A press turns the coil two full turns. The packet lets go after 0.62 s.",
+   "It falls with gravity 0.75 px per frame, spins, and bounces back 36% of its speed. A new one appears after 0.52 s.",
+   "The machine shakes by 5 px and settles by 14% per frame.",
+   "The display starts with HELLO HUNGRY, shows the snack's name, then ANYTHING ELSE? after 2.6 s.",
+   "The monthly box holds 6, 12, 18 or 24 snacks at €1.95 each."
+  ]
+ },
+ {
+  "id": "lens-eyewear",
+  "name": "Lens eyewear",
+  "kind": "Landing page",
+  "tech": "WebGL",
+  "line": "A glass lens that bends the headline as it moves.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Ogle, an optician. The first screen is a poster of huge high-contrast serif words in bright colour bands, with citrus slices tucked between them. A thick glass lens follows the pointer over it. It magnifies the middle, bends the picture at the rim with slight colour splitting, and has a highlight and a soft shadow. Do this in WebGL with the poster painted once to a canvas and used as a texture. Below, add a drawn face where people try four frames in five colours, a playful focus slider that sharpens an eye chart, and a closing section with the address. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the constant motion under prefers-reduced-motion.",
+  "motion": [
+   "Bands on wide screens: Look closer on #ff6a3c, at the little on #f9c6d3, things you miss on #1f5c4a. Phones use five bands.",
+   "The lens has a radius of 21% of the height, at most 190 px. A smaller drop trails behind it and joins it smoothly.",
+   "The lens follows with a spring of 0.05 and damping 0.78, the drop with 0.018 and 0.9. It stretches when it moves fast.",
+   "Red, green and blue bend by 0.62, 0.69 and 0.76 of the radius at the rim.",
+   "Frames: Moon, Desk, Sunday, Hexa. Colours: Cherry #c2283f, Ink #241019, Cobalt #2c4fc9, Honey #d98a12, Bottle #1f5c4a. New frames drop onto the face in 0.42 s.",
+   "The eyes follow the pointer by up to 11 units. The chart is sharp when the slider is at 68."
+  ]
+ },
+ {
+  "id": "bead-bar",
+  "name": "Bead curtain bar",
+  "kind": "Landing page",
+  "tech": "Canvas",
+  "line": "A bar behind a bead curtain you can push aside.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Bar Perla, a cocktail bar. The first screen is a room with a warm red glow and a large headline, behind a curtain of hanging beads. Each bead takes its colour from a small painting of a toucan at sunset, so the closed curtain shows the picture. Every string is simulated, so the pointer pushes the beads apart. The curtain opens to both sides after two seconds, and a button closes and opens it. Then add a drinks menu on cream with three moods and drawn glasses, and a dark green booking section with opening times and a form. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the constant motion under prefers-reduced-motion.",
+  "motion": [
+   "About 85 strings on a 1280 px screen and 35 on a phone. Beads almost touch.",
+   "Ten bead colours: #ff8a3d, #ffc24b, #fff0c9, #ff5b6e, #14746a, #0b3f46, #1b1026, #f4f1e6, #2fb59a, #e8322f.",
+   "Each bead keeps 98.2% of its speed per step, falls by 0.42 and is held to its neighbours in 7 passes.",
+   "The pointer pushes beads within 5.5% of the width. A slow breeze moves the strings all the time.",
+   "Open, each half gathers into 23% of the width, easing 3.5% per frame.",
+   "Moods: Something bright, Something dark, Surprise me, with four drinks each. Cards rise in one after another, 60 ms apart."
+  ]
+ },
+ {
+  "id": "fish-analytics",
+  "name": "Fish analytics",
+  "kind": "Landing page",
+  "tech": "Canvas",
+  "line": "Live visitors swim in a tank, one fish for each person.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Shoal, a website analytics product. The first screen is a full-size fish tank on a canvas with waves, light rays, weed, sand and bubbles. Every fish is one visitor and its colour shows where they came from. Fish swim in loose schools, turn, wag their tails, avoid the pointer and stay clear of the headline. New visitors dive in with a splash and others swim away. A white panel shows the live count, a small line chart and four buttons that hide or show each colour. Clicking a fish shows the page being read. Then add two illustrated explanations, pricing as three sizes of tank, and three questions. Feed it sample data that is easy to replace. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the constant motion under prefers-reduced-motion.",
+  "motion": [
+   "Start with 46 fish, or 30 on phones. Every 0.9 s one may arrive or leave, keeping the count between 26 and 62.",
+   "Colours: Search #ff8a3d, Social #ff7fb0, Email #ffd23f, Direct white.",
+   "Each school follows its own slow path. Fish steer towards it and keep 97.8% of their speed per frame.",
+   "Fish within 90 px of the pointer swim away.",
+   "Hiding a colour sends that school off the screen, and showing it brings it back.",
+   "The chart holds the last 40 counts. F opens the tank full screen.",
+   "Plans: Bowl €0, Tank €12, Ocean €49."
+  ]
+ },
+ {
+  "id": "scoop-gelato",
+  "name": "Scoop gelato",
+  "kind": "Landing page",
+  "tech": "SVG",
+  "line": "Stack a wobbling cone until it falls over.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Tumble, a gelato shop. On the first screen people build a cone by choosing from seven flavours. Each scoop drops from above, squashes on landing and makes the whole stack wobble, with the top moving most. The page takes the colour of the last flavour, the cone shrinks to fit as it grows, and the order button shows the number of scoops and the price. A ninth scoop makes the top ones fall off. Add a button that eats the top scoop. Then add three ingredient stories in coloured rows on dark plum and a yellow section with a drawn shop and opening times. Use a chunky rounded serif for headings and draw everything as SVG. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the constant motion under prefers-reduced-motion.",
+  "motion": [
+   "Flavours: Strawberry #ff7d99, Pistachio #a7d06a, Mango #ffb52e, Blueberry #7f68d8, Milk #fff8ea, Dark chocolate #6b3524, Mint #7edcc0.",
+   "Start with strawberry, milk and pistachio, 0.33 s apart.",
+   "Scoops fall with gravity 1.5 from 620 units up and squash by about 9% on a spring.",
+   "Each scoop leans on its own spring of 0.045 with damping 0.955, up to 13 degrees, and passes 55% of the lean to the scoops above.",
+   "Moving the pointer quickly pushes the stack.",
+   "The price is €1 for the cone plus €1.80 for each scoop.",
+   "The page colour changes over 0.6 s."
+  ]
+ },
+ {
+  "id": "crowd-festival",
+  "name": "Crowd festival",
+  "kind": "Landing page",
+  "tech": "Canvas",
+  "line": "A festival crowd that jumps where you click.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Loudfield, a three-day music festival. The first screen is a canvas scene: turning sun rays, a stage with moving lights and an equaliser screen, and six rows of cheering people with different hair, skin and shirt colours. They bob to a beat. Clicking sends a wave of jumps through the crowd from that point and throws confetti, and a button does the same from the middle. The festival name is enormous above it. Then add a line-up with day tabs in very large type, a ticket section with three notched tickets, plus and minus buttons and a running total, and a short section with practical facts. Use a heavy grotesque and loud flat colours. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the constant motion under prefers-reduced-motion.",
+  "motion": [
+   "Main colours: #ff4f8b, #ffe53b, #4b2bff, #1fc7a6, #ff8a1f and dark #1a0b2e.",
+   "People grow from the back row to the front. About half have their arms up.",
+   "The crowd bobs with |sin(time / 300 ms)|. The sun and the speakers pulse on the same beat.",
+   "A jump wave moves out at 1.3% of the width plus 5 px per frame. Each click throws 46 pieces of confetti.",
+   "Moving the pointer across the crowd makes the people under it hop.",
+   "Tickets: One day €65, Weekend €149, Weekend with bed €290, up to 8 of each.",
+   "Line-up rows slide 26 px to the right on hover."
+  ]
+ },
+ {
   "id": "liquid-chrome",
   "name": "Liquid chrome",
   "kind": "Hero",

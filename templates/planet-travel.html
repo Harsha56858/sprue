@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smallworld, holidays on very small planets</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:500 18px/1.55 "Avenir Next","Century Gothic",Futura,"Segoe UI",sans-serif;background:var(--bg,#ffc7a1);color:var(--ink,#4b1230);transition:background .9s,color .9s}
+a{color:inherit}button,a.go{font:inherit;font-weight:700}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px max(20px,5vw);font-weight:700}
+header b{font-size:22px}nav{display:flex;gap:26px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+#c{position:sticky;top:0;display:block;width:100%;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;touch-action:pan-y;cursor:grab}
+.w{position:relative;min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:start;padding:90px max(20px,5vw);pointer-events:none}.w>*{pointer-events:auto;max-width:min(520px,38vw)}
+h1,h2{font-weight:800;line-height:1;letter-spacing:-.03em;text-wrap:balance}h1{font-size:clamp(46px,7vw,104px)}h2{font-size:clamp(38px,5.2vw,76px)}.w p{margin:20px 0 26px;font-size:20px}
+.go{display:inline-block;border:0;border-radius:99px;background:var(--ink,#4b1230);color:var(--bg,#ffc7a1);padding:15px 28px;text-decoration:none;cursor:pointer;transition:background .9s,color .9s,scale .2s}.go:hover{scale:1.04}
+dl{display:flex;gap:34px;margin:0 0 26px}dt{font-size:16px}dd{margin:0;font-size:24px;font-weight:800}
+.plan{position:relative;background:#4b1230;color:#ffe9d9;padding:clamp(60px,9vw,130px) max(20px,5vw)}.plan h2{max-width:12ch}
+ol{list-style:none;padding:0;margin:50px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,60px)}ol svg{width:100%;max-width:260px;display:block;margin-bottom:18px}ol h3{font-size:25px;line-height:1.2;margin-bottom:6px}
+.end{position:relative;background:#ffd84f;color:#4b1230;padding:clamp(56px,8vw,110px) max(20px,5vw);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}.end form{display:flex;gap:10px;flex-wrap:wrap}.end label{flex-basis:100%;font-weight:700}
+.end input{font:inherit;border:2px solid #4b1230;border-radius:99px;background:#fff;color:inherit;padding:13px 22px;width:min(300px,100%)}.end .go{background:#4b1230;color:#ffd84f}.end output{flex-basis:100%;min-height:1.6em}
+@media(max-width:760px){nav a:not(:last-child){display:none}.w{align-content:end;padding-bottom:44px}.w>*{max-width:none}.w p{margin:12px 0 18px;font-size:18px}dl{gap:22px;margin-bottom:18px}dd{font-size:20px}ol,.end{grid-template-columns:1fr}}
+</style></head><body><header><b>Smallworld</b><nav><a href="#worlds">Planets</a><a href="#plan">How it works</a><a href="#ask">Ask for dates</a></nav></header>
+<div><canvas id="c" role="img" aria-label="A small paper planet you can spin"></canvas>
+<section class="w"><h1>Holiday on a smaller planet</h1><p>Walk all the way round before lunch. Drag the planet to look at the other side.</p><a class="go" href="#worlds">See the planets</a></section><div id="worlds"></div></div>
+<section class="plan" id="plan"><h2>Three steps and you have landed</h2><ol><li><svg viewBox="0 0 260 170" aria-hidden="true"><circle cx="130" cy="95" r="62" fill="#ff7d5c"/><path d="M76 66Q110 40 150 52T186 118Q150 100 120 112T72 116Z" fill="#ffd84f"/><path d="M130 14c18 0 30 13 30 30 0 20-30 46-30 46s-30-26-30-46c0-17 12-30 30-30Z" fill="#ffe9d9"/><circle cx="130" cy="44" r="11" fill="#4b1230"/></svg><h3>Pick a planet</h3><p>Four are open. Each takes twelve guests at a time.</p></li><li><svg viewBox="0 0 260 170" aria-hidden="true"><rect x="58" y="48" width="144" height="104" rx="16" fill="#7fd1c0"/><path d="M102 48V32q0-12 12-12h32q12 0 12 12v16" fill="none" stroke="#ffe9d9" stroke-width="9"/><path d="M88 48h16v104H88zM156 48h16v104h-16z" fill="#ffe9d9"/><circle cx="130" cy="100" r="17" fill="#ff7d5c"/></svg><h3>Pack light</h3><p>Gravity is low, so one bag feels like none.</p></li><li><svg viewBox="0 0 260 170" aria-hidden="true"><path d="M20 160Q130 96 240 160Z" fill="#ffd84f"/><path d="M130 12q34 34 30 92h-60q-4-58 30-92Z" fill="#ffe9d9"/><circle cx="130" cy="62" r="12" fill="#4b1230"/><path d="M100 82l-22 34h24zM160 82l22 34h-24z" fill="#ff7d5c"/><path d="M114 108h32l-16 32z" fill="#ff7d5c"/></svg><h3>Step off anywhere</h3><p>There is no wrong side. Your host finds you by walking in a straight line.</p></li></ol></section>
+<section class="end" id="ask"><h2>Tell us when you are free</h2><form id="f"><label for="m">Email</label><input id="m" type="email" required placeholder="you@example.com"><button class="go">Ask for dates</button><output id="o"></output></form></section>
+<script>
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('c'),gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false});
+// sea, shore, low ground, high ground, peak, page, text, seed, sea level
+const P=[{n:'',c:['#2f9fb5','#ffe3a0','#5db36a','#2f7f56','#fff8ea'],bg:'#ffc7a1',ink:'#4b1230',s:3,l:.47},
+{n:'Meadowbun',t:'Soft hills, warm ponds and one very friendly goat.',d:['40 minutes','Spring'],c:['#58b7e8','#fff0b8','#a5d65a','#5fae45','#ffffff'],bg:'#ffb9cf',ink:'#4d1238',s:11,l:.44},
+{n:'Emberly',t:'Red terraces and hot springs. The ground is warm enough to nap on.',d:['55 minutes','High summer'],c:['#5a1636','#ff9a3d','#ee5530','#b22a35','#ffd84f'],bg:'#ffdf8e',ink:'#5a1230',s:23,l:.4},
+{n:'Frostnip',t:'Blue ice, long shadows and a hut with a very good stove.',d:['35 minutes','Deep winter'],c:['#2d5fc4','#9fd4f5','#d9effb','#a9cdf0','#ffffff'],bg:'#bfe3ea',ink:'#142a5c',s:37,l:.5},
+{n:'Plumgarden',t:'Purple woods where every path comes back to the kitchen.',d:['50 minutes','Always autumn'],c:['#ff8fa3','#ffe0c2','#8d5bd0','#5a349c','#ffd84f'],bg:'#cfe8b0',ink:'#2f1657',s:52,l:.45}];
+$('worlds').innerHTML=P.slice(1).map((p,i)=>`<section class="w"><h2>${p.n}</h2><p>${p.t}</p><dl><div><dt>Walk all round</dt><dd>${p.d[0]}</dd></div><div><dt>Season</dt><dd>${p.d[1]}</dd></div></dl><a class="go" href="#ask">Stay on ${p.n}</a></section>`).join('');
+const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 C;uniform float Z,l;uniform mat3 M;uniform vec3 c0,c1,c2,c3,c4,K,N;uniform sampler2D m;
+vec4 tx(vec3 p){vec3 n=normalize(p);return texture2D(m,vec2(atan(n.z,n.x)/6.2831853+.5,acos(clamp(n.y,-1.,1.))/3.1415927));}
+float st(float v){float h=max(0.,(v-l)/(1.-l))*7.,k=floor(h);return k+smoothstep(0.,.22,fract(h));}
+float rad(vec3 q){return 1.+.05*st(tx(M*q).r);}
+void main(){vec2 p=(gl_FragCoord.xy-C)/Z;float r2=dot(p,p);vec3 L=normalize(vec3(-.55,.62,.6));vec4 o=vec4(0.);
+ if(r2<1.7){float z=sqrt(max(0.,1.7-r2)),hit=0.;vec3 q;for(int i=0;i<60;i++){q=vec3(p,z);float f=length(q)-rad(q);if(f<.002){hit=1.;break;}z-=max(f*.42,.006);if(z<-.3)break;}
+ if(hit>.5){vec3 s=normalize(q);float e=.012,b=length(q);vec3 u=normalize(cross(s,vec3(.13,.97,.2))),v=cross(s,u);float h=rad(s),hx=rad(s+u*e),hy=rad(s+v*e);vec3 n=normalize(s-(u*(hx-h)+v*(hy-h))/e*.55);
+  float k=st(tx(M*s).r);vec3 c=k<.05?mix(c0,c0*1.12+.04,step(l-.035,tx(M*s).r)):k<1.05?c1:k<2.6?c2:k<4.2?c3:c4;
+  float sd=1.;for(int i=1;i<14;i++){vec3 a=q+L*(.012+.024*float(i));if(length(a)<rad(a)-.004){sd=.0;break;}}
+  float d=max(dot(n,L),0.)*(.35+.65*sd),w=smoothstep(.6,.66,tx(M*normalize(q+L*.16)).g);d*=1.-.35*w;
+  c*=mix(K*.55+.18,vec3(1.08),smoothstep(-.15,.95,d+.12));o=vec4(c,1.);}}
+ float R=1.36;if(r2<R*R){vec3 q=vec3(p,sqrt(R*R-r2));float g=tx(M*q).g,a=smoothstep(.605,.625,g);float t=tx(M*normalize(q+L*.09)).g;vec3 c=mix(vec3(1.),K*.3+.66,smoothstep(.58,.74,t)*.7);c*=.8+.22*dot(normalize(q),L);o=mix(o,vec4(c,1.),a*.97);}
+ vec2 y=(p-N.xy)/.17;float yy=dot(y,y);if(yy<1.&&(N.z>0.||o.a<.5)){vec3 n=vec3(y,sqrt(1.-yy));o=vec4(mix(K*.4+.4,vec3(1.,.97,.9),smoothstep(-.1,.7,dot(n,L)))-.08*step(length(y-vec2(.3,.2)),.24)-.08*step(length(y+vec2(.25,.35)),.17),1.);}
+ gl_FragColor=o;}`));
+gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(pr,'p'),2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n),hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255);
+// The land and clouds are drawn once per planet into a map, so each frame stays cheap.
+const TW=512,TH=256,maps=[];function map(k){if(maps[k])return maps[k];const s=P[k].s,H=(x,y,z)=>{const v=Math.sin(x*127.1+y*311.7+z*74.7+s*13.7)*43758.5453;return v-Math.floor(v)},S=t=>t*t*(3-2*t),V=(x,y,z)=>{const i=Math.floor(x),j=Math.floor(y),q=Math.floor(z),a=S(x-i),b=S(y-j),c=S(z-q),m=(A,B,t)=>A+(B-A)*t;return m(m(m(H(i,j,q),H(i+1,j,q),a),m(H(i,j+1,q),H(i+1,j+1,q),a),b),m(m(H(i,j,q+1),H(i+1,j,q+1),a),m(H(i,j+1,q+1),H(i+1,j+1,q+1),a),b),c)};
+ const d=new Uint8Array(TW*TH*4);for(let j=0;j<TH;j++)for(let i=0;i<TW;i++){const f=(i/TW-.5)*Math.PI*2,g=j/(TH-1)*Math.PI,x=Math.sin(g)*Math.cos(f)+7,y=Math.cos(g)+7,z=Math.sin(g)*Math.sin(f)+7,h=V(x*1.7,y*1.7,z*1.7)*.62+V(x*3.6,y*3.6,z*3.6)*.27+V(x*8,y*8,z*8)*.11,c=V(x*2.1+9,y*4.2,z*2.1)*.7+V(x*6+3,y*8,z*6)*.3,o=(j*TW+i)*4;d[o]=Math.min(255,Math.max(0,(h-.18)*1.5)*255);d[o+1]=c*255;d[o+3]=255}
+ const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,TW,TH,0,gl.RGBA,gl.UNSIGNED_BYTE,d);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return maps[k]=t}
+let k=-1,want=0,sc=still?1:.2,sv=0,yaw=0,tilt=.35,vy=0,drag=null,W,H,q,on=true;
+function wear(i){k=i;const p=P[i];gl.bindTexture(gl.TEXTURE_2D,map(i));p.c.forEach((c,j)=>gl.uniform3fv(U('c'+j),hex(c)));gl.uniform3fv(U('K'),hex(p.ink));gl.uniform1f(U('l'),p.l);document.body.style.setProperty('--bg',p.bg);document.body.style.setProperty('--ink',p.ink)}wear(0);
+const size=()=>{W=cv.clientWidth;H=cv.clientHeight;q=Math.min(devicePixelRatio,1.5,1500/W);cv.width=W*q;cv.height=H*q;gl.viewport(0,0,cv.width,cv.height)};addEventListener('resize',size);size();
+const secs=[...document.querySelectorAll('.w')];cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag!==null){vy=(e.clientX-drag)*.006;yaw+=vy;drag=e.clientX}};cv.onpointerup=cv.onpointercancel=()=>drag=null;
+$('f').onsubmit=e=>{e.preventDefault();$('o').textContent='Thank you. Connect this form to your own mailing list.'};new IntersectionObserver(([e])=>on=e.isIntersecting).observe(cv);
+let act=0;requestAnimationFrame(function f(t){requestAnimationFrame(f);if(!on)return;if(!act||scrollY>50){want=0;let b=1e9;secs.forEach((s,i)=>{const d=Math.abs(s.getBoundingClientRect().top);if(d<b){b=d;want=i}})}
+ if(still){if(want!=k)wear(want)}else{const g=want==k?1:0;sv=(sv+(g-sc)*(g?.03:.05))*(g?.86:.8);sc+=sv;if(!g&&sc<.12){sc=.1;sv=0;wear(want)}}
+ if(drag===null){yaw+=still?0:vy+.0035;vy*=.95}const wide=W>760,z=(wide?Math.min(H*.32,W*.19):Math.min(W*.33,H*.2))*Math.max(.02,sc),a=yaw+(1-sc)*4,ca=Math.cos(a),sa=Math.sin(a),cx=Math.cos(tilt),sx=Math.sin(tilt);
+ gl.uniformMatrix3fv(U('M'),false,[ca,0,-sa,sx*sa,cx,sx*ca,cx*sa,-sx,cx*ca]);gl.uniform2f(U('C'),(wide?W*.74:W*.5)*q,(wide?H*.49:H*.69)*q);gl.uniform1f(U('Z'),z*q);const o=still?.6:t/2600;gl.uniform3f(U('N'),Math.cos(o)*1.62,Math.sin(o)*.5+.12,Math.sin(o));gl.drawArrays(gl.TRIANGLES,0,3)});
+// Preview mode: with #demo in the address it plays by itself, and waits while someone is using it.
+let idle=-9e9;const demo=()=>location.hash=='#demo'&&!still&&performance.now()-idle>4000;for(const k of['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>idle=performance.now(),{capture:true,passive:true});if(location.hash=='#demo')document.documentElement.style.scrollbarWidth='none';
+setInterval(()=>{if(demo()&&scrollY<50){act=1;want=(want+1)%P.length}else act=0},3200);
+</script></body></html>
