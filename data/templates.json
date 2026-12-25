@@ -1,5 +1,23 @@
 [
  {
+  "id": "load-the-bar",
+  "name": "Load the bar",
+  "kind": "Landing page",
+  "tech": "Real photos",
+  "line": "Load plates on a barbell until the headline bends with it.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Heft, a gym for lifting. The first screen is a dim photo of a gym with a barbell on a rack, drawn on a canvas in front of it. The word STRONGER stands on the bar in very large letters. Below are five coloured plates: 25, 20, 15, 10 and 5 kilos. Clicking one, or dragging it up, slides a pair onto the bar. The bar bends and bounces with the weight, and the letters bend with it. A big number counts the total, and a short line compares it to something heavy, like a gorilla. Buttons take one pair off or empty the bar. Then add a section where people pick a lift and today's weight and see eight weeks of small jumps as columns. End with a photo, prices and an email form. Use Impact for headlines and free Unsplash photos. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the motion under prefers-reduced-motion.",
+  "motion": [
+   "A pair of plates slides in from outside in 0.37 s and lands with a small shake and 28 puffs of chalk.",
+   "The bend is a spring with stiffness 190 and damping 6.5, so the bar bounces before it settles.",
+   "The bar curves as a parabola fixed at the two rack hooks: the ends go down and the middle goes up, at most 17% of the screen height.",
+   "Each letter follows the curve, turns with its slope and gets up to 13% shorter.",
+   "The total starts at 20 kg for the bar. Each side holds five plates.",
+   "Plate colours: 25 #d62828, 20 #2463c4, 15 #ffd23f, 10 #2e9a55, 5 #f3f2ec.",
+   "Weekly jumps: squat 2.5 kg, press 1 kg, deadlift 5 kg.",
+   "Photos, all from images.unsplash.com/photo-: 1651840403916-d1e0515b32c4, 1541534741688-6078c6bfb5c5, 1517964603305-11c0f6f66012."
+  ]
+ },
+ {
   "id": "revolving-door",
   "name": "Revolving door",
   "kind": "Landing page",
