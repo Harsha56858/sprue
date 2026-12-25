@@ -35,5 +35,5 @@ requestAnimationFrame(function f(t){requestAnimationFrame(f);const goal=auto??Ma
  const v=sy-last;last=sy;swv=(swv-sw*.05+v*.35)*.93;sw+=swv;$('pull').setAttribute('transform',`translate(${cx} ${sy})`);$('pull').style.opacity=off>W*.1?0:1;$('tab').setAttribute('transform',`rotate(${Math.max(-60,Math.min(60,sw))+wob})`)});
 // Preview mode: with #demo in the address it plays by itself, and waits while someone is using it.
 let idle=-9e9;const demo=()=>location.hash=='#demo'&&!still&&performance.now()-idle>4000;for(const k of['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>idle=performance.now(),{capture:true,passive:true});if(location.hash=='#demo')document.documentElement.style.scrollbarWidth='none';
-if(demo())auto=.12;setInterval(()=>{auto=demo()&&scrollY<40?.68-.5*Math.cos(performance.now()/1500):null},16);
+if(demo())auto=.12;setInterval(()=>{auto=demo()&&scrollY<40?.54-.38*Math.cos(performance.now()/1100):null},16);
 </script></body></html>
