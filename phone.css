@@ -55,3 +55,8 @@ dialog{width:100vw;height:100dvh;border-radius:0}
 .thead>p{margin-bottom:22px;font-size:17px}
 .tbar{top:60px;padding:10px 16px}.tbar>div{gap:4px 14px;justify-content:space-between}.tbar input[type=search]{width:100%}.tbar .found{flex:0 1 auto;font-size:16px}.tbar .found b{font-size:21px}.sw{font-size:15px;gap:8px}
 .tlist section{padding-top:32px}.tlist h2{font-size:22px}.tlist li a{min-height:0}
+
+/* Before and after */
+.ba{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:18px;padding-top:24px}.bat p{font-size:17px;margin-top:12px}
+#bav{grid-column:1;grid-row:auto;height:auto;width:min(100%,calc(66svh*9/16));min-width:min(100%,250px);justify-self:center;border-radius:18px}
+.bac .row .btn{flex:1 1 100%}

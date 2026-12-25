@@ -12,6 +12,27 @@ $('#vc').onclick = () => copy(cur.prompt); $('#vx').onclick = () => dlg.close();
 dlg.onclose = () => { const p = $('#vv'); p.pause(); p.removeAttribute('src'); p.load(); document.body.append($('#toast')); };
 $('#one').innerHTML = D.skills.filter(s => s.zip).map(s => `<li><span><b>${esc(s.name)}</b>${esc(s.line)}</span><a class="btn w" href="${s.zip}" download aria-label="Download ${esc(s.name)}">Download</a></li>`).join('');
 
+/* before and after */
+const bav = $('#bav'), chaps = [...$('#chap').children], from = b => +b.dataset.t;
+const BA = `Use the reel-motion-graphics skill. Edit my clip [my-clip.mp4] into a vertical 1080 by 1920 paper notebook style reel. Keep my footage, my words and my voice.
+
+1. Cut me out of the background and put a thin white sticker outline around me. Place me in front of a light grey paper wall with strips of yellow tape.
+2. Behind me, handwrite [Edited by Claude.] at the top left, with the last word in blue, a yellow underline and a small blue crown.
+3. Pin a spiral notepad at the top right with the title [What Claude did] and four lines: [Cut-out, Notes, Captions, Sound]. Tick each line in green when I reach that point.
+4. Add a black and white polaroid of me at the lower left with the note [same clip], a blue [NEW LOOK] tag, a small red sound wave, and a black [STAY TUNED] tag near the end.
+5. Put captions at the bottom in a tall, bold, narrow white font. Show a few words at a time, exactly when I say them, and put the key words on a yellow block.
+6. Clean up my voice, keep any music well below it, and add soft paper and pen sounds when things appear.
+7. Bring items in one at a time on my words. Never cover my face.
+
+Then make a before and after version: show the untouched clip in black and white on a rounded card marked NO EDIT, tear it away like paper, and show the finished edit on a card marked FINAL. End by pulling the layers apart in 3D and naming each one.
+
+Check still frames for spelling, timing and covered faces before you finish.`;
+chaps.forEach(b => b.onclick = () => { bav.currentTime = from(b); bav.play().catch(() => {}); });
+bav.ontimeupdate = () => { const t = bav.currentTime, now = t < 16.45 ? chaps.filter(b => t >= from(b) - .15).pop() : null; for (const b of chaps) b.setAttribute('aria-pressed', b === now); };
+$('#bap').onclick = () => copy(BA);
+let paused = false; bav.onpause = () => { if (seen) paused = true; }; let seen = false;
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) bav.pause(); else if (!still && !paused) bav.play().catch(() => {}); }, { threshold: .25 }).observe(bav);
+
 /* same style, your clip */
 const ref = $('#ref'), refname = $('#refname'), mine = $('#mine'), file = v => v.video.split('/').pop();
 ref.innerHTML = '<option value="">My own video</option>' + V.map((v, i) => `<option value="${i}">${esc(v.name)}</option>`).join('');
