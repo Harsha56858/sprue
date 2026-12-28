@@ -1,5 +1,16 @@
 [
  {
+  "id": "solar-system-pull-back",
+  "name": "Solar system pull back",
+  "c": [
+   "#1a0d05",
+   "#ffb52e"
+  ],
+  "ratio": "9:16",
+  "prompt": "Photoreal 3D space film, one continuous shot with no cuts. Vertical 9:16, 11 seconds. A young solar system seen from slightly above its flat disc.\n\nThe sun: a bright yellow ball with a boiling, cracked surface, a white-gold glow and short soft rays.\nThe disc: a huge flat swirl of golden brown dust with fine curved streaks like wood grain. It is bright near the sun and fades to dark brown, then black, at the edges. Small dark rocks and pale specks drift across it.\n\n0 to 2 seconds. The camera is close. The sun sits left of centre. A large cream planet with pale bands floats in front of it, with a tiny dark planet between them.\n2 to 4 seconds. The camera pulls back slowly and steadily. The cream planet drifts right, away from the sun. A teal planet glides in from the left edge, near the camera. Then a small blue and white planet appears far left.\n4 to 7 seconds. [A pale gold planet with a wide tilted ring] slides in from the left and moves towards the centre. The sun keeps getting smaller as more of the disc comes into view.\n7 to 9 seconds. A deep blue planet enters at the lower left. All the planets are now spread around the sun.\n9 to 11 seconds. The camera slows down and settles. The ringed planet sits right below the sun. Hold on the wide view.\n\nLight: the sun is the only light. Every planet is lit on the side that faces it and throws a long soft shadow outwards across the dust.\nColours: gold, amber and dark brown on a black sky with a few faint stars. Teal and blue only on the planets.\nSound: a deep, slow space drone that swells. No text, no voice, no logos.",
+  "page": "animation"
+ },
+ {
   "id": "storm-chase-part-one",
   "name": "Storm chase, part one",
   "c": [
