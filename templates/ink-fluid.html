@@ -17,7 +17,9 @@ if(gl&&gl.getExtension('EXT_color_buffer_float')){
  const vs=`#version 300 es
  in vec2 p;out vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`,head=`#version 300 es
  precision highp float;in vec2 v;out vec4 o;uniform vec2 px;uniform sampler2D a,b;`;
- const prog=src=>{const p=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,head+src]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);const u={};return{p,u:n=>u[n]??=gl.getUniformLocation(p,n)}};
+ const prog=src=>{const p=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,head+src]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(p,h)}gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);const u={};return{p,u:n=>u[n]??=gl.getUniformLocation(p,n)}};
+ // The browser prepares the shaders in the background, so the page never freezes. Drawing starts once they are ready.
+ const ahead=gl.getExtension('KHR_parallel_shader_compile'),frame=()=>new Promise(r=>requestAnimationFrame(r)),ready=async p=>{while(ahead&&!gl.getProgramParameter(p,ahead.COMPLETION_STATUS_KHR))await frame();if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p))};
  const P={
   advect:prog(`uniform float dt,fade;void main(){o=texture(a,v-dt*texture(b,v).xy*px)*fade;}`),
   splat:prog(`uniform vec2 at;uniform vec3 val;uniform float r,asp;void main(){vec2 d=v-at;d.x*=asp;o=vec4(texture(a,v).xyz+exp(-dot(d,d)/r)*val,1.);}`),
@@ -27,6 +29,7 @@ if(gl&&gl.getExtension('EXT_color_buffer_float')){
   pres:prog(`void main(){o=vec4((texture(a,v+vec2(px.x,0)).x+texture(a,v-vec2(px.x,0)).x+texture(a,v+vec2(0,px.y)).x+texture(a,v-vec2(0,px.y)).x-texture(b,v).x)*.25);}`),
   grad:prog(`void main(){o=vec4(texture(a,v).xy-.5*vec2(texture(b,v+vec2(px.x,0)).x-texture(b,v-vec2(px.x,0)).x,texture(b,v+vec2(0,px.y)).x-texture(b,v-vec2(0,px.y)).x),0,1);}`),
   show:prog(`void main(){vec3 d=max(texture(a,v).rgb,0.);o=vec4(vec3(.957,.945,.918)*exp(-d),1.);}`)};
+ (async()=>{for(const k in P)await ready(P[k].p);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
  let vel,dye,prs,dvg,crl,asp;
  const tex=(w,h)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const [k,x] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);return{t,f,w,h}};
@@ -48,6 +51,6 @@ if(gl&&gl.getExtension('EXT_color_buffer_float')){
   run('div',dvg,vel.r);for(let i=0;i<18;i++){run('pres',prs.w,prs.r,dvg);prs.swap()}
   run('grad',vel.w,vel.r,prs.r);vel.swap();
   const v=vel.r,adv=(d,fade)=>{run('advect',d.w,d.r,v,s=>{gl.uniform2f(s.u('px'),1/v.w,1/v.h);gl.uniform1f(s.u('dt'),dt);gl.uniform1f(s.u('fade'),fade)});d.swap()};
-  adv(dye,.9975);adv(vel,.996);run('show',null,dye.r);requestAnimationFrame(step)};step();
+  adv(dye,.9975);adv(vel,.996);run('show',null,dye.r);requestAnimationFrame(step)};step();})();
 }
 </script></body></html>

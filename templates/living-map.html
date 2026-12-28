@@ -21,11 +21,14 @@ void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/K;vec2 d=p-M;float h=
  vec2 g=vec2(dFdx(h),-dFdy(h))*K*230.;float shade=clamp(1.-(g.x+g.y)*.16,.84,1.12);
  vec3 c=tint(clamp(floor(v/2.)-1.,0.,9.))*shade;c=mix(c,vec3(.36,.22,.11),(1.-smoothstep(0.,w*(big>.5?1.9:1.1),e))*(big>.5?.95:.6));
  vec2 q=abs(d);float x=step(min(q.x,q.y),1.3)*step(max(q.x,q.y),14.);gl_FragColor=vec4(mix(c,vec3(.7,.13,.1),x),1.);}`;
-const pr=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(pr,o)}
-gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+const pr=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(pr,o)}
+// The browser prepares the shaders in the background, so the page never freezes. Drawing starts once they are ready.
+const ahead=gl.getExtension('KHR_parallel_shader_compile'),frame=()=>new Promise(r=>requestAnimationFrame(r)),ready=async p=>{while(ahead&&!gl.getProgramParameter(p,ahead.COMPLETION_STATUS_KHR))await frame();if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p))};
+gl.linkProgram(pr);(async()=>{await ready(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
 const U=n=>gl.getUniformLocation(pr,n),u={R:U('R'),M:U('M'),T:U('T'),D:U('D'),K:U('K')};let K,mx=0,my=0,px=innerWidth*.6,py=innerHeight*.4,dig=1,dd=1,last=-9e9;
 const size=()=>{K=Math.min(devicePixelRatio,1.5);cv.width=innerWidth*K;cv.height=innerHeight*K;gl.viewport(0,0,cv.width,cv.height)};addEventListener('resize',size);size();
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;last=performance.now()});addEventListener('pointerdown',()=>dig=-1);for(const k of ['pointerup','pointercancel'])addEventListener(k,()=>dig=1);
 requestAnimationFrame(function f(t){const idle=t-last>2500,s=still?0:t;const tx=idle?innerWidth*(.6+Math.sin(s/2600)*.25):mx,ty=idle?innerHeight*(.42+Math.cos(s/3400)*.24):my;px+=(tx-px)*.08;py+=(ty-py)*.08;dd+=(dig-dd)*.08;const T=2+s/16000;
  gl.uniform2f(u.R,cv.width,cv.height);gl.uniform2f(u.M,px,py);gl.uniform1f(u.T,T);gl.uniform1f(u.D,dd);gl.uniform1f(u.K,K);gl.drawArrays(gl.TRIANGLES,0,3);out.textContent=Math.round((land(px/230,py/230,T)+.42*dd-.15)*2400)+' m';requestAnimationFrame(f)});
+})();
 </script></body></html>
