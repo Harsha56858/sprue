@@ -1,5 +1,59 @@
 [
  {
+  "id": "lens-apart",
+  "name": "Lens apart",
+  "kind": "Landing page",
+  "tech": "WebGL",
+  "line": "A 3D camera lens that comes apart as you scroll.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Brask, a maker of camera lenses you can repair. The first screen is bright orange with a large 3D lens beside the headline Made to come apart. As people scroll, the screen stays put, the lens turns side on and its ten parts slide apart along one line: mount, rear glass, rear barrel, aperture ring, iris, middle glass, cork focus ring, front barrel, front glass and filter ring. Each part gets a name and a short note with a line pointing to it. On phones the lens stands upright with the names on the right. Draw it with your own small WebGL2 engine: shapes turned around an axis, one light with soft shadows, and shiny reflections from two soft boxes. The glass is see-through with a green and purple coating. Then add a dark section with an aperture slider that turns the city lights behind a lamp post from big soft discs into sharp dots. End with specs and an add to bag button. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the motion under prefers-reduced-motion.",
+  "motion": [
+   "The first section is 4.6 screens tall and the lens stays pinned inside it.",
+   "The parts move apart between 8% and 56% of that scroll. The text fades out between 5% and 16%.",
+   "The lens follows the scroll with a delay: it covers 12% of the remaining distance per frame.",
+   "Names appear one after another, each 2.2% of the scroll later than the last.",
+   "While the parts slide out, the focus ring turns 2 radians and the aperture ring 1.4 the other way.",
+   "The pointer turns the lens by up to 0.18 radians.",
+   "Aperture steps: 1.4, 2, 2.8, 4, 5.6, 8, 11 and 16. The 90 lights turn into nine-sided shapes as it closes.",
+   "Colours: orange #ff6a35, near black #17110e, cork #c08a55."
+  ]
+ },
+ {
+  "id": "clay-wheel",
+  "name": "Clay wheel",
+  "kind": "Landing page",
+  "tech": "WebGL",
+  "line": "Shape a 3D pot on a spinning wheel, then fire it.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Slip Yard, a pottery studio. The first screen is mint green with a 3D lump of clay turning on a wheel. Dragging the side of the clay pulls it wider or squeezes it in at that height, and the pot gets taller when it is narrow and shorter when it is wide, like real clay. Buttons turn it into a bowl, vase, cup or bottle, and four more pick a glaze. A Fire it button makes the pot glow orange, then cool down with the glaze running down its side in drips. A line shows its height and width in centimetres. Draw it with your own small WebGL2 engine: shapes turned around an axis, one light with soft shadows, and shiny reflections from two soft boxes. Add faint finger lines and specks to the clay. Then add a dark green section with three classes and Book buttons. Use Cooper Black for headlines. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the motion under prefers-reduced-motion.",
+  "motion": [
+   "The wheel turns 4.6 radians per second and slows to 16% of that while the pot is being fired.",
+   "The pot is 44 rings. A drag moves nearby rings too, fading out over about 5 rings each way.",
+   "Height is 1.42 divided by the average radius, kept between 0.85 and 2.75.",
+   "The bottom rings change shape slightly before the top ones, so a new shape grows upwards.",
+   "Firing: 1.1 s to reach full glow, then about 2.3 s to cool down.",
+   "The glaze stops at about 30% of the height, with uneven drips below.",
+   "Glazes: Lake #1f63c4, Moss #6f8f1d, Plum #7a1f52, Milk #f3ecdc.",
+   "Colours: mint #a9dcc6, dark green #0f2f2a, clay #a4664c."
+  ]
+ },
+ {
+  "id": "opera-chess",
+  "name": "Opera chess",
+  "kind": "Landing page",
+  "tech": "WebGL",
+  "line": "A 3D chess board that plays a famous game from 1858.",
+  "prompt": "Build a full landing page in one HTML file, no libraries, for Castle Street Chess, a chess club. The first screen is dark wine red with a 3D chess board that plays the Opera Game, won by Paul Morphy in Paris in 1858. Pieces slide, knights and captured pieces jump, and captured pieces land beside the board. At checkmate the black king falls over. The two squares of the last move are lit in yellow. Dragging turns the board. Back, Play and Next buttons step through the game, with the move and a short comment above them. Draw it with your own small WebGL2 engine: shapes turned around an axis, one light with soft shadows, and shiny reflections from two soft boxes. Build the pieces in code, with a cut-out horse head for the knight. Then add a pale pink section listing all 17 moves, where clicking one jumps the board to it, and an invitation to a club night. Use a heavy Bodoni for headlines. Make it work from 320 px phones up, keep every control usable by keyboard, and stop the motion under prefers-reduced-motion.",
+  "motion": [
+   "A move plays every 0.95 s. From move 15 on it slows to 1.25 s.",
+   "A slide takes 0.42 s plus 0.055 s for each square of distance.",
+   "Knights jump 1.25 squares high. A captured piece waits 0.34 s, then flies off in a 2.3 square high arc over 0.75 s.",
+   "The board turns slowly by 0.07 radians per second while the game plays.",
+   "The black king falls to 1.46 radians, slowing down as it lands.",
+   "Every position is worked out from the first move, so any move can be opened directly.",
+   "The moves: e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#.",
+   "Colours: wine #5c0d22, pale pink #ffe3df."
+  ]
+ },
+ {
   "id": "load-the-bar",
   "name": "Load the bar",
   "kind": "Landing page",
